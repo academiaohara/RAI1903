@@ -15,12 +15,11 @@ function Portrait({ className, art }: { className?: string; art?: string }) {
   return (
     <svg viewBox="0 0 140 160" aria-hidden="true" className={className}>
       <ellipse cx="73" cy="149" rx="46" ry="6" fill="#000" opacity=".18" />
-      <image href="/juegos/football-heads/original/boot.png" x="66" y="96" width="48" height="44" transform="rotate(-75 90 118)" preserveAspectRatio="xMidYMid meet" style={{ imageRendering: "pixelated" }} />
       {art && !failed && (
         <image
           href={art}
           x="2"
-          y="-6"
+          y="4"
           width="136"
           height="136"
           preserveAspectRatio="xMidYMid meet"
