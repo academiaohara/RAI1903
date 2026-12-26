@@ -1,0 +1,12 @@
+.board{display:grid;grid-template-columns:42% 29% 29%;grid-template-rows:1fr 1fr;width:min(18cqw,144px);height:min(9.5cqw,76px);overflow:hidden;background:transparent;color:#08031f;font-family:'Arial Narrow',Impact,'Arial Black',Arial,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;isolation:isolate}
+.brand{grid-column:1;grid-row:1;display:grid;place-items:center;min-width:0;background:transparent}
+.brand>img{display:block;width:min(4.6cqw,37px);height:min(4.4cqw,35px);object-fit:contain;filter:drop-shadow(0 1px 1px #08031f99)}
+.clock{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;background:#fff;font-size:min(2cqw,16px);font-weight:900;line-height:1;letter-spacing:-.5px}
+.clock small{font-family:Arial,Helvetica,sans-serif;font-size:min(.8cqw,6px);font-weight:900;letter-spacing:0}
+.team{grid-column:2;display:grid;place-items:center;min-width:0;background:#08031f}
+.team>img,.team>svg{width:min(4cqw,32px);height:min(4cqw,32px);object-fit:contain;filter:drop-shadow(0 1px 1px #0004)}
+.score{grid-column:3;display:grid;place-items:center;margin:0;background:#fff;font-size:min(4cqw,32px);font-weight:900;line-height:1}
+.home{grid-row:1}.away{grid-row:2}
+.score.away{border-top:1px solid #08031f33}
+.segunda .team{background:#00dfc1}
+.segunda .clock{border-top:1px solid #08031f22}

@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-21",
+  "tool": "Built-in image_gen; one call per player; original source PNGs preserved.",
+  "preparation": "Two Sharp pipelines: trim alpha margins; resize72x72 nearest/contain; extend4 transparent pixels; toBuffer; new sharp(buffer) resize160x160 nearest then lossless PNG.",
+  "styleReference": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+  "records": [
+    {
+      "id": "real-aviles-industrial-2627-head-1",
+      "name": "Cayarga",
+      "clubId": "real-aviles-industrial",
+      "referencePath": "Football heads/Real avilés/Cayarga.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/real-aviles-industrial-2627-head-1.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART head sprite of football player Cayarga for our own football-heads browser game. Input1 is his supplied portrait: use it for his facial identity only (short light-brown spiky quiff, light skin, eyes, eyebrows, face shape and subtle stubble). Input2 is STYLE reference ONLY: a classic low-resolution head sprite, not the same person, do not copy its face. Draw a NEW recognizable Cayarga head in that chunky early browser-game pixel-art language. Head only, NO NECK, NO SHIRT, no body or feet. Slight THREE-QUARTER view FACING RIGHT, round oversized skull, clear ears, strong nose silhouette, small determined closed-mouth smile. Work like native80x80 pixel art enlarged with NEAREST NEIGHBOR: hard square pixel steps, 1–2px dark brown/navy/black contour at native resolution, 3–4 flat shades per material, about16 colours total, light from upper left. No smooth vector edges, no antialiasing, no blur, no painterly brush, no photorealism, no gradients. Square transparent canvas, head centred and roughly80percent of canvas width, hair/ears/chin fully inside with transparent safe margins. Final target160x160 transparent PNG, clear readable features at60px in-game. Background MUST be true alpha, no blue tile, no white rectangle or checkerboard. NO names, lettering, numbers, real logos, badges, watermark or extra heads. Preserve this photo's distinctive likeness; change only representation to original pixel art.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10771
+      }
+    },
+    {
+      "id": "real-aviles-industrial-2627-head-2",
+      "name": "Natalio",
+      "clubId": "real-aviles-industrial",
+      "referencePath": "Football heads/Real avilés/Natalio.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-83825e30-bdfc-4fc8-bc32-020039d19cbb.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/real-aviles-industrial-2627-head-2.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Natalio for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10490
+      }
+    },
+    {
+      "id": "real-aviles-industrial-2627-head-3",
+      "name": "Santamaria",
+      "clubId": "real-aviles-industrial",
+      "referencePath": "Football heads/Real avilés/Santamaria.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-994c234e-964c-4704-8a3f-b47fb1b6307e.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/real-aviles-industrial-2627-head-3.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Santamaria for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10273
+      }
+    },
+    {
+      "id": "ud-ourense-2627-head-1",
+      "name": "Bastida",
+      "clubId": "ud-ourense",
+      "referencePath": "Football heads/UD Ourense/Bastida.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-c3bbda70-059d-4b73-a6ad-ff59506b4c52.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/ud-ourense-2627-head-1.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Bastida for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10208
+      }
+    },
+    {
+      "id": "ud-ourense-2627-head-2",
+      "name": "David Ferreiro",
+      "clubId": "ud-ourense",
+      "referencePath": "Football heads/UD Ourense/David Ferreiro.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-e48b0602-5933-4a71-8f66-9323cad22e98.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/ud-ourense-2627-head-2.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of David Ferreiro for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10829
+      }
+    },
+    {
+      "id": "ud-ourense-2627-head-3",
+      "name": "Diego Tejón",
+      "clubId": "ud-ourense",
+      "referencePath": "Football heads/UD Ourense/Diego Tejón.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-4934e930-b817-497a-ac40-2d42b5441e05.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/ud-ourense-2627-head-3.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Diego Tejón for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10187
+      }
+    },
+    {
+      "id": "unionistas-2627-head-1",
+      "name": "Arnau Casas",
+      "clubId": "unionistas",
+      "referencePath": "Football heads/Unionistas/Arnau Casas.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-9fbacd45-be3b-4ae6-a3c7-e031f49b4c8b.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/unionistas-2627-head-1.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Arnau Casas for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10071
+      }
+    },
+    {
+      "id": "unionistas-2627-head-2",
+      "name": "Carlos de la Nava",
+      "clubId": "unionistas",
+      "referencePath": "Football heads/Unionistas/Carlos de la Nava.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-46a72346-a869-411b-ba86-b828afb87113.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/unionistas-2627-head-2.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Carlos de la Nava for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10747
+      }
+    },
+    {
+      "id": "unionistas-2627-head-3",
+      "name": "Dani González",
+      "clubId": "unionistas",
+      "referencePath": "Football heads/Unionistas/Dani González.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-af1233b1-39e6-4ec1-9608-61544f6cc4b0.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/unionistas-2627-head-3.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Dani González for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 11250
+      }
+    },
+    {
+      "id": "zamora-2627-head-1",
+      "name": "Carbonell",
+      "clubId": "zamora",
+      "referencePath": "Football heads/Zamora/Carbonell.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-5589e507-5576-4980-893a-64638f5f0160.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/zamora-2627-head-1.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Carbonell for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10361
+      }
+    },
+    {
+      "id": "zamora-2627-head-2",
+      "name": "Diego Moreno",
+      "clubId": "zamora",
+      "referencePath": "Football heads/Zamora/Diego Moreno.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-2bd23b92-68dc-435e-8fca-15f7af4384d8.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/zamora-2627-head-2.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Diego Moreno for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10493
+      }
+    },
+    {
+      "id": "zamora-2627-head-3",
+      "name": "Yurrieta",
+      "clubId": "zamora",
+      "referencePath": "Football heads/Zamora/Yurrieta.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-d65c9b1b-6457-45d6-9825-0e58a50eb253.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/zamora-2627-head-3.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Yurrieta for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10398
+      }
+    },
+    {
+      "id": "real-union-2627-head-1",
+      "name": "Ander Martín",
+      "clubId": "real-union",
+      "referencePath": "Football heads/Real Irun/Ander Martín.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-3167eb81-7b11-41f0-9840-3fe8deef05f8.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/real-union-2627-head-1.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Ander Martín for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10240
+      }
+    },
+    {
+      "id": "real-union-2627-head-2",
+      "name": "Galarza",
+      "clubId": "real-union",
+      "referencePath": "Football heads/Real Irun/Galarza.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-4e02aba5-b9bd-4c8f-a641-d335f83d8d25.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/real-union-2627-head-2.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Galarza for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10861
+      }
+    },
+    {
+      "id": "real-union-2627-head-3",
+      "name": "Luca Sangalli",
+      "clubId": "real-union",
+      "referencePath": "Football heads/Real Irun/Luca Sangalli.png",
+      "sourceImage": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-09134f95-9d6c-4a51-8839-e1c3adb39d12.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/real-union-2627-head-3.png",
+      "prompt": "Use case: stylized-concept. Asset: ONE original PIXEL ART football head sprite of Luca Sangalli for our football-heads browser game. Input1 is this player's supplied PHOTO: use it for IDENTITY ONLY, preserving their actual skin tone, hairstyle, hairline, ears, eyebrows, nose, beard/stubble and face proportions. Input2 is our own MASTER PIXEL STYLE ONLY: do NOT copy its haircut, skin tone or Cayarga's facial features. Create a new recognizable caricature of the man in Photo1, rendered with the same chunky pixel steps, outline weight, palette logic and registration as master2. Head only: NO NECK, NO SHIRT/body/feet. Slight three-quarter view FACING RIGHT, oversized rounded head, expressive small eyes and determined closed-mouth smile. Native80x80 pixel-art grid enlarged NEAREST NEIGHBOR: hard square stepped edges, dark1–2native-pixel contour,3–4flatshades per material, small highlights upperleft, limited palette. No smooth vector edge, antialiasing, blur, paint strokes, photorealism or gradient. Head fully inside square transparent canvas with clear safe margins, centered, all hair/ears/chin intact. Final160x160 transparent PNG, readable at60px. TRUE ALPHA outside head: no blue tile, white rectangle, fake checkerboard. No names, letters, numbers, logos, badge, watermark, accessories not inPhoto1, or extra heads.",
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "hasAlpha": true,
+        "bytes": 10375
+      }
+    }
+  ]
+}

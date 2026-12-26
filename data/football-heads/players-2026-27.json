@@ -1,0 +1,1970 @@
+[
+  {
+    "id": "arenas-2627-head-1",
+    "clubId": "arenas",
+    "name": "José Luis Cortés",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Arenas Getxo/José Luis Cortés.png"
+  },
+  {
+    "id": "arenas-2627-head-2",
+    "clubId": "arenas",
+    "name": "Oyón",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Arenas Getxo/Oyón.png"
+  },
+  {
+    "id": "arenas-2627-head-3",
+    "clubId": "arenas",
+    "name": "Rubi",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Arenas Getxo/Rubi.png"
+  },
+  {
+    "id": "athletic-bilbao-b-2627-head-1",
+    "clubId": "athletic-bilbao-b",
+    "name": "Imga",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Athletic B/Imga.png"
+  },
+  {
+    "id": "athletic-bilbao-b-2627-head-2",
+    "clubId": "athletic-bilbao-b",
+    "name": "Selton",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Athletic B/Selton.png"
+  },
+  {
+    "id": "athletic-bilbao-b-2627-head-3",
+    "clubId": "athletic-bilbao-b",
+    "name": "Txus Vizcay",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Athletic B/Txus Vizcay.png"
+  },
+  {
+    "id": "barakaldo-2627-head-1",
+    "clubId": "barakaldo",
+    "name": "Álvaro Peña",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Barakaldo/Álvaro Peña.png"
+  },
+  {
+    "id": "barakaldo-2627-head-2",
+    "clubId": "barakaldo",
+    "name": "Carlos Mattheus",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Barakaldo/Carlos Mattheus.png"
+  },
+  {
+    "id": "barakaldo-2627-head-3",
+    "clubId": "barakaldo",
+    "name": "Xemi",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Barakaldo/Xemi.png"
+  },
+  {
+    "id": "cacereno-2627-head-1",
+    "clubId": "cacereno",
+    "name": "Conesa",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Cacereño/Conesa.png"
+  },
+  {
+    "id": "cacereno-2627-head-2",
+    "clubId": "cacereno",
+    "name": "Gete",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Cacereño/Gete.png"
+  },
+  {
+    "id": "cacereno-2627-head-3",
+    "clubId": "cacereno",
+    "name": "Monerris",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Cacereño/Monerris.png"
+  },
+  {
+    "id": "coria-2627-head-1",
+    "clubId": "coria",
+    "name": "Morcillo",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Coria/Morcillo.png"
+  },
+  {
+    "id": "coria-2627-head-2",
+    "clubId": "coria",
+    "name": "Rafa Núñez",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Coria/Rafa Núñez.png"
+  },
+  {
+    "id": "coria-2627-head-3",
+    "clubId": "coria",
+    "name": "Toper",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Coria/Toper.png"
+  },
+  {
+    "id": "cultural-leonesa-2627-head-1",
+    "clubId": "cultural-leonesa",
+    "name": "Jorge Delgado",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Cultu/Jorge Delgado.png"
+  },
+  {
+    "id": "cultural-leonesa-2627-head-2",
+    "clubId": "cultural-leonesa",
+    "name": "Pedro Benito",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Cultu/Pedro Benito.png"
+  },
+  {
+    "id": "cultural-leonesa-2627-head-3",
+    "clubId": "cultural-leonesa",
+    "name": "Rodri",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Cultu/Rodri.png"
+  },
+  {
+    "id": "depor-fabril-2627-head-1",
+    "clubId": "depor-fabril",
+    "name": "Kevin Sánchez",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Depor B/Kevin Sánchez.png"
+  },
+  {
+    "id": "depor-fabril-2627-head-2",
+    "clubId": "depor-fabril",
+    "name": "Martín Ochoa",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Depor B/Martín Ochoa.png"
+  },
+  {
+    "id": "depor-fabril-2627-head-3",
+    "clubId": "depor-fabril",
+    "name": "Rubén López",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Depor B/Rubén López.png"
+  },
+  {
+    "id": "extremadura-2627-head-1",
+    "clubId": "extremadura",
+    "name": "Escudero",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Extremadura/Escudero.png"
+  },
+  {
+    "id": "extremadura-2627-head-2",
+    "clubId": "extremadura",
+    "name": "Kike Márquez",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Extremadura/Kike Márquez.png"
+  },
+  {
+    "id": "extremadura-2627-head-3",
+    "clubId": "extremadura",
+    "name": "Zarfino",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Extremadura/Zarfino.png"
+  },
+  {
+    "id": "ferrol-2627-head-1",
+    "clubId": "ferrol",
+    "name": "Álvaro Ramón",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Ferrol/Álvaro Ramón.png"
+  },
+  {
+    "id": "ferrol-2627-head-2",
+    "clubId": "ferrol",
+    "name": "Dani Ojeda",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Ferrol/Dani Ojeda.png"
+  },
+  {
+    "id": "ferrol-2627-head-3",
+    "clubId": "ferrol",
+    "name": "Fabio",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Ferrol/Fabio.png"
+  },
+  {
+    "id": "logrones-2627-head-1",
+    "clubId": "logrones",
+    "name": "Anai Morales",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Logroñes/Anai Morales.png"
+  },
+  {
+    "id": "logrones-2627-head-2",
+    "clubId": "logrones",
+    "name": "David Navarro",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Logroñes/David Navarro.png"
+  },
+  {
+    "id": "logrones-2627-head-3",
+    "clubId": "logrones",
+    "name": "Latif Issman",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Logroñes/Latif Issman.png"
+  },
+  {
+    "id": "lugo-2627-head-1",
+    "clubId": "lugo",
+    "name": "Gallar",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Lugo/Gallar.png"
+  },
+  {
+    "id": "lugo-2627-head-2",
+    "clubId": "lugo",
+    "name": "Pol Moreno",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Lugo/Pol Moreno.png"
+  },
+  {
+    "id": "lugo-2627-head-3",
+    "clubId": "lugo",
+    "name": "Ulloa",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Lugo/Ulloa.png"
+  },
+  {
+    "id": "merida-2627-head-1",
+    "clubId": "merida",
+    "name": "Guagua",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Mérida/Guagua.png"
+  },
+  {
+    "id": "merida-2627-head-2",
+    "clubId": "merida",
+    "name": "Jota",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Mérida/Jota.png"
+  },
+  {
+    "id": "merida-2627-head-3",
+    "clubId": "merida",
+    "name": "Koné",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Mérida/Koné.png"
+  },
+  {
+    "id": "mirandes-2627-head-1",
+    "clubId": "mirandes",
+    "name": "Joaquin",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Mirandés/Joaquin.png"
+  },
+  {
+    "id": "mirandes-2627-head-2",
+    "clubId": "mirandes",
+    "name": "Markel lozano",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Mirandés/Markel_lozano.png"
+  },
+  {
+    "id": "mirandes-2627-head-3",
+    "clubId": "mirandes",
+    "name": "Unzueta",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Mirandés/Unzueta.png"
+  },
+  {
+    "id": "ponferradina-2627-head-1",
+    "clubId": "ponferradina",
+    "name": "Arturo Molina",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Ponferradina/Arturo Molina.png"
+  },
+  {
+    "id": "ponferradina-2627-head-2",
+    "clubId": "ponferradina",
+    "name": "Borja Valle",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Ponferradina/Borja Valle.png"
+  },
+  {
+    "id": "ponferradina-2627-head-3",
+    "clubId": "ponferradina",
+    "name": "SanEmeterio",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Ponferradina/SanEmeterio.png"
+  },
+  {
+    "id": "pontevedra-2627-head-1",
+    "clubId": "pontevedra",
+    "name": "Pape Gaye",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Pontevedra/Pape Gaye.png"
+  },
+  {
+    "id": "pontevedra-2627-head-2",
+    "clubId": "pontevedra",
+    "name": "Vidorreta",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Pontevedra/Vidorreta.png"
+  },
+  {
+    "id": "pontevedra-2627-head-3",
+    "clubId": "pontevedra",
+    "name": "Yelko Pino",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Pontevedra/Yelko Pino.png"
+  },
+  {
+    "id": "real-aviles-industrial-2627-head-1",
+    "clubId": "real-aviles-industrial",
+    "name": "Cayarga",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Real avilés/Cayarga.png"
+  },
+  {
+    "id": "real-aviles-industrial-2627-head-2",
+    "clubId": "real-aviles-industrial",
+    "name": "Natalio",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Real avilés/Natalio.png"
+  },
+  {
+    "id": "real-aviles-industrial-2627-head-3",
+    "clubId": "real-aviles-industrial",
+    "name": "Santamaria",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Real avilés/Santamaria.png"
+  },
+  {
+    "id": "real-union-2627-head-1",
+    "clubId": "real-union",
+    "name": "Ander Martín",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Real Irun/Ander Martín.png"
+  },
+  {
+    "id": "real-union-2627-head-2",
+    "clubId": "real-union",
+    "name": "Galarza",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Real Irun/Galarza.png"
+  },
+  {
+    "id": "real-union-2627-head-3",
+    "clubId": "real-union",
+    "name": "Luca Sangalli",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Real Irun/Luca Sangalli.png"
+  },
+  {
+    "id": "ud-ourense-2627-head-1",
+    "clubId": "ud-ourense",
+    "name": "Bastida",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/UD Ourense/Bastida.png"
+  },
+  {
+    "id": "ud-ourense-2627-head-2",
+    "clubId": "ud-ourense",
+    "name": "David Ferreiro",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/UD Ourense/David Ferreiro.png"
+  },
+  {
+    "id": "ud-ourense-2627-head-3",
+    "clubId": "ud-ourense",
+    "name": "Diego Tejón",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/UD Ourense/Diego Tejón.png"
+  },
+  {
+    "id": "unionistas-2627-head-1",
+    "clubId": "unionistas",
+    "name": "Arnau Casas",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Unionistas/Arnau Casas.png"
+  },
+  {
+    "id": "unionistas-2627-head-2",
+    "clubId": "unionistas",
+    "name": "Carlos de la Nava",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Unionistas/Carlos de la Nava.png"
+  },
+  {
+    "id": "unionistas-2627-head-3",
+    "clubId": "unionistas",
+    "name": "Dani González",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Unionistas/Dani González.png"
+  },
+  {
+    "id": "zamora-2627-head-1",
+    "clubId": "zamora",
+    "name": "Carbonell",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": "Football heads/Zamora/Carbonell.png"
+  },
+  {
+    "id": "zamora-2627-head-2",
+    "clubId": "zamora",
+    "name": "Diego Moreno",
+    "number": 2,
+    "style": "power",
+    "referencePath": "Football heads/Zamora/Diego Moreno.png"
+  },
+  {
+    "id": "zamora-2627-head-3",
+    "clubId": "zamora",
+    "name": "Yurrieta",
+    "number": 3,
+    "style": "agile",
+    "referencePath": "Football heads/Zamora/Yurrieta.png"
+  },
+  {
+    "id": "zaragoza-2627-head-1",
+    "clubId": "zaragoza",
+    "name": "Ander Herrera",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "zaragoza-2627-head-2",
+    "clubId": "zaragoza",
+    "name": "Pau Sans",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "zaragoza-2627-head-3",
+    "clubId": "zaragoza",
+    "name": "Jaume Jardí",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "villarreal-b-2627-head-1",
+    "clubId": "villarreal-b",
+    "name": "Albert García",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "villarreal-b-2627-head-2",
+    "clubId": "villarreal-b",
+    "name": "Joselillo Gaitán",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "villarreal-b-2627-head-3",
+    "clubId": "villarreal-b",
+    "name": "Eneko Ortiz",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "real-murcia-2627-head-1",
+    "clubId": "real-murcia",
+    "name": "David Flakus",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "real-murcia-2627-head-2",
+    "clubId": "real-murcia",
+    "name": "Joel Jorquera",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "real-murcia-2627-head-3",
+    "clubId": "real-murcia",
+    "name": "Jorge Mier",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "ibiza-2627-head-1",
+    "clubId": "ibiza",
+    "name": "Pedro Ortiz",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "ibiza-2627-head-2",
+    "clubId": "ibiza",
+    "name": "Jérémy Blasco",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "ibiza-2627-head-3",
+    "clubId": "ibiza",
+    "name": "Manu Justo",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "castilla-2627-head-1",
+    "clubId": "castilla",
+    "name": "Pol Fortuny",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "castilla-2627-head-2",
+    "clubId": "castilla",
+    "name": "Jesús Fortea",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "castilla-2627-head-3",
+    "clubId": "castilla",
+    "name": "Diego Aguado",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "alcorcon-2627-head-1",
+    "clubId": "alcorcon",
+    "name": "Esteban Aparicio",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "alcorcon-2627-head-2",
+    "clubId": "alcorcon",
+    "name": "Javi Lancho",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "alcorcon-2627-head-3",
+    "clubId": "alcorcon",
+    "name": "Miguel Berlanga",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "hercules-2627-head-1",
+    "clubId": "hercules",
+    "name": "Víctor Narro",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "hercules-2627-head-2",
+    "clubId": "hercules",
+    "name": "Samu Vázquez",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "hercules-2627-head-3",
+    "clubId": "hercules",
+    "name": "Javier Rentero",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "algeciras-2627-head-1",
+    "clubId": "algeciras",
+    "name": "Iván Turrillo",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "algeciras-2627-head-2",
+    "clubId": "algeciras",
+    "name": "Raúl Rubio",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "algeciras-2627-head-3",
+    "clubId": "algeciras",
+    "name": "Juanma García",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "cartagena-2627-head-1",
+    "clubId": "cartagena",
+    "name": "Pablo De Blasis",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "cartagena-2627-head-2",
+    "clubId": "cartagena",
+    "name": "Ibán Ribeiro",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "cartagena-2627-head-3",
+    "clubId": "cartagena",
+    "name": "Marcos Moreno",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "real-jaen-2627-head-1",
+    "clubId": "real-jaen",
+    "name": "Marco Siverio",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "real-jaen-2627-head-2",
+    "clubId": "real-jaen",
+    "name": "Moha Keita",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "real-jaen-2627-head-3",
+    "clubId": "real-jaen",
+    "name": "Mario Martos",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "sant-andreu-2627-head-1",
+    "clubId": "sant-andreu",
+    "name": "Alexis García",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "sant-andreu-2627-head-2",
+    "clubId": "sant-andreu",
+    "name": "Álex Bermejo",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "sant-andreu-2627-head-3",
+    "clubId": "sant-andreu",
+    "name": "Jordi Méndez",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "gimnastic-2627-head-1",
+    "clubId": "gimnastic",
+    "name": "Manel Royo",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "gimnastic-2627-head-2",
+    "clubId": "gimnastic",
+    "name": "Marc Montalvo",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "gimnastic-2627-head-3",
+    "clubId": "gimnastic",
+    "name": "Carlos Segura",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "atletico-madrileno-2627-head-1",
+    "clubId": "atletico-madrileno",
+    "name": "Marc Domènech",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "atletico-madrileno-2627-head-2",
+    "clubId": "atletico-madrileno",
+    "name": "Issiaka Kamate",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "atletico-madrileno-2627-head-3",
+    "clubId": "atletico-madrileno",
+    "name": "Arnau Solà",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "aguilas-2627-head-1",
+    "clubId": "aguilas",
+    "name": "Mario Abenza",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "aguilas-2627-head-2",
+    "clubId": "aguilas",
+    "name": "Josema Raigal",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "aguilas-2627-head-3",
+    "clubId": "aguilas",
+    "name": "Johan Terranova",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "torremolinos-2627-head-1",
+    "clubId": "torremolinos",
+    "name": "Cristian Rodríguez",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "torremolinos-2627-head-2",
+    "clubId": "torremolinos",
+    "name": "Dioni",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "torremolinos-2627-head-3",
+    "clubId": "torremolinos",
+    "name": "Mati Barboza",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "antequera-2627-head-1",
+    "clubId": "antequera",
+    "name": "Destiny Ilahude",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "antequera-2627-head-2",
+    "clubId": "antequera",
+    "name": "Adrià Gené",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "antequera-2627-head-3",
+    "clubId": "antequera",
+    "name": "Luismi Gutiérrez",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "huesca-2627-head-1",
+    "clubId": "huesca",
+    "name": "Óscar Sielva",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "huesca-2627-head-2",
+    "clubId": "huesca",
+    "name": "Douglas Aurélio",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "huesca-2627-head-3",
+    "clubId": "huesca",
+    "name": "Salva Ruiz",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "rayo-majadahonda-2627-head-1",
+    "clubId": "rayo-majadahonda",
+    "name": "David del Pozo",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "rayo-majadahonda-2627-head-2",
+    "clubId": "rayo-majadahonda",
+    "name": "Yuya Yoshimura",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "rayo-majadahonda-2627-head-3",
+    "clubId": "rayo-majadahonda",
+    "name": "Dani Ramos",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "europa-2627-head-1",
+    "clubId": "europa",
+    "name": "Álex Cano",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "europa-2627-head-2",
+    "clubId": "europa",
+    "name": "Khalid Noureddine",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "europa-2627-head-3",
+    "clubId": "europa",
+    "name": "Gori",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "teruel-2627-head-1",
+    "clubId": "teruel",
+    "name": "Sergio Moreno",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "teruel-2627-head-2",
+    "clubId": "teruel",
+    "name": "Haritz Albisua",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "teruel-2627-head-3",
+    "clubId": "teruel",
+    "name": "Álvaro López",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "ceuta-2627-head-1",
+    "clubId": "ceuta",
+    "name": "Carlos Hernández",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "ceuta-2627-head-2",
+    "clubId": "ceuta",
+    "name": "Jordi Escobar",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "ceuta-2627-head-3",
+    "clubId": "ceuta",
+    "name": "Kuki Zalazar",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "albacete-2627-head-1",
+    "clubId": "albacete",
+    "name": "Carlos Neva",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "albacete-2627-head-2",
+    "clubId": "albacete",
+    "name": "Lluís López",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "albacete-2627-head-3",
+    "clubId": "albacete",
+    "name": "Higinio Marín",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "burgos-2627-head-1",
+    "clubId": "burgos",
+    "name": "Curro Sánchez",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "burgos-2627-head-2",
+    "clubId": "burgos",
+    "name": "Álex Forés",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "burgos-2627-head-3",
+    "clubId": "burgos",
+    "name": "Grego Sierra",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "cadiz-2627-head-1",
+    "clubId": "cadiz",
+    "name": "Antoñito Cordero",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "cadiz-2627-head-2",
+    "clubId": "cadiz",
+    "name": "Urko Izeta",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "cadiz-2627-head-3",
+    "clubId": "cadiz",
+    "name": "Borja Vázquez",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "castellon-2627-head-1",
+    "clubId": "castellon",
+    "name": "Israel Suero",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "castellon-2627-head-2",
+    "clubId": "castellon",
+    "name": "Ousmane Camara",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "castellon-2627-head-3",
+    "clubId": "castellon",
+    "name": "Alberto Jiménez",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "eldense-2627-head-1",
+    "clubId": "eldense",
+    "name": "Roberto López",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "eldense-2627-head-2",
+    "clubId": "eldense",
+    "name": "Aingeru Olabarrieta",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "eldense-2627-head-3",
+    "clubId": "eldense",
+    "name": "Fidel",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "leganes-2627-head-1",
+    "clubId": "leganes",
+    "name": "Álvaro Morata",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "leganes-2627-head-2",
+    "clubId": "leganes",
+    "name": "Álex Millán",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "leganes-2627-head-3",
+    "clubId": "leganes",
+    "name": "Naim García",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "tenerife-2627-head-1",
+    "clubId": "tenerife",
+    "name": "Enric Gallego",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "tenerife-2627-head-2",
+    "clubId": "tenerife",
+    "name": "David Rodríguez",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "tenerife-2627-head-3",
+    "clubId": "tenerife",
+    "name": "Christian Gomis",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "sabadell-2627-head-1",
+    "clubId": "sabadell",
+    "name": "Ángel Baena",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "sabadell-2627-head-2",
+    "clubId": "sabadell",
+    "name": "Edgar González",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "sabadell-2627-head-3",
+    "clubId": "sabadell",
+    "name": "Pere Pons",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "celta-fortuna-2627-head-1",
+    "clubId": "celta-fortuna",
+    "name": "Álvaro Marín",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "celta-fortuna-2627-head-2",
+    "clubId": "celta-fortuna",
+    "name": "Óscar Marcos",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "celta-fortuna-2627-head-3",
+    "clubId": "celta-fortuna",
+    "name": "Pablo Meixús",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "cordoba-2627-head-1",
+    "clubId": "cordoba",
+    "name": "Diego Percan",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "cordoba-2627-head-2",
+    "clubId": "cordoba",
+    "name": "Cristian Carracedo",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "cordoba-2627-head-3",
+    "clubId": "cordoba",
+    "name": "Isma Ruiz",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "andorra-2627-head-1",
+    "clubId": "andorra",
+    "name": "Hugo López",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "andorra-2627-head-2",
+    "clubId": "andorra",
+    "name": "Lautaro de León",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "andorra-2627-head-3",
+    "clubId": "andorra",
+    "name": "Sergio Molina",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "girona-2627-head-1",
+    "clubId": "girona",
+    "name": "Vladyslav Vanat",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "girona-2627-head-2",
+    "clubId": "girona",
+    "name": "Yáser Asprilla",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "girona-2627-head-3",
+    "clubId": "girona",
+    "name": "David López",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "granada-2627-head-1",
+    "clubId": "granada",
+    "name": "Jorge Pascual",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "granada-2627-head-2",
+    "clubId": "granada",
+    "name": "José Arnáiz",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "granada-2627-head-3",
+    "clubId": "granada",
+    "name": "Rubén Alcaraz",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "real-sociedad-b-2627-head-1",
+    "clubId": "real-sociedad-b",
+    "name": "Arkaitz Mariezkurrena",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "real-sociedad-b-2627-head-2",
+    "clubId": "real-sociedad-b",
+    "name": "Lander Astiazarán",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "real-sociedad-b-2627-head-3",
+    "clubId": "real-sociedad-b",
+    "name": "Jon Balda",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "mallorca-2627-head-1",
+    "clubId": "mallorca",
+    "name": "Antonio Raíllo",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "mallorca-2627-head-2",
+    "clubId": "mallorca",
+    "name": "Sergi Darder",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "mallorca-2627-head-3",
+    "clubId": "mallorca",
+    "name": "Adrián Fuentes",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "oviedo-2627-head-1",
+    "clubId": "oviedo",
+    "name": "Dani Calvo",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "oviedo-2627-head-2",
+    "clubId": "oviedo",
+    "name": "Carlos Domínguez",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "oviedo-2627-head-3",
+    "clubId": "oviedo",
+    "name": "Mikel Goti",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "sporting-2627-head-1",
+    "clubId": "sporting",
+    "name": "Guille Rosas",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "sporting-2627-head-2",
+    "clubId": "sporting",
+    "name": "Juan Otero",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "sporting-2627-head-3",
+    "clubId": "sporting",
+    "name": "Alejo Sarco",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "valladolid-2627-head-1",
+    "clubId": "valladolid",
+    "name": "Arnu",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "valladolid-2627-head-2",
+    "clubId": "valladolid",
+    "name": "Julien Ponceau",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "valladolid-2627-head-3",
+    "clubId": "valladolid",
+    "name": "Juanmi Latasa",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "eibar-2627-head-1",
+    "clubId": "eibar",
+    "name": "Anaitz Arbilla",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "eibar-2627-head-2",
+    "clubId": "eibar",
+    "name": "Iván Gil",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "eibar-2627-head-3",
+    "clubId": "eibar",
+    "name": "Jon Guruzeta",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "almeria-2627-head-1",
+    "clubId": "almeria",
+    "name": "Sergio Arribas",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "almeria-2627-head-2",
+    "clubId": "almeria",
+    "name": "Miguel de la Fuente",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "almeria-2627-head-3",
+    "clubId": "almeria",
+    "name": "Nico Melamed",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "las-palmas-2627-head-1",
+    "clubId": "las-palmas",
+    "name": "Kirian Rodríguez",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "las-palmas-2627-head-2",
+    "clubId": "las-palmas",
+    "name": "Manu Fuster",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "las-palmas-2627-head-3",
+    "clubId": "las-palmas",
+    "name": "Taisei Miyashiro",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "athletic-club-2627-head-1",
+    "clubId": "athletic-club",
+    "name": "Iñaki Williams",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "athletic-club-2627-head-2",
+    "clubId": "athletic-club",
+    "name": "Nico Williams",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "athletic-club-2627-head-3",
+    "clubId": "athletic-club",
+    "name": "Álex Berenguer",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "atletico-madrid-2627-head-1",
+    "clubId": "atletico-madrid",
+    "name": "Julián Álvarez",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "atletico-madrid-2627-head-2",
+    "clubId": "atletico-madrid",
+    "name": "Álex Grimaldo",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "atletico-madrid-2627-head-3",
+    "clubId": "atletico-madrid",
+    "name": "Álex Baena",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "osasuna-2627-head-1",
+    "clubId": "osasuna",
+    "name": "Ante Budimir",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "osasuna-2627-head-2",
+    "clubId": "osasuna",
+    "name": "Aimar Oroz",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "osasuna-2627-head-3",
+    "clubId": "osasuna",
+    "name": "Jon Moncayola",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "celta-2627-head-1",
+    "clubId": "celta",
+    "name": "Iago Aspas",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "celta-2627-head-2",
+    "clubId": "celta",
+    "name": "Ferran Jutglà",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "celta-2627-head-3",
+    "clubId": "celta",
+    "name": "Marcos Alonso",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "alaves-2627-head-1",
+    "clubId": "alaves",
+    "name": "Lucas Boyé",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "alaves-2627-head-2",
+    "clubId": "alaves",
+    "name": "Nahuel Tenaglia",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "alaves-2627-head-3",
+    "clubId": "alaves",
+    "name": "Antonio Blanco",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "elche-2627-head-1",
+    "clubId": "elche",
+    "name": "Fer Niño",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "elche-2627-head-2",
+    "clubId": "elche",
+    "name": "Germán Valera",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "elche-2627-head-3",
+    "clubId": "elche",
+    "name": "Gonzalo Villar",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "barcelona-2627-head-1",
+    "clubId": "barcelona",
+    "name": "Lamine Yamal",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "barcelona-2627-head-2",
+    "clubId": "barcelona",
+    "name": "Raphinha",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "barcelona-2627-head-3",
+    "clubId": "barcelona",
+    "name": "Pedri",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "getafe-2627-head-1",
+    "clubId": "getafe",
+    "name": "Djené",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "getafe-2627-head-2",
+    "clubId": "getafe",
+    "name": "Martín Satriano",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "getafe-2627-head-3",
+    "clubId": "getafe",
+    "name": "Enes Ünal",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "levante-2627-head-1",
+    "clubId": "levante",
+    "name": "Roger Brugué",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "levante-2627-head-2",
+    "clubId": "levante",
+    "name": "Iván Romero",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "levante-2627-head-3",
+    "clubId": "levante",
+    "name": "Dela",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "malaga-2627-head-1",
+    "clubId": "malaga",
+    "name": "Adrián Niño",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "malaga-2627-head-2",
+    "clubId": "malaga",
+    "name": "David Larrubia",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "malaga-2627-head-3",
+    "clubId": "malaga",
+    "name": "Chupe",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "racing-2627-head-1",
+    "clubId": "racing",
+    "name": "Yassir Zabiri",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "racing-2627-head-2",
+    "clubId": "racing",
+    "name": "Sergio Canales",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "racing-2627-head-3",
+    "clubId": "racing",
+    "name": "Iñigo Vicente",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "rayo-vallecano-2627-head-1",
+    "clubId": "rayo-vallecano",
+    "name": "Sergio Camello",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "rayo-vallecano-2627-head-2",
+    "clubId": "rayo-vallecano",
+    "name": "Jorge de Frutos",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "rayo-vallecano-2627-head-3",
+    "clubId": "rayo-vallecano",
+    "name": "Álvaro García",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "deportivo-2627-head-1",
+    "clubId": "deportivo",
+    "name": "Pierre-Emerick Aubameyang",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "deportivo-2627-head-2",
+    "clubId": "deportivo",
+    "name": "Yeremay Hernández",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "deportivo-2627-head-3",
+    "clubId": "deportivo",
+    "name": "José María Giménez",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "espanyol-2627-head-1",
+    "clubId": "espanyol",
+    "name": "Roberto Fernández",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "espanyol-2627-head-2",
+    "clubId": "espanyol",
+    "name": "Javi Puado",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "espanyol-2627-head-3",
+    "clubId": "espanyol",
+    "name": "Leandro Cabrera",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "betis-2627-head-1",
+    "clubId": "betis",
+    "name": "Isco",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "betis-2627-head-2",
+    "clubId": "betis",
+    "name": "Ez Abde",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "betis-2627-head-3",
+    "clubId": "betis",
+    "name": "Cucho Hernández",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "real-madrid-2627-head-1",
+    "clubId": "real-madrid",
+    "name": "Kylian Mbappé",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "real-madrid-2627-head-2",
+    "clubId": "real-madrid",
+    "name": "Jude Bellingham",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "real-madrid-2627-head-3",
+    "clubId": "real-madrid",
+    "name": "Vinícius Júnior",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "real-sociedad-2627-head-1",
+    "clubId": "real-sociedad",
+    "name": "Mikel Oyarzabal",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "real-sociedad-2627-head-2",
+    "clubId": "real-sociedad",
+    "name": "Luka Sučić",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "real-sociedad-2627-head-3",
+    "clubId": "real-sociedad",
+    "name": "Takefusa Kubo",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "sevilla-2627-head-1",
+    "clubId": "sevilla",
+    "name": "Isaac Romero",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "sevilla-2627-head-2",
+    "clubId": "sevilla",
+    "name": "Gabriel Suazo",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "sevilla-2627-head-3",
+    "clubId": "sevilla",
+    "name": "Lucien Agoumé",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "valencia-2627-head-1",
+    "clubId": "valencia",
+    "name": "José Gayà",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "valencia-2627-head-2",
+    "clubId": "valencia",
+    "name": "Javi Guerra",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "valencia-2627-head-3",
+    "clubId": "valencia",
+    "name": "Arnaut Danjuma",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  },
+  {
+    "id": "villarreal-2627-head-1",
+    "clubId": "villarreal",
+    "name": "Georges Mikautadze",
+    "number": 1,
+    "style": "balanced",
+    "referencePath": ""
+  },
+  {
+    "id": "villarreal-2627-head-2",
+    "clubId": "villarreal",
+    "name": "Alberto Moleiro",
+    "number": 2,
+    "style": "power",
+    "referencePath": ""
+  },
+  {
+    "id": "villarreal-2627-head-3",
+    "clubId": "villarreal",
+    "name": "Pape Gueye",
+    "number": 3,
+    "style": "agile",
+    "referencePath": ""
+  }
+]

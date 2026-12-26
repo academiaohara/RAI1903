@@ -99,6 +99,12 @@ export const navItems: NavItem[] = [
         icon: Trophy,
         logo: "/api/game-logo/oraculo",
       },
+      {
+        href: "/juegos/football-heads",
+        label: "RAI Heads",
+        icon: Gamepad2,
+        logo: "/juegos/football-heads.svg",
+      },
     ],
   },
   {

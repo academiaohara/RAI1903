@@ -61,7 +61,7 @@ export function QuinielaUserModal({
   const { data, loading, error } = useQuinielaUserRound(seasonId, open ? userId : null, round);
 
   const matchday = useMemo(() => getMatchdayByRound(matchdays, round), [matchdays, round]);
-  const supportedTeamId = data?.supportedTeamId ?? DEFAULT_SUPPORTED_TEAM_ID;
+  const supportedTeamId = DEFAULT_SUPPORTED_TEAM_ID;
   const scoringContext = useMemo(
     () => buildQuinielaScoringContext(bundles, matchdays, supportedTeamId, getOverride),
     [bundles, getOverride, matchdays, supportedTeamId],

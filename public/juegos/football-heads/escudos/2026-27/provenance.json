@@ -1,0 +1,262 @@
+{
+  "season": "2026/27",
+  "checked": "2026-11-22",
+  "sources": [
+    "https://www.laliga.com/laliga-easports/clubes",
+    "https://www.laliga.com/laliga-hypermotion/clubes"
+  ],
+  "clubs": [
+    {
+      "id": "ceuta",
+      "source": "https://assets.laliga.com/assets/2019/11/18/small/dff48b7d706547a0c406464cb1ee9218.png",
+      "bytes": 66968,
+      "sha256": "cc0418aeb72efd0b1c470b29071e1874710554ed00059f923f8d85c1ce1c4036"
+    },
+    {
+      "id": "albacete",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/albacete.png",
+      "bytes": 30614,
+      "sha256": "b8bc6475133d7d62f6dde14527386ad3de603cc979dfdd7920c0921fe31d6e02"
+    },
+    {
+      "id": "burgos",
+      "source": "https://assets.laliga.com/assets/2021/06/24/small/8de24d38ab1472bbae1620d36582d7bd.png",
+      "bytes": 78929,
+      "sha256": "f9d091a666ca9b0a17077be447d60d35e784b77e63641de8d96640aaa2a30daf"
+    },
+    {
+      "id": "cadiz",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/cadiz.png",
+      "bytes": 44975,
+      "sha256": "021ac9790868eb60e21baf74a894514566f42e6d4769bdb2c424c055117569b8"
+    },
+    {
+      "id": "castellon",
+      "source": "https://assets.laliga.com/assets/2019/11/18/small/0cb9fb4e471b8fe16fe9f6f193188505.png",
+      "bytes": 53543,
+      "sha256": "04f72afb8cff36304a828e0781d98ab97d417fb0bb50f1007860f05360bfa8af"
+    },
+    {
+      "id": "eldense",
+      "source": "https://assets.laliga.com/assets/2023/09/28/small/58b0ce20fa615378dfe4d03ab2ce063e.png",
+      "bytes": 57203,
+      "sha256": "c4b2ec29e9e05c4014d0654ab41e4d5de2e2ee687506ec263302eecbfc506866"
+    },
+    {
+      "id": "leganes",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/leganes.png",
+      "bytes": 52953,
+      "sha256": "7f9545e5f6a748c01ea4581a93d6af7015103134b5c6f98e137a8ebb63ccbf32"
+    },
+    {
+      "id": "tenerife",
+      "source": "https://assets.laliga.com/assets/2026/07/11/small/58984797cc1fe6fdb08c0338719cd0e5.png",
+      "bytes": 48118,
+      "sha256": "ad48b2c3219c4015658e60538051904198cfc74c727d941031763a1186614c97"
+    },
+    {
+      "id": "sabadell",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/sabadell.png",
+      "bytes": 35344,
+      "sha256": "38ed64251a139e03b2552fb28558ff001b4b2009c5d8836e8ccd83d185640b7e"
+    },
+    {
+      "id": "celta-fortuna",
+      "source": "https://assets.laliga.com/assets/2026/06/25/small/5c8f2e006573714fe5c8a7ef2a37122f.png",
+      "bytes": 34074,
+      "sha256": "8977b4b07cfbe0ad2e814f2aaee8e34a116831d5ff7f7b74d0820c28bc65d0d8"
+    },
+    {
+      "id": "cordoba",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/cordoba.png",
+      "bytes": 34665,
+      "sha256": "d71a755c7e43dd86c607c3df9861c23f19731f8e77224c7acf1a31dec8ed5e5c"
+    },
+    {
+      "id": "andorra",
+      "source": "https://assets.laliga.com/assets/2022/06/17/small/33215c0212bcad95cc5d67b2b5a33fb8.png",
+      "bytes": 56723,
+      "sha256": "5c8324863989dd88b2f1b01b22e73b8fc2f92c71326ca4f42d2c9b32042a6a34"
+    },
+    {
+      "id": "girona",
+      "source": "https://assets.laliga.com/assets/2022/06/22/small/8f43addbb29e4a72f5e90b6edfe4728f.png",
+      "bytes": 68551,
+      "sha256": "a71aa463f23c3f4339a499af50d8cf7a50036674043f98b7ac93d53bfb6d1ad8"
+    },
+    {
+      "id": "granada",
+      "source": "https://assets.laliga.com/assets/2023/01/17/small/f5db12f3a29fdfd14a0d50337016dc95.png",
+      "bytes": 46093,
+      "sha256": "3d085e3c39d27158005e0a8e2c0b2a991cf90409ffa2beabfe301a1e8037dda7"
+    },
+    {
+      "id": "real-sociedad-b",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/real-sociedad.png",
+      "bytes": 62344,
+      "sha256": "fdcd9962211e08ae44370bc74a04a3b0bd74d485f8cea4a6b381884af751f863"
+    },
+    {
+      "id": "mallorca",
+      "source": "https://assets.laliga.com/assets/2023/03/22/small/013ae97735bc8e519dcf30f6826168ca.png",
+      "bytes": 62946,
+      "sha256": "1529ef73cf59a58d1f7c4e7d38fc802e68b3ff5d74c92e0745b4a89c40a0e34c"
+    },
+    {
+      "id": "oviedo",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/oviedo.png",
+      "bytes": 26736,
+      "sha256": "7f4241cab00dc7ff322038bcbc42cff5b891cc55441dda097d43332f0addf862"
+    },
+    {
+      "id": "sporting",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/sporting.png",
+      "bytes": 21945,
+      "sha256": "2b7a9d90eb89fdfc701ba1f0017fc955a40aae6b6c95e5a9df68d91b356b21d4"
+    },
+    {
+      "id": "valladolid",
+      "source": "https://assets.laliga.com/assets/2024/06/17/small/1467dcd5efb813a742d86f8eb39504a3.png",
+      "bytes": 84705,
+      "sha256": "8bfaff30c7d59f0f731b85bbadd71e36ece1a7a99113992b1ccb2184ad41e192"
+    },
+    {
+      "id": "eibar",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/eibar.png",
+      "bytes": 33854,
+      "sha256": "b3d2eaff9da42a477abd7e1ca020865fa283e1a859d81f169468b184843f8882"
+    },
+    {
+      "id": "almeria",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/almeria.png",
+      "bytes": 40565,
+      "sha256": "9577fe8af9e726c011e5e0b1b3508c855ffbe32ebe90c110bfce42ccfb3fbed4"
+    },
+    {
+      "id": "las-palmas",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/las-palmas.png",
+      "bytes": 51756,
+      "sha256": "b894c37c80985467012bf3435c14913659bb2ec93187c3e5efcb52b7ea119c31"
+    },
+    {
+      "id": "athletic-club",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/athletic.png",
+      "bytes": 42292,
+      "sha256": "677d7944f97a78198f2b24b26f5a8967abb818c7878b7d0e98ef31610890894f"
+    },
+    {
+      "id": "atletico-madrid",
+      "source": "https://assets.laliga.com/assets/2024/06/17/small/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+      "bytes": 52383,
+      "sha256": "936f124e8a1ddaf9703a99798e33eeeb02b13401c5889da3e942225f789822a4"
+    },
+    {
+      "id": "osasuna",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/osasuna.png",
+      "bytes": 38413,
+      "sha256": "7649390163447b02aa1f617f254c1aef9472e6336f617f5a2c4ec5e0f8128ec2"
+    },
+    {
+      "id": "celta",
+      "source": "https://assets.laliga.com/assets/2025/07/11/small/0a796827f9e758d7d750db805adde7c5.png",
+      "bytes": 34074,
+      "sha256": "8977b4b07cfbe0ad2e814f2aaee8e34a116831d5ff7f7b74d0820c28bc65d0d8"
+    },
+    {
+      "id": "alaves",
+      "source": "https://assets.laliga.com/assets/2020/09/01/small/27002754a98bf535807fe49a24cc63ea.png",
+      "bytes": 82463,
+      "sha256": "7ef5250f69eb5cf55d6de81151653dd44de15677de37cfd2995f8236200786f1"
+    },
+    {
+      "id": "elche",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/elche.png",
+      "bytes": 38572,
+      "sha256": "f50a4eb2c6a70d59216f6538f34a4ed3e1ee44a0b59e244c1ff25b09bce3c52b"
+    },
+    {
+      "id": "barcelona",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/barcelona.png",
+      "bytes": 37900,
+      "sha256": "d6570cf8f784798a501813d1245306b1cb4c45b806dc1df641fad359f76370cf"
+    },
+    {
+      "id": "getafe",
+      "source": "https://assets.laliga.com/assets/2023/05/12/small/dc59645c96bc2c9010341c16dd6d4bfa.png",
+      "bytes": 70185,
+      "sha256": "143d4bb42eb1942c9754f55570a1e930c4a8af4b55312b2ac0592476cbdae16e"
+    },
+    {
+      "id": "levante",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/levante.png",
+      "bytes": 49355,
+      "sha256": "6b718fc9f92d8cab82718bed4c185b99d29f0488f344eeec9482a23e0960fbe8"
+    },
+    {
+      "id": "malaga",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/malaga.png",
+      "bytes": 45540,
+      "sha256": "0e478fba93c23fd9b54c9415954d09296b036353bec5fd1045842aadc4b4a200"
+    },
+    {
+      "id": "racing",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/racing.png",
+      "bytes": 56032,
+      "sha256": "2a8a68ce7d1f3a2799e729d6bb93e55e8b30be8c3afec22d9aacb4fdab1ff839"
+    },
+    {
+      "id": "rayo-vallecano",
+      "source": "https://assets.laliga.com/assets/2023/04/27/small/57d9950a8745ead226c04d37235c0786.png",
+      "bytes": 50796,
+      "sha256": "b825b9cfe58f69c12b19241513887f30a5ce58a04bd44d3670833d3de4e94a8f"
+    },
+    {
+      "id": "deportivo",
+      "source": "https://assets.laliga.com/assets/2026/06/24/small/6b88661529a2c06840c8bf6bddd90970.png",
+      "bytes": 69621,
+      "sha256": "5c445fff6a4f18a16f73a5b8a11d0c228a94d54fb549927a816616c7d9f3afd0"
+    },
+    {
+      "id": "espanyol",
+      "source": "https://assets.laliga.com/assets/2025/07/02/small/e9177f6edd72c6360602adbca85e442f.png",
+      "bytes": 44212,
+      "sha256": "2f3ebddd6b02dc768fd72df1d47c9eda127e48a7559e115bb8bd34732272bc4e"
+    },
+    {
+      "id": "betis",
+      "source": "https://assets.laliga.com/assets/2022/09/15/small/e4a09419d3bd115b8f3dab73d480e146.png",
+      "bytes": 49193,
+      "sha256": "8378521a992a976818b45a9a682a25bd965776642cccf93606563cac00b2f4f6"
+    },
+    {
+      "id": "real-madrid",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/real-madrid.png",
+      "bytes": 59616,
+      "sha256": "eb71e338ba90bab3ba65a4cc2b730010759b41aa7f3b47f751a756633b0c3031"
+    },
+    {
+      "id": "real-sociedad",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/real-sociedad.png",
+      "bytes": 62344,
+      "sha256": "fdcd9962211e08ae44370bc74a04a3b0bd74d485f8cea4a6b381884af751f863"
+    },
+    {
+      "id": "sevilla",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/sevilla.png",
+      "bytes": 42832,
+      "sha256": "6e97fff5769bc5649eb28d713c7d6fbfedda08231ae26e64e2a22759c1e3e204"
+    },
+    {
+      "id": "valencia",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/valencia.png",
+      "bytes": 42379,
+      "sha256": "2f326d6b951b36eef16b2d120b9242c9692d80a12c63f5050d87f7cafeaa9883"
+    },
+    {
+      "id": "villarreal",
+      "source": "https://assets.laliga.com/assets/2019/06/07/small/villarreal.png",
+      "bytes": 53163,
+      "sha256": "d01050b4e3ea392f5552804c31e961929e05a0a9c2903680e55b96fbb9dc6847"
+    }
+  ]
+}

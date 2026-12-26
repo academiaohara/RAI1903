@@ -9,6 +9,7 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "verify:rfef-rules": "npx --yes tsx scripts/verify-rfef-rules.ts",
+    "verify:football-heads": "npx --yes tsx scripts/verify-football-heads.ts && npx --yes tsx scripts/verify-football-heads-divisions.ts && npx --yes tsx scripts/verify-football-heads-division-data.ts && npx --yes tsx scripts/verify-football-heads-preview.ts && npx --yes tsx scripts/verify-football-heads-engine.ts && npx --yes tsx scripts/verify-football-heads-input.ts && npx --yes tsx scripts/verify-football-heads-achievements.ts && npx --yes tsx scripts/verify-football-heads-original.ts && node scripts/football-heads-original/verify-classic-spawns.mjs && node scripts/football-heads-original/verify-startup.mjs && node scripts/football-heads-original/verify-head-transform.mjs && node scripts/football-heads-original/verify-goal-label.mjs && node scripts/football-heads-original/verify-visitor-head.mjs && node scripts/football-heads-original/verify-round-score.mjs && node scripts/football-heads-original/verify-var-panel.mjs && node scripts/football-heads-original/verify-head-alpha.mjs && npx --yes tsx scripts/verify-football-heads-club-selection.ts",
     "sync:news": "node --experimental-strip-types scripts/sync-news-from-urls.ts",
     "sync:escudos": "node --experimental-strip-types scripts/sync-escudos-manifest.ts",
     "sync:estadios": "node --experimental-strip-types scripts/sync-stadium-manifest.ts",

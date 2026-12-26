@@ -1,0 +1,388 @@
+{
+  "batch": "c",
+  "season": "2026-27",
+  "assetType": "player-head-pixel-art",
+  "styleReferenceRole": "Style only; each identity comes solely from that player's first photo.",
+  "preparation": {
+    "pipeline1": "sharp(source).trim().resize(72,72,{fit:'contain',kernel:'nearest',background:{r:0,g:0,b:0,alpha:0}}).extend({top:4,bottom:4,left:4,right:4,background:{r:0,g:0,b:0,alpha:0}}).toBuffer()",
+    "pipeline2": "sharp(buffer).resize(160,160,{kernel:'nearest'}).png({compressionLevel:9}).toFile(final)",
+    "originalsPreserved": true
+  },
+  "assets": [
+    {
+      "id": "depor-fabril-2627-head-1",
+      "name": "Kevin Sánchez",
+      "referencePath": "Football heads/Depor B/Kevin Sánchez.png",
+      "identity": "Preserve his very short bleached silver-blond hair, clean-shaven youthful face, light skin, broad open toothy smile, eyebrow shape, ears and jaw from reference image 1.",
+      "prompt": "Use case: stylized-concept.\nAsset type: original recognizable football-player head sprite for RAI Heads.\nSubject: Kevin Sánchez, identity from reference image 1 ONLY.\nInput image 1 is the identity photo of this specific player. Input image 2 is the approved MASTER pixel-art head, supplied ONLY as a style reference: copy its pixel grid language, stepped silhouette, compact composition, dark outlines and flat palette handling. Do NOT copy Cayarga's hairstyle, hair color, skin tone, facial proportions, beard or other identity features from the master.\nPreserve his very short bleached silver-blond hair, clean-shaven youthful face, light skin, broad open toothy smile, eyebrow shape, ears and jaw from reference image 1.\nCreate one original head only, three-quarter view looking RIGHT. Include the complete hair, face, ears and chin. No neck, shoulders, shirt, torso or body. Make this player's likeness recognizable even at a tiny size.\nStyle: genuine native 80x80 pixel art, large crisp square pixel clusters, visibly stair-stepped edges, dark 1–2 pixel outline, only 3–4 flat tones per material, upper-left light. Match the approved master visually while retaining ONLY this player's identity.\nComposition: centered single head with generous truly transparent alpha margin on every side. Transparent PNG cutout, no background, no checkerboard pattern.\nAvoid smooth illustration, antialiasing, blur, photorealism, gradients, semi-realistic airbrushing, text, numbers, logos, watermarks, extra heads and decorative elements.",
+      "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "referencedImagePaths": [
+        "C:/Users/34717/Desktop/RAI1903-main/Football heads/Depor B/Kevin Sánchez.png",
+        "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png"
+      ],
+      "generatedSourcePath": "C:\\Users\\34717\\.codex\\generated_images\\01a1f05a-6e69-74f0-927f-5c20291473b4\\exec-727beddf-86f1-470f-b7ca-db9b085c324e.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/depor-fabril-2627-head-1.png",
+      "generationTool": "built-in image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedSourceMetadata": {
+        "width": 1254,
+        "height": 1254,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "13866580ef9a280d5f9a007e590573f190b1137280ae66593cbccdaf184e2c89"
+      },
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "format": "png",
+        "channels": 4,
+        "hasAlpha": true,
+        "bytes": 10151,
+        "alphaPixels": {
+          "transparent": 12644,
+          "opaque": 16,
+          "partial": 12940
+        },
+        "transparentMargins": {
+          "left": 24,
+          "top": 8,
+          "right": 26,
+          "bottom": 8
+        },
+        "twoByTwoBlocksIdentical": true,
+        "sha256": "4d531f6bcb397c3630ad7ba0253bee394d3a29f7ebafa43cbb049b50b572487c"
+      },
+      "identityReferenceMetadata": {
+        "width": 220,
+        "height": 276,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "2e062928c313630c41c2f1e4b78670e7eef6924b92107d08b8d42766eaf50fde"
+      },
+      "visualReview": {
+        "inspectedOriginalPhoto": true,
+        "inspectedMaster": true,
+        "inspectedFinalAt160": true,
+        "view": "three-quarter facing right",
+        "headOnly": true,
+        "noTextOrLogos": true,
+        "transparentMarginPresent": true,
+        "notes": "Preserve his very short bleached silver-blond hair, clean-shaven youthful face, light skin, broad open toothy smile, eyebrow shape, ears and jaw from reference image 1."
+      }
+    },
+    {
+      "id": "depor-fabril-2627-head-2",
+      "name": "Martín Ochoa",
+      "referencePath": "Football heads/Depor B/Martín Ochoa.png",
+      "identity": "Preserve his short dark swept-back hair with neat sides, clean-shaven youthful face, light skin, dark eyebrows, prominent ears, angular jaw and small toothy smile from reference image 1.",
+      "prompt": "Use case: stylized-concept.\nAsset type: original recognizable football-player head sprite for RAI Heads.\nSubject: Martín Ochoa, identity from reference image 1 ONLY.\nInput image 1 is the identity photo of this specific player. Input image 2 is the approved MASTER pixel-art head, supplied ONLY as a style reference: copy its pixel grid language, stepped silhouette, compact composition, dark outlines and flat palette handling. Do NOT copy Cayarga's hairstyle, hair color, skin tone, facial proportions, beard or other identity features from the master.\nPreserve his short dark swept-back hair with neat sides, clean-shaven youthful face, light skin, dark eyebrows, prominent ears, angular jaw and small toothy smile from reference image 1.\nCreate one original head only, three-quarter view looking RIGHT. Include the complete hair, face, ears and chin. No neck, shoulders, shirt, torso or body. Make this player's likeness recognizable even at a tiny size.\nStyle: genuine native 80x80 pixel art, large crisp square pixel clusters, visibly stair-stepped edges, dark 1–2 pixel outline, only 3–4 flat tones per material, upper-left light. Match the approved master visually while retaining ONLY this player's identity.\nComposition: centered single head with generous truly transparent alpha margin on every side. Transparent PNG cutout, no background, no checkerboard pattern.\nAvoid smooth illustration, antialiasing, blur, photorealism, gradients, semi-realistic airbrushing, text, numbers, logos, watermarks, extra heads and decorative elements.",
+      "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "referencedImagePaths": [
+        "C:/Users/34717/Desktop/RAI1903-main/Football heads/Depor B/Martín Ochoa.png",
+        "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png"
+      ],
+      "generatedSourcePath": "C:\\Users\\34717\\.codex\\generated_images\\01a1f05a-6e69-74f0-927f-5c20291473b4\\exec-57748cb5-3b11-4a17-9284-c89f61de2f67.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/depor-fabril-2627-head-2.png",
+      "generationTool": "built-in image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedSourceMetadata": {
+        "width": 1254,
+        "height": 1254,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "474f18f1b797bbff0c3164043336599a37c97e97e92555d01492e6b95645d310"
+      },
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "format": "png",
+        "channels": 4,
+        "hasAlpha": true,
+        "bytes": 9444,
+        "alphaPixels": {
+          "transparent": 12900,
+          "opaque": 12,
+          "partial": 12688
+        },
+        "transparentMargins": {
+          "left": 26,
+          "top": 8,
+          "right": 26,
+          "bottom": 8
+        },
+        "twoByTwoBlocksIdentical": true,
+        "sha256": "201b16b587a0861d40e0630f8ec083ef34487d494f71de2646536ee97ce1f8c4"
+      },
+      "identityReferenceMetadata": {
+        "width": 220,
+        "height": 276,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "e7aae6eee37c51d9fd89722e46af712cec85857d9d777dec12a92387a5521f62"
+      },
+      "visualReview": {
+        "inspectedOriginalPhoto": true,
+        "inspectedMaster": true,
+        "inspectedFinalAt160": true,
+        "view": "three-quarter facing right",
+        "headOnly": true,
+        "noTextOrLogos": true,
+        "transparentMarginPresent": true,
+        "notes": "Preserve his short dark swept-back hair with neat sides, clean-shaven youthful face, light skin, dark eyebrows, prominent ears, angular jaw and small toothy smile from reference image 1."
+      }
+    },
+    {
+      "id": "depor-fabril-2627-head-3",
+      "name": "Rubén López",
+      "referencePath": "Football heads/Depor B/Rubén López.png",
+      "identity": "Preserve his short brown hair swept up and back with a side part, light skin, subtle short stubble, broad jaw, eyebrow shape, ears and gentle slightly open smile from reference image 1.",
+      "prompt": "Use case: stylized-concept.\nAsset type: original recognizable football-player head sprite for RAI Heads.\nSubject: Rubén López, identity from reference image 1 ONLY.\nInput image 1 is the identity photo of this specific player. Input image 2 is the approved MASTER pixel-art head, supplied ONLY as a style reference: copy its pixel grid language, stepped silhouette, compact composition, dark outlines and flat palette handling. Do NOT copy Cayarga's hairstyle, hair color, skin tone, facial proportions, beard or other identity features from the master.\nPreserve his short brown hair swept up and back with a side part, light skin, subtle short stubble, broad jaw, eyebrow shape, ears and gentle slightly open smile from reference image 1.\nCreate one original head only, three-quarter view looking RIGHT. Include the complete hair, face, ears and chin. No neck, shoulders, shirt, torso or body. Make this player's likeness recognizable even at a tiny size.\nStyle: genuine native 80x80 pixel art, large crisp square pixel clusters, visibly stair-stepped edges, dark 1–2 pixel outline, only 3–4 flat tones per material, upper-left light. Match the approved master visually while retaining ONLY this player's identity.\nComposition: centered single head with generous truly transparent alpha margin on every side. Transparent PNG cutout, no background, no checkerboard pattern.\nAvoid smooth illustration, antialiasing, blur, photorealism, gradients, semi-realistic airbrushing, text, numbers, logos, watermarks, extra heads and decorative elements.",
+      "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "referencedImagePaths": [
+        "C:/Users/34717/Desktop/RAI1903-main/Football heads/Depor B/Rubén López.png",
+        "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png"
+      ],
+      "generatedSourcePath": "C:\\Users\\34717\\.codex\\generated_images\\01a1f05a-6e69-74f0-927f-5c20291473b4\\exec-416bf3a0-2597-442f-ad70-a3758d5132ed.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/depor-fabril-2627-head-3.png",
+      "generationTool": "built-in image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedSourceMetadata": {
+        "width": 1254,
+        "height": 1254,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "0835d64a9e7d1c483e0ec337ba46d8171857eecc5229b6f9497120b1d309437d"
+      },
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "format": "png",
+        "channels": 4,
+        "hasAlpha": true,
+        "bytes": 10640,
+        "alphaPixels": {
+          "transparent": 11780,
+          "opaque": 8,
+          "partial": 13812
+        },
+        "transparentMargins": {
+          "left": 22,
+          "top": 8,
+          "right": 24,
+          "bottom": 8
+        },
+        "twoByTwoBlocksIdentical": true,
+        "sha256": "0f9906efc38af36d824e2eb8c8c97b162a45723eb699f519c8c2b02917676310"
+      },
+      "identityReferenceMetadata": {
+        "width": 220,
+        "height": 276,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "bf4d907edecf9821de422b6b43fb68f0304ea61aa96abfad78b54bbb60f377b4"
+      },
+      "visualReview": {
+        "inspectedOriginalPhoto": true,
+        "inspectedMaster": true,
+        "inspectedFinalAt160": true,
+        "view": "three-quarter facing right",
+        "headOnly": true,
+        "noTextOrLogos": true,
+        "transparentMarginPresent": true,
+        "notes": "Preserve his short brown hair swept up and back with a side part, light skin, subtle short stubble, broad jaw, eyebrow shape, ears and gentle slightly open smile from reference image 1."
+      }
+    },
+    {
+      "id": "extremadura-2627-head-1",
+      "name": "Escudero",
+      "referencePath": "Football heads/Extremadura/Escudero.png",
+      "identity": "Preserve his dense brown upswept quiff with short sides, strong dark brows, light olive skin, short full brown beard and moustache, straight serious lips, prominent ears and angular lower face from reference image 1.",
+      "prompt": "Use case: stylized-concept.\nAsset type: original recognizable football-player head sprite for RAI Heads.\nSubject: Escudero, identity from reference image 1 ONLY.\nInput image 1 is the identity photo of this specific player. Input image 2 is the approved MASTER pixel-art head, supplied ONLY as a style reference: copy its pixel grid language, stepped silhouette, compact composition, dark outlines and flat palette handling. Do NOT copy Cayarga's hairstyle, hair color, skin tone, facial proportions, beard or other identity features from the master.\nPreserve his dense brown upswept quiff with short sides, strong dark brows, light olive skin, short full brown beard and moustache, straight serious lips, prominent ears and angular lower face from reference image 1.\nCreate one original head only, three-quarter view looking RIGHT. Include the complete hair, face, ears and chin. No neck, shoulders, shirt, torso or body. Make this player's likeness recognizable even at a tiny size.\nStyle: genuine native 80x80 pixel art, large crisp square pixel clusters, visibly stair-stepped edges, dark 1–2 pixel outline, only 3–4 flat tones per material, upper-left light. Match the approved master visually while retaining ONLY this player's identity.\nComposition: centered single head with generous truly transparent alpha margin on every side. Transparent PNG cutout, no background, no checkerboard pattern.\nAvoid smooth illustration, antialiasing, blur, photorealism, gradients, semi-realistic airbrushing, text, numbers, logos, watermarks, extra heads and decorative elements.",
+      "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "referencedImagePaths": [
+        "C:/Users/34717/Desktop/RAI1903-main/Football heads/Extremadura/Escudero.png",
+        "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png"
+      ],
+      "generatedSourcePath": "C:\\Users\\34717\\.codex\\generated_images\\01a1f05a-6e69-74f0-927f-5c20291473b4\\exec-48566703-9436-4bf6-84ad-ccf04e7790b8.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/extremadura-2627-head-1.png",
+      "generationTool": "built-in image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedSourceMetadata": {
+        "width": 1268,
+        "height": 1241,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "3e0a7e5f9957b88264051a90e245b5cb3681c014aa1ce85ee7b334916b1a676a"
+      },
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "format": "png",
+        "channels": 4,
+        "hasAlpha": true,
+        "bytes": 10722,
+        "alphaPixels": {
+          "transparent": 12220,
+          "opaque": 12,
+          "partial": 13368
+        },
+        "transparentMargins": {
+          "left": 22,
+          "top": 8,
+          "right": 24,
+          "bottom": 8
+        },
+        "twoByTwoBlocksIdentical": true,
+        "sha256": "2e6dc37d03862e685a77c9b8868f7c1b2b71d0b0e07f63fa461c049d0eed1241"
+      },
+      "identityReferenceMetadata": {
+        "width": 220,
+        "height": 276,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "7a6dfcbcceee3285fec1fbdd048592b76866993365e3ddadedfe37dbeb8a5754"
+      },
+      "visualReview": {
+        "inspectedOriginalPhoto": true,
+        "inspectedMaster": true,
+        "inspectedFinalAt160": true,
+        "view": "three-quarter facing right",
+        "headOnly": true,
+        "noTextOrLogos": true,
+        "transparentMarginPresent": true,
+        "notes": "Preserve his dense brown upswept quiff with short sides, strong dark brows, light olive skin, short full brown beard and moustache, straight serious lips, prominent ears and angular lower face from reference image 1."
+      }
+    },
+    {
+      "id": "extremadura-2627-head-2",
+      "name": "Kike Márquez",
+      "referencePath": "Football heads/Extremadura/Kike Márquez.png",
+      "identity": "Preserve his very short dark close-cropped hair with neat sides, warm tan skin, light dark stubble, distinctive narrower eyes, straight eyebrows, long oval face, ears and gently open toothy smile from reference image 1.",
+      "prompt": "Use case: stylized-concept.\nAsset type: original recognizable football-player head sprite for RAI Heads.\nSubject: Kike Márquez, identity from reference image 1 ONLY.\nInput image 1 is the identity photo of this specific player. Input image 2 is the approved MASTER pixel-art head, supplied ONLY as a style reference: copy its pixel grid language, stepped silhouette, compact composition, dark outlines and flat palette handling. Do NOT copy Cayarga's hairstyle, hair color, skin tone, facial proportions, beard or other identity features from the master.\nPreserve his very short dark close-cropped hair with neat sides, warm tan skin, light dark stubble, distinctive narrower eyes, straight eyebrows, long oval face, ears and gently open toothy smile from reference image 1.\nCreate one original head only, three-quarter view looking RIGHT. Include the complete hair, face, ears and chin. No neck, shoulders, shirt, torso or body. Make this player's likeness recognizable even at a tiny size.\nStyle: genuine native 80x80 pixel art, large crisp square pixel clusters, visibly stair-stepped edges, dark 1–2 pixel outline, only 3–4 flat tones per material, upper-left light. Match the approved master visually while retaining ONLY this player's identity.\nComposition: centered single head with generous truly transparent alpha margin on every side. Transparent PNG cutout, no background, no checkerboard pattern.\nAvoid smooth illustration, antialiasing, blur, photorealism, gradients, semi-realistic airbrushing, text, numbers, logos, watermarks, extra heads and decorative elements.",
+      "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "referencedImagePaths": [
+        "C:/Users/34717/Desktop/RAI1903-main/Football heads/Extremadura/Kike Márquez.png",
+        "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png"
+      ],
+      "generatedSourcePath": "C:\\Users\\34717\\.codex\\generated_images\\01a1f05a-6e69-74f0-927f-5c20291473b4\\exec-5559f690-3730-4bb3-bf6f-3adeec477612.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/extremadura-2627-head-2.png",
+      "generationTool": "built-in image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedSourceMetadata": {
+        "width": 1254,
+        "height": 1254,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "8c49065c57ef840930bf4190b649652916726c4706e48a6c813cc8a910fe8f76"
+      },
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "format": "png",
+        "channels": 4,
+        "hasAlpha": true,
+        "bytes": 9709,
+        "alphaPixels": {
+          "transparent": 13012,
+          "opaque": 24,
+          "partial": 12564
+        },
+        "transparentMargins": {
+          "left": 26,
+          "top": 8,
+          "right": 28,
+          "bottom": 8
+        },
+        "twoByTwoBlocksIdentical": true,
+        "sha256": "3db21d28e0dee2019283634a3e1a1f09a0eba2d66156f22c0a5d62340784b781"
+      },
+      "identityReferenceMetadata": {
+        "width": 220,
+        "height": 276,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "4acef4a2618158529ac91049e0ad75b155f4f7ec38bb612935cdf64d1276c237"
+      },
+      "visualReview": {
+        "inspectedOriginalPhoto": true,
+        "inspectedMaster": true,
+        "inspectedFinalAt160": true,
+        "view": "three-quarter facing right",
+        "headOnly": true,
+        "noTextOrLogos": true,
+        "transparentMarginPresent": true,
+        "notes": "Preserve his very short dark close-cropped hair with neat sides, warm tan skin, light dark stubble, distinctive narrower eyes, straight eyebrows, long oval face, ears and gently open toothy smile from reference image 1."
+      }
+    },
+    {
+      "id": "extremadura-2627-head-3",
+      "name": "Zarfino",
+      "referencePath": "Football heads/Extremadura/Zarfino.png",
+      "identity": "Preserve his dark brown hair brushed upward and diagonally to one side with short sides, warm light olive skin, clearly defined short full beard and moustache, thick eyebrows, strong squared jaw, ears and slight parted-lip smile from reference image 1.",
+      "prompt": "Use case: stylized-concept.\nAsset type: original recognizable football-player head sprite for RAI Heads.\nSubject: Zarfino, identity from reference image 1 ONLY.\nInput image 1 is the identity photo of this specific player. Input image 2 is the approved MASTER pixel-art head, supplied ONLY as a style reference: copy its pixel grid language, stepped silhouette, compact composition, dark outlines and flat palette handling. Do NOT copy Cayarga's hairstyle, hair color, skin tone, facial proportions, beard or other identity features from the master.\nPreserve his dark brown hair brushed upward and diagonally to one side with short sides, warm light olive skin, clearly defined short full beard and moustache, thick eyebrows, strong squared jaw, ears and slight parted-lip smile from reference image 1.\nCreate one original head only, three-quarter view looking RIGHT. Include the complete hair, face, ears and chin. No neck, shoulders, shirt, torso or body. Make this player's likeness recognizable even at a tiny size.\nStyle: genuine native 80x80 pixel art, large crisp square pixel clusters, visibly stair-stepped edges, dark 1–2 pixel outline, only 3–4 flat tones per material, upper-left light. Match the approved master visually while retaining ONLY this player's identity.\nComposition: centered single head with generous truly transparent alpha margin on every side. Transparent PNG cutout, no background, no checkerboard pattern.\nAvoid smooth illustration, antialiasing, blur, photorealism, gradients, semi-realistic airbrushing, text, numbers, logos, watermarks, extra heads and decorative elements.",
+      "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+      "referencedImagePaths": [
+        "C:/Users/34717/Desktop/RAI1903-main/Football heads/Extremadura/Zarfino.png",
+        "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png"
+      ],
+      "generatedSourcePath": "C:\\Users\\34717\\.codex\\generated_images\\01a1f05a-6e69-74f0-927f-5c20291473b4\\exec-be812cc9-7580-44a9-855d-399dff689f28.png",
+      "finalPath": "public/juegos/football-heads/cabezas/2026-27/extremadura-2627-head-3.png",
+      "generationTool": "built-in image_gen.imagegen",
+      "transparentBackground": true,
+      "generatedSourceMetadata": {
+        "width": 1254,
+        "height": 1254,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "8a0b8a4990e07bd5030a2e03a983f07cb6bff55583eee0098bba8421bdc4d97f"
+      },
+      "finalMetadata": {
+        "width": 160,
+        "height": 160,
+        "format": "png",
+        "channels": 4,
+        "hasAlpha": true,
+        "bytes": 10043,
+        "alphaPixels": {
+          "transparent": 12720,
+          "opaque": 44,
+          "partial": 12836
+        },
+        "transparentMargins": {
+          "left": 26,
+          "top": 8,
+          "right": 26,
+          "bottom": 8
+        },
+        "twoByTwoBlocksIdentical": true,
+        "sha256": "00cce97e7779a110d2c72e4f9e2e0993704f9785b458e62c4786768a7867d3b9"
+      },
+      "identityReferenceMetadata": {
+        "width": 220,
+        "height": 276,
+        "format": "png",
+        "hasAlpha": true,
+        "sha256": "c4f42da96767abe6a042fbf7aea9b705da5793a9a7ba0ffa239054a39741b174"
+      },
+      "visualReview": {
+        "inspectedOriginalPhoto": true,
+        "inspectedMaster": true,
+        "inspectedFinalAt160": true,
+        "view": "three-quarter facing right",
+        "headOnly": true,
+        "noTextOrLogos": true,
+        "transparentMarginPresent": true,
+        "notes": "Preserve his dark brown hair brushed upward and diagonally to one side with short sides, warm light olive skin, clearly defined short full beard and moustache, thick eyebrows, strong squared jaw, ears and slight parted-lip smile from reference image 1."
+      }
+    }
+  ],
+  "preparedAt": "2026-11-21T13:03:19.126Z",
+  "styleReference": {
+    "path": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+    "role": "STYLE ONLY; identity comes from each player photo",
+    "width": 1254,
+    "height": 1254,
+    "hasAlpha": true,
+    "sha256": "67cf754567174246dd123cd60be56fb5b2361c395723029491343ef7bb1d5d0b"
+  }
+}

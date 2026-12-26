@@ -4,10 +4,8 @@ import { OpponentCrest } from "@/components/OpponentCrest";
 import { TeamCrest } from "@/components/TeamCrest";
 import { TeamLink } from "@/components/TeamLink";
 import { SplitDateInput } from "@/components/calendar/SplitDateInput";
-import { MatchGoalsInCard } from "@/components/jornadas/MatchGoalsSide";
 import { useInlineEditing } from "@/components/inline-editing/InlineEditingProvider";
 import { useSeason } from "@/components/season/SeasonProvider";
-import { getCompeticionSquadData } from "@/lib/competicion-squad";
 import { DEFAULT_KICKOFF_UTC } from "@/lib/match-kickoff-time";
 import {
   mergeUtcDateAndTime,
@@ -53,7 +51,7 @@ export function JornadaMatchRow({
   grupo = "1",
 }: JornadaMatchRowProps) {
   const { editMode, getOverride, mergeSaveValue } = useInlineEditing();
-  const { bundles, viewedSeason } = useSeason();
+  const { bundles } = useSeason();
   const override = readMatchResultOverride<Partial<JornadaFixture>>(getOverride, gender, fixture.id) ?? {};
   const editedFixture = applyJornadaFixtureOverride(fixture, override);
   const showCrests = showCrestsProp ?? true;
@@ -68,24 +66,6 @@ export function JornadaMatchRow({
     }
     return resolveGroupTeams(bundles, gender, "1");
   }, [bundles, gender, grupo]);
-
-  const homeTeam = groupTeams.find((team) => team.id === editedFixture.homeTeamId);
-  const awayTeam = groupTeams.find((team) => team.id === editedFixture.awayTeamId);
-  const homeSquad = useMemo(
-    () =>
-      homeTeam
-        ? getCompeticionSquadData(gender, homeTeam, bundles, viewedSeason.label).squad
-        : [],
-    [bundles, gender, homeTeam, viewedSeason.label],
-  );
-  const awaySquad = useMemo(
-    () =>
-      awayTeam
-        ? getCompeticionSquadData(gender, awayTeam, bundles, viewedSeason.label).squad
-        : [],
-    [bundles, gender, awayTeam, viewedSeason.label],
-  );
-  const showGoalsEditor = gender === "masculino" && grupo === "1";
 
   const savePatch = (patch: Partial<JornadaFixture>) => {
     const next: Partial<JornadaFixture> = { ...patch };
@@ -323,17 +303,6 @@ export function JornadaMatchRow({
         ) : null}
       </div>
       </div>
-
-      <MatchGoalsInCard
-        fixture={editedFixture}
-        gender={gender}
-        homeSquad={homeSquad}
-        awaySquad={awaySquad}
-        editMode={editMode}
-        showGoalsEditor={showGoalsEditor}
-        getOverride={getOverride}
-        mergeSaveValue={mergeSaveValue}
-      />
     </article>
   );
 }

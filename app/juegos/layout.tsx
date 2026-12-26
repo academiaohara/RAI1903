@@ -25,6 +25,7 @@ function resolveGameMode(pathname: string): GameModeId {
 
 export default function JuegosLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isArcade = pathname.startsWith("/juegos/football-heads");
   const gameMode = resolveGameMode(pathname);
 
   const sectionTabs = GAME_TABS.map((tab) => ({
@@ -39,7 +40,7 @@ export default function JuegosLayout({ children }: { children: React.ReactNode }
           <nav className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto" aria-label="Juegos">
             {GAME_MODES.map((mode) => {
               const href = gameModeHref(mode.id);
-              const active = gameMode === mode.id;
+              const active = !isArcade && gameMode === mode.id;
               const logo = mode.id === "quiniela"
                 ? "/juegos/rainielav2.svg"
                 : mode.id === "quinigol"
@@ -64,12 +65,26 @@ export default function JuegosLayout({ children }: { children: React.ReactNode }
                 </Link>
               );
             })}
+            <Link
+              href={"/juegos/football-heads" as Route}
+              aria-label="RAI Heads"
+              title="RAI Heads"
+              aria-current={isArcade ? "page" : undefined}
+              className={cn(
+                "flex h-14 w-20 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1 transition",
+                isArcade ? "border-[#214C9B] bg-blue-50 shadow-sm" : "border-transparent hover:border-[#214C9B]/25 hover:bg-white",
+              )}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/juegos/football-heads/cabezas/2026-27/real-aviles-industrial-2627-head-3-v2.png" alt="" className="h-8 w-9 object-contain" />
+              <span className="whitespace-nowrap text-[10px] font-black leading-none tracking-tight text-[#002b69]">RAI <span className="text-[#d90b1b]">HEADS</span></span>
+            </Link>
           </nav>
-          <SeasonSelector className="border-[#214C9B]/20 sm:w-auto sm:shrink-0" />
+          {!isArcade && <SeasonSelector className="border-[#214C9B]/20 sm:w-auto sm:shrink-0" />}
         </div>
-        <SectionTabs tabs={sectionTabs} className="min-w-0" />
+        {!isArcade && <SectionTabs tabs={sectionTabs} className="min-w-0" />}
       </div>
-      <SectionUnderConstructionGate
+      {isArcade ? children : <SectionUnderConstructionGate
         scope="masculino"
         section="jornadas"
         labelOverride={GAME_MODE_LABELS[gameMode]}
@@ -77,7 +92,7 @@ export default function JuegosLayout({ children }: { children: React.ReactNode }
         publicHintOverride="Estamos preparando los juegos para esta temporada. Selecciona otra temporada arriba para ver pronósticos, resultados y ranking de temporadas anteriores."
       >
         {children}
-      </SectionUnderConstructionGate>
+      </SectionUnderConstructionGate>}
     </div>
   );
 }

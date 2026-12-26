@@ -13,8 +13,7 @@ import { useGameJornadaRound } from "@/hooks/useGameJornadaRound";
 import { useQuinielaSeason } from "@/hooks/useQuinielaSeason";
 import { buildQuinielaScoringContext, getSupportedTeamSquad, scoringOptionsForMatch } from "@/lib/quiniela/scoring-context";
 import { quinielaRequiresAuth } from "@/lib/quiniela-storage";
-import { loadSupportedTeamId, saveSupportedTeamId } from "@/lib/quiniela-supported-team";
-import { SupportedTeamLastMatch, SupportedTeamPicker } from "@/components/quiniela/SupportedTeamSection";
+import { DEFAULT_SUPPORTED_TEAM_ID } from "@/lib/quiniela-supported-team";
 import type { CompetitionSeasonId } from "@/data/mock";
 import {
   countFinishedMatches,
@@ -33,7 +32,6 @@ import { loadQuinielaState, saveQuinielaPredictions, saveQuinielaRound } from "@
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { resolveUserHandle } from "@/lib/auth/profile";
-import { getTeamById } from "@/lib/quiniela";
 import {
   isValidQuinielaScorerSelection,
   withResolvedScorer,
@@ -48,7 +46,6 @@ type PronosticosBodyProps = {
   currentRound: number;
   totalRounds: number;
   bundlesLoading: boolean;
-  onFeaturedTeamNameChange?: (name: string) => void;
 };
 
 function PronosticosBody({
@@ -58,18 +55,17 @@ function PronosticosBody({
   currentRound,
   totalRounds,
   bundlesLoading,
-  onFeaturedTeamNameChange,
 }: PronosticosBodyProps) {
   const { alert } = useAppDialog();
   const { bundles, viewedSeason, getCompetitionConfig } = useSeason();
   const { canEdit: isCmsEditor, getOverride } = useInlineEditing();
-  const [supportedTeamId, setSupportedTeamId] = useState<string | null>(null);
+  const supportedTeamId = DEFAULT_SUPPORTED_TEAM_ID;
   const scoringContext = useMemo(
     () =>
       buildQuinielaScoringContext(
         bundles,
         matchdays,
-        supportedTeamId ?? undefined,
+        supportedTeamId,
         getOverride,
       ),
     [bundles, getOverride, matchdays, supportedTeamId],
@@ -92,10 +88,6 @@ function PronosticosBody({
       setSavedRounds(state.savedRounds);
       setUserId(user?.id ?? null);
       setUserHandle(user ? await resolveUserHandle(user) : "@usuario");
-      const hasSaved =
-        Object.keys(state.savedRounds).length > 0 || Object.keys(state.predictions).length > 0;
-      const teamId = await loadSupportedTeamId(user?.id ?? null, { hasSavedQuiniela: hasSaved });
-      setSupportedTeamId(teamId);
       setIsEditing(false);
       setHydrated(true);
     };
@@ -124,7 +116,7 @@ function PronosticosBody({
 
   const selectedMatchday = useMemo(() => getMatchdayByRound(matchdays, round), [matchdays, round]);
   const orderedMatches = useMemo(
-    () => sortQuinielaMatches(selectedMatchday.matches, supportedTeamId ?? undefined),
+    () => sortQuinielaMatches(selectedMatchday.matches, supportedTeamId),
     [selectedMatchday.matches, supportedTeamId],
   );
   const hasMatchesForRound = selectedMatchday.matches.length > 0;
@@ -150,7 +142,7 @@ function PronosticosBody({
     () =>
       Object.fromEntries(
         selectedMatchday.matches
-          .filter((match) => match.status === "finished" && isFeaturedTeamMatch(match, supportedTeamId ?? "") && (predictions[match.id]?.scorerId || predictions[match.id]?.scorer))
+          .filter((match) => match.status === "finished" && isFeaturedTeamMatch(match, supportedTeamId) && (predictions[match.id]?.scorerId || predictions[match.id]?.scorer))
           .map((match) => [
             match.id,
             isScorerPredictionCorrect(
@@ -189,8 +181,8 @@ function PronosticosBody({
       await alert("Inicia sesión para guardar tu quiniela y aparecer en el ranking.");
       return;
     }
-    if (!isMatchdayComplete(selectedMatchday, predictions, supportedTeamId ?? undefined)) {
-      await alert("Completa los 10 partidos (signo 1-X-2 y porra de tu equipo si aplica) antes de guardar.");
+    if (!isMatchdayComplete(selectedMatchday, predictions, supportedTeamId)) {
+      await alert("Completa los 10 partidos (signo 1-X-2 y porra del Avilés si aplica) antes de guardar.");
       return;
     }
     const normalizedPredictions = Object.fromEntries(
@@ -200,12 +192,12 @@ function PronosticosBody({
       ]),
     );
     const hasInvalidScorer = selectedMatchday.matches.some((match) => {
-      if (!isFeaturedTeamMatch(match, supportedTeamId ?? "")) return false;
+      if (!isFeaturedTeamMatch(match, supportedTeamId)) return false;
       const prediction = normalizedPredictions[match.id];
       return !isValidQuinielaScorerSelection(featuredSquad, prediction?.scorerId, prediction?.scorer);
     });
     if (hasInvalidScorer) {
-      await alert("Selecciona el goleador de tu equipo en la lista de la plantilla.");
+      await alert("Selecciona el goleador del Avilés en la lista de la plantilla.");
       return;
     }
     setPredictions(normalizedPredictions);
@@ -225,35 +217,8 @@ function PronosticosBody({
     setIsEditing(false);
   };
 
-  const handleSupportedTeamChange = (teamId: string) => {
-    setSupportedTeamId(teamId);
-    void saveSupportedTeamId(userId, teamId);
-  };
-
-  const featuredTeam = useMemo(
-    () => (supportedTeamId ? getTeamById(supportedTeamId, teams) : null),
-    [supportedTeamId, teams],
-  );
-  const featuredTeamName = featuredTeam?.name ?? "Real Avilés Industrial";
-
-  useEffect(() => {
-    onFeaturedTeamNameChange?.(featuredTeamName);
-  }, [featuredTeamName, onFeaturedTeamNameChange]);
-
   return (
     <>
-      {hydrated && supportedTeamId ? (
-        <div className="space-y-4">
-          <SupportedTeamPicker
-            teams={teams}
-            value={supportedTeamId}
-            onChange={handleSupportedTeamChange}
-            disabled={isLocked && isSaved && !isEditing}
-          />
-          <SupportedTeamLastMatch supportedTeamId={supportedTeamId} matchdays={matchdays} />
-        </div>
-      ) : null}
-
       <JornadaSelector
         value={round}
         total={totalRounds}
@@ -323,7 +288,7 @@ function PronosticosBody({
             round={round}
             seasonLabel={viewedSeason.label}
             competitionLabel={getCompetitionConfig("masculino").ligaLabel ?? "1ª RFEF — Grupo 1"}
-            supportedTeamId={supportedTeamId ?? undefined}
+            supportedTeamId={supportedTeamId}
             featuredSquad={getSupportedTeamSquad(scoringContext)}
             readOnly={readOnly}
             onChange={updatePrediction}
@@ -347,7 +312,6 @@ function PronosticosBody({
 
 export default function MiQuinielaPage() {
   const { matchdays, teams, currentRound, totalRounds, seasonId, bundlesLoading } = useQuinielaSeason();
-  const [featuredTeamName, setFeaturedTeamName] = useState("Real Avilés Industrial");
 
   return (
     <div className="space-y-6">
@@ -356,7 +320,7 @@ export default function MiQuinielaPage() {
         title="Pronósticos"
         description="Marca directamente tu RAIniela con los 10 partidos del Grupo I. Al guardar queda bloqueada hasta que pulses editar; cuando empiece el primer partido ya no podrás cambiarla."
       />
-      <QuinielaHowItWorks featuredTeamName={featuredTeamName} />
+      <QuinielaHowItWorks />
       {bundlesLoading ? (
         <p className="text-sm font-bold text-slate-500">Cargando partidos…</p>
       ) : null}
@@ -368,7 +332,6 @@ export default function MiQuinielaPage() {
         currentRound={currentRound}
         totalRounds={totalRounds}
         bundlesLoading={bundlesLoading}
-        onFeaturedTeamNameChange={setFeaturedTeamName}
       />
     </div>
   );

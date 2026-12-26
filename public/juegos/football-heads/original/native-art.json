@@ -1,0 +1,96 @@
+{
+  "source": "3992.swf",
+  "pickups": [
+    {
+      "id": "speed",
+      "symbol": 164,
+      "sha256": "3b86cb998a65c8b6a495311ad94bdbe1442102c2f803dc558f137faca942e70f"
+    },
+    {
+      "id": "slow",
+      "symbol": 163,
+      "sha256": "9e71dc704b95be75794e7f6e974f5a48bff43dea2abcf8ee6cce566f5cb734a1"
+    },
+    {
+      "id": "jump",
+      "symbol": 160,
+      "sha256": "33c85345f93018dd2a412d9bc42cea7aa1928b374ed92d8399073cc42551febb"
+    },
+    {
+      "id": "lowjump",
+      "symbol": 159,
+      "sha256": "5d46e8edeedcd47c1c2c948f1d5b28c9f6479cf2b529baca34fca4aea19add42"
+    },
+    {
+      "id": "freeze",
+      "symbol": 156,
+      "sha256": "4a6a19ba86f50a3743b12c2a25fa1afcbe9ea1fd17b770484d0bf63f1f638fb5"
+    },
+    {
+      "id": "iceself",
+      "symbol": 155,
+      "sha256": "62f2e377c0c5ffaadd2f5c4aed729a81450ff43f21e6d80ef1b703c4f7e5bc26"
+    },
+    {
+      "id": "bomb",
+      "symbol": 152,
+      "sha256": "d83e6cfabe68dbce781c788b3603ae8bea63354dc48eb034bed3a5f752883efa"
+    },
+    {
+      "id": "bigball",
+      "symbol": 149,
+      "sha256": "105ece867445bb4b7f5bfd73b4cbfb2359a039c07459817eb8f56c7e0f677eb5"
+    },
+    {
+      "id": "bounce",
+      "symbol": 148,
+      "sha256": "2b65629f13a172bf14dba5cfdcb12d7965440a434b3839748747e25207f91b4a"
+    },
+    {
+      "id": "deadball",
+      "symbol": 147,
+      "sha256": "0104f0cc6b5fe30dc9756c031254e9f1dd9d55cbd06573dba5edb2ead2cad188"
+    },
+    {
+      "id": "biggoal",
+      "symbol": 146,
+      "sha256": "9d9e673c7a0f5ad388d96c2ac32231550bfd323a6c52a61cbc2031ff351ff81c"
+    },
+    {
+      "id": "smallgoal",
+      "symbol": 145,
+      "sha256": "5d673f8e31f08db94a95519d3c427fd95f8207d5a2c452b6df3efcebda847386"
+    },
+    {
+      "id": "smallball",
+      "symbol": 140,
+      "sha256": "1f8e1953d38413fd1262bf009e7a70be09aedd1396dc4d4b7aba6d11b53b75b1"
+    },
+    {
+      "id": "streaker",
+      "symbol": 139,
+      "sha256": "99118f4c4f1267543827648a89949389637fa47f69ed8b8dbf1c9c83040a25f9"
+    },
+    {
+      "id": "grow",
+      "symbol": 131,
+      "sha256": "3083166cffdc23a654d4e4a7fa7168a77aa388ee28e59c171b153875d8c59fe8"
+    },
+    {
+      "id": "shrink",
+      "symbol": 130,
+      "sha256": "ad6d354936b03afc453d977fadb9c75500feb412d4482d8ca80339adc68de0d6"
+    },
+    {
+      "id": "legbreak",
+      "symbol": 127,
+      "sha256": "88ddba19486d46078efb2842f191b9837af679c9c1e3a3a7aad5c4a7b38dfa86"
+    },
+    {
+      "id": "broken",
+      "symbol": 122,
+      "sha256": "9d256ece53e3aea1dc780f39da3d1422f69eb704ea8a3483c90c42cd391400bf"
+    }
+  ],
+  "bootSymbol": 319
+}

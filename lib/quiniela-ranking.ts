@@ -278,7 +278,7 @@ export async function fetchQuinielaRoundRanking(
   const entries = userIds.map((userId) => {
     const predictions = byUser.get(userId) ?? {};
     const profile = profileMap.get(userId);
-    const supportedTeamId = profile?.supported_team_id?.trim() || DEFAULT_SUPPORTED_TEAM_ID;
+    const supportedTeamId = DEFAULT_SUPPORTED_TEAM_ID;
     const scoringContext = scoringResources
       ? resolveQuinielaScoringContextForTeam(scoringResources, supportedTeamId, scoringContextCache)
       : undefined;
@@ -335,7 +335,7 @@ export async function fetchQuinielaSeasonRanking(
     const userSaved = savedRowsByUser.get(userId) ?? [];
     const allPredictions = byUser.get(userId) ?? {};
     const profile = profileMap.get(userId);
-    const supportedTeamId = profile?.supported_team_id?.trim() || DEFAULT_SUPPORTED_TEAM_ID;
+    const supportedTeamId = DEFAULT_SUPPORTED_TEAM_ID;
     const scoringContext = scoringResources
       ? resolveQuinielaScoringContextForTeam(scoringResources, supportedTeamId, scoringContextCache)
       : undefined;
@@ -392,7 +392,7 @@ export async function fetchQuinielaUserRound(
   const predictions = predictionsByUser(predictionRows).get(userId) ?? {};
   const countPoints = shouldCountQuinielaPoints(matchday);
   const profile = profileMap.get(userId);
-  const supportedTeamId = profile?.supported_team_id?.trim() || DEFAULT_SUPPORTED_TEAM_ID;
+  const supportedTeamId = DEFAULT_SUPPORTED_TEAM_ID;
   const resolvedScoringContext = scoringResources
     ? resolveQuinielaScoringContextForTeam(scoringResources, supportedTeamId, new Map())
     : undefined;

@@ -1,0 +1,648 @@
+{
+  "date": "2026-11-21",
+  "batch": "b",
+  "generation": "image_gen.imagegen builtin; one call per player; up to three concurrent",
+  "master": "C:/Users/34717/.codex/generated_images/01a1f04c-b9d4-79a1-a39a-e844dd90e440/exec-a652b230-fe7c-4f0e-923a-a3a94d96a31b.png",
+  "referencePolicy": "Photo1 identity only, master2 style only",
+  "normalization": "Sharp TWO pipelines: trim -> resize72x72 contain nearest alpha -> extend4 each -> buffer; buffer -> resize160x160 nearest -> PNG compression9. Originals preserved. Existing nonidentical assets never overwritten.",
+  "assets": [
+    {
+      "id": "ferrol-2627-head-1",
+      "clubId": "ferrol",
+      "name": "Álvaro Ramón",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Ferrol/Álvaro Ramón.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Álvaro Ramón (ferrol), identified by photo 1.\nIdentity details visible in photo 1: light skin, short sandy light-brown/blond hair swept to the side with shorter sides, blue-green eyes, straight brows, light stubble, closed neutral mouth. Preserve this identity rather than master's hair.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-59dd0bc3-dc38-41a3-8707-ec3ece5621c4.png",
+      "output_hint": "Generated images are saved to C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511 as C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-59dd0bc3-dc38-41a3-8707-ec3ece5621c4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\ferrol-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10709,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "ferrol-2627-head-2",
+      "clubId": "ferrol",
+      "name": "Dani Ojeda",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Ferrol/Dani Ojeda.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Dani Ojeda (ferrol), identified by photo 1.\nIdentity details visible in photo 1: light-medium warm skin, short very dark hair combed back with close faded sides, strong dark eyebrows, neatly trimmed dark stubble/beard and moustache, broad smiling mouth showing upper teeth.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-9798a2eb-666c-4577-8e37-dc932b4020f4.png",
+      "output_hint": "Generated images are saved to C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511 as C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-9798a2eb-666c-4577-8e37-dc932b4020f4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\ferrol-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10418,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 24,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "ferrol-2627-head-3",
+      "clubId": "ferrol",
+      "name": "Fabio",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Ferrol/Fabio.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Fabio (ferrol), identified by photo 1.\nIdentity details visible in photo 1: light-medium skin, short dark-brown hair with an irregular forward fringe, strong dark brows, dark eyes, close trimmed beard and moustache, a modest smile showing teeth.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-1f93ca96-82fa-4002-866d-bb60f71afa41.png",
+      "output_hint": "Generated images are saved to C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511 as C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-1f93ca96-82fa-4002-866d-bb60f71afa41.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\ferrol-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10223,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 24,
+          "minY": 8,
+          "maxX": 133,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "logrones-2627-head-1",
+      "clubId": "logrones",
+      "name": "Anai Morales",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Logroñes/Anai Morales.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Anai Morales (logrones), identified by photo 1.\nPhoto identity: youthful light olive skin, thick tousled near-black hair with a heavy irregular fringe over the forehead, thick dark brows and dark brown eyes, clean-shaven cheeks and jaw, closed neutral mouth. Keep the heavier black fringe; do not use the master's swept-up brown quiff or beard.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-51022f6a-7db0-4cb3-b5d4-29834f80ed64.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\logrones-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 9403,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 16,
+          "minY": 8,
+          "maxX": 141,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "logrones-2627-head-2",
+      "clubId": "logrones",
+      "name": "David Navarro",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Logroñes/David Navarro.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: David Navarro (logrones), identified by photo 1.\nPhoto identity: youthful light warm skin, dense short wavy dark-brown hair with loose curled fringe, strong dark eyebrows, brown eyes, very light chin/goatee stubble, a broad friendly smile showing teeth. Preserve the photo's curled hairline.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-8a4892d4-8e94-44f7-89b0-b20760a7da1f.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\logrones-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10473,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 254,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 137,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "logrones-2627-head-3",
+      "clubId": "logrones",
+      "name": "Latif Issman",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Logroñes/Latif Issman.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Latif Issman (logrones), identified by photo 1.\nPhoto identity: dark brown skin, very short dense natural black coiled hair with a slightly uneven upright top, dark brown eyes, high cheekbones and narrow chin, clean-shaven face, lips slightly parted showing a few teeth. Match his DARK SKIN and BLACK HAIR from photo1, never master's light complexion.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-e17278e4-32c9-4e6d-a504-15e4c96cdae6.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\logrones-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 8886,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 24,
+          "minY": 8,
+          "maxX": 133,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "lugo-2627-head-1",
+      "clubId": "lugo",
+      "name": "Gallar",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Lugo/Gallar.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Gallar (lugo), identified by photo 1.\nPhoto identity: light skin, ash-blond short hair swept neatly across the top with clipped darker sides, light blue/grey eyes, long straight nose, very light moustache/chin stubble, mouth slightly open. Keep the flatter pale side-swept hairstyle from the photo, not the master's tall brown quiff.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-33cb9667-de25-48e1-9dad-abd48f9593ce.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\lugo-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10898,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "lugo-2627-head-2",
+      "clubId": "lugo",
+      "name": "Pol Moreno",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Lugo/Pol Moreno.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Pol Moreno (lugo), identified by photo 1.\nPhoto identity: light skin, very short dark-brown cropped hair with receding temples and close-shaved sides, blue-grey eyes, slender dark eyebrows, distinct dark moustache connected to a compact boxed GOATEE around chin, otherwise clean-shaven cheeks, closed serious mouth. Preserve his goatee silhouette and close-cropped top.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-e733daff-4b42-4122-b657-fc58308c267c.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\lugo-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10329,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "lugo-2627-head-3",
+      "clubId": "lugo",
+      "name": "Ulloa",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Lugo/Ulloa.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Ulloa (lugo), identified by photo 1.\nPhoto identity: medium warm olive skin, thick dark curly hair with short curled fringe, strong arched black brows, brown eyes, thin dark moustache, prominent small boxed dark GOATEE beneath the lower lip and chin, wide smile showing teeth; small hoop earring in visible left ear. Keep these photo-specific curls and goatee, not the master's face.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-1850bff1-d8c2-404f-9b4c-2fba35db57fb.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\lugo-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10528,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "merida-2627-head-1",
+      "clubId": "merida",
+      "name": "Guagua",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Mérida/Guagua.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Guagua (merida), identified by photo 1.\nPhoto identity: dark brown skin with cool undertone, very close-cropped natural BLACK hair with a low rounded hairline, dark brown eyes, broad nose, rounded cheeks, very faint short chin stubble, friendly relaxed smile showing upper teeth. Preserve his dark complexion and almost shaved hairstyle; no master's pale skin or quiff.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-dde15336-9211-4aa1-a4fc-6e3b8af6b650.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\merida-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10271,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 137,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "merida-2627-head-2",
+      "clubId": "merida",
+      "name": "Jota",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Mérida/Jota.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Jota (merida), identified by photo 1.\nPhoto identity: fair light skin, chestnut/light-brown hair with a long side-swept fringe across the forehead and closely cut sides, blue eyes, clean-shaven youthful face, fine straight eyebrows, slim nose and a closed neutral mouth. Head only: remove the photographed neck and shirt entirely.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-a1bd124f-c797-4d9e-9b47-c6006611a26f.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\merida-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10845,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 18,
+          "minY": 8,
+          "maxX": 141,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "merida-2627-head-3",
+      "clubId": "merida",
+      "name": "Koné",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Mérida/Koné.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Koné (merida), identified by photo 1.\nPhoto identity: dark brown skin, distinct BLACK short hanging dreadlocks/locs parted over the forehead, several separated strands reaching the eyebrows, dark brown eyes, broad nose, neat short moustache and short dark beard around jaw/chin, full lips in neutral expression. Preserve the hanging loc silhouette, not the master's swept-up hair or light skin.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-811f087b-bf68-46e8-8bfe-1a42702fa689.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\merida-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10618,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 14,
+          "minY": 8,
+          "maxX": 143,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "mirandes-2627-head-1",
+      "clubId": "mirandes",
+      "name": "Joaquin",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Mirandés/Joaquin.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Joaquin (mirandes), identified by photo 1.\nPhoto identity: medium warm brown skin, extremely short black buzz-cut with a neat straight frontal hairline, dark brown eyes, bold dark eyebrows and a sharply outlined FULL BLACK BEARD connected to a neat moustache, thicker under chin and clean angular cheek lines, full closed lips. Preserve the buzz-cut and strong dark boxed beard, never the master's light complexion or large hairstyle.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-459217e3-d330-40a2-9964-326931b64f88.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\mirandes-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10321,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 137,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "mirandes-2627-head-2",
+      "clubId": "mirandes",
+      "name": "Markel lozano",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Mirandés/Markel_lozano.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Markel lozano (mirandes), identified by photo 1.\nPhoto identity: light fair skin, short sandy/light-brown hair styled slightly upward and to the side with clipped sides, light grey-green eyes, long slim face, tall forehead, narrow nose, light full beard stubble and moustache, relaxed closed mouth. Keep his sandy hair and longer face shape in the round caricature.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-d8327cfb-ddbe-4c9f-a5e8-1ff9efc18f36.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\mirandes-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10295,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 26,
+          "minY": 8,
+          "maxX": 133,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "mirandes-2627-head-3",
+      "clubId": "mirandes",
+      "name": "Unzueta",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Mirandés/Unzueta.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Unzueta (mirandes), identified by photo 1.\nPhoto identity: light-medium warm skin, very short straight dark-brown crop with an even short fringe and clipped sides, thick dark brows, brown eyes, light dark stubble across cheeks/chin and a short moustache, relaxed slightly open smile showing upper teeth. Keep the compact short crop from photo1, not the master's swept-up quiff.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-13c66f8e-2e70-42f2-b568-ce0c68ea2101.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\mirandes-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10465,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 24,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "ponferradina-2627-head-1",
+      "clubId": "ponferradina",
+      "name": "Arturo Molina",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Ponferradina/Arturo Molina.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Arturo Molina (ponferradina), identified by photo 1.\nPhoto identity: light olive skin, thick very dark hair slicked straight BACK from a slightly peaked hairline with short sides, thick straight dark eyebrows, grey-brown eyes, prominent neat dark moustache with a small chin/goatee patch and otherwise light stubble, closed serious mouth. Keep the photo's slicked-back black hair and clear moustache.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-0c4e8965-ff63-400c-a406-ae3ed77f6056.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\ponferradina-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10334,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "ponferradina-2627-head-2",
+      "clubId": "ponferradina",
+      "name": "Borja Valle",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Ponferradina/Borja Valle.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Borja Valle (ponferradina), identified by photo 1.\nPhoto identity: light skin, short medium-brown hair tousled slightly upward with short sides, light grey-blue eyes, full neatly trimmed DARK BROWN BEARD joining moustache, squared beard edge beneath chin, friendly slightly open smile showing upper teeth. The full beard is his key identity feature.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-a004f391-5762-4011-8709-8239952fd2c7.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\ponferradina-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10428,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 26,
+          "minY": 8,
+          "maxX": 131,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "ponferradina-2627-head-3",
+      "clubId": "ponferradina",
+      "name": "SanEmeterio",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Ponferradina/SanEmeterio.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: SanEmeterio (ponferradina), identified by photo 1.\nPhoto identity: light warm olive skin, very short black buzz-cut with receding temples and a high forehead, dark brown eyes, dark brows, mostly clean-shaven cheeks with faint stubble and a delicate small moustache, broad friendly smile showing upper teeth. Keep the very low close-cropped hair, not the master's voluminous quiff.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-af9b6ff8-30c8-48cb-a237-e2b24d0cc0d9.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\ponferradina-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10198,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 22,
+          "minY": 8,
+          "maxX": 135,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "pontevedra-2627-head-1",
+      "clubId": "pontevedra",
+      "name": "Pape Gaye",
+      "number": 1,
+      "style": "balanced",
+      "referencePath": "Football heads/Pontevedra/Pape Gaye.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Pape Gaye (pontevedra), identified by photo 1.\nPhoto identity: very dark brown skin, short upright dense natural BLACK coiled hair with rounded uneven afro silhouette, dark brown eyes, broad nose, defined cheekbones, faint small dark chin/goatee stubble, broad friendly smile showing white teeth. Preserve this photographed dark complexion, nose and natural hair; no master's light face or brown quiff.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-476d98b1-981a-4771-af85-3db4ee326811.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\pontevedra-2627-head-1.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 9315,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 26,
+          "minY": 8,
+          "maxX": 133,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "pontevedra-2627-head-2",
+      "clubId": "pontevedra",
+      "name": "Vidorreta",
+      "number": 2,
+      "style": "power",
+      "referencePath": "Football heads/Pontevedra/Vidorreta.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Vidorreta (pontevedra), identified by photo 1.\nPhoto identity: light fair skin, thick sandy/light-brown hair with a rounded textured fringe hanging low over the forehead, shorter sides, grey-blue eyes, fairly fine eyebrows, youthful clean-shaven face with a tiny chin mark, closed neutral mouth. Preserve the bowl-like low fringe and youthful clean jaw rather than master's quiff and beard.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-df5ff35a-34dc-4137-b3c9-47decb216e00.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\pontevedra-2627-head-2.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10545,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 20,
+          "minY": 8,
+          "maxX": 139,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    },
+    {
+      "id": "pontevedra-2627-head-3",
+      "clubId": "pontevedra",
+      "name": "Yelko Pino",
+      "number": 3,
+      "style": "agile",
+      "referencePath": "Football heads/Pontevedra/Yelko Pino.png",
+      "prompt": "Use case: identity-preserve. Asset type: original pixel-art head-only football game sprite. Image 1 is the player's PHOTO and must be used for IDENTITY ONLY. Image 2 is a STYLE MASTER ONLY: match its chunky stepped pixel outlines, round head proportions, palette economy and native pixel-art treatment, but DO NOT copy the master's face, hairstyle, beard or skin tone. Preserve the photographed player's recognizable hairline, hairstyle, facial hair, skin tone, eyebrows, nose, eyes and face proportions, simplified into an expressive oversized round head. Pose: three-quarter view FACE RIGHT. Head only, cleanly ending at the jaw: NO NECK, shoulders, shirt, collar, chest or body. Pixel construction: drawn on an approximately 80x80 native pixel grid, large square pixel clusters, thick dark stepped outline, 3–4 flat shades per material, upper-left lighting. Crisp hard pixel edges. NO antialiasing, soft transitions, smooth vector art, blur, gradients, photorealism or texture. One centered head, fully inside a square canvas with transparent margins; genuine alpha outside the head. NO background, checkerboard, text, logos, frame, ball, other objects or shadow. Original recognizable caricature, coherent with the style master.\nSubject: Yelko Pino (pontevedra), identified by photo 1.\nPhoto identity: light fair skin, short medium/light-brown hair with a modest spiky top and slightly receding temples, high broad forehead, light green-blue eyes, subtle light eyebrows, slim nose, mostly clean-shaven face with faint chin stubble and a small closed serious mouth. Keep the low short hair and high forehead, not the master's fuller swept-up hair.",
+      "source": "C:\\Users\\34717\\.codex\\generated_images\\01a1f087-007f-7c12-b348-9326a99b6511\\exec-c311863a-a8b4-4b9a-82a4-a6193674f094.png",
+      "final": "C:\\Users\\34717\\Desktop\\RAI1903-main\\public\\juegos\\football-heads\\cabezas\\2026-27\\pontevedra-2627-head-3.png",
+      "metadata": {
+        "width": 160,
+        "height": 160,
+        "bytes": 10415,
+        "hasAlpha": true,
+        "minAlpha": 0,
+        "maxAlpha": 255,
+        "bounds": {
+          "minX": 24,
+          "minY": 8,
+          "maxX": 133,
+          "maxY": 151
+        },
+        "nativePixelGrid": 80,
+        "nearestDoubled": true,
+        "sourceWidth": 1254,
+        "sourceHeight": 1254
+      },
+      "finalInspected": true
+    }
+  ],
+  "pending": [],
+  "scope": "21 players: Ferrol, Logroñés, Lugo, Mérida, Mirandés, Ponferradina, Pontevedra. Real Unión reassigned to root BEFORE any generation.",
+  "status": "complete",
+  "totalBytes": 215917,
+  "qa": "Each photo, generated original and final160 PNG inspected. Every PNG160x160 has real alpha, transparent outer margins at least8px, and exact nearest-neighbor 2x2 blocks from80x80 intermediate. No neck/shirt/body/text/logos. Facing right. David Navarro native output alpha maximum254 preserved; others255. No existing asset overwritten."
+}

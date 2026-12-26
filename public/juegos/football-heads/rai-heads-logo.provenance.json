@@ -1,0 +1,21 @@
+{
+  "source": "public/juegos/football-heads/cabezas/2026-27/real-aviles-industrial-2627-head-3-v2.png",
+  "sourceSha256": "6f1419a1de67cba2a0510ecc99e9a402fd79bb746cc3a026a6ccf1c44bafa0d6",
+  "imageSize": {
+    "width": 1254,
+    "height": 1254
+  },
+  "alphaBounds": {
+    "x": 184,
+    "y": 102,
+    "width": 881,
+    "height": 1093
+  },
+  "logo": "public/juegos/football-heads/rai-heads-logo.svg",
+  "logoSha256": "1fc46323482a92981d5d25a6e19e814ee4a9c9d7b7daaa9232d519399f8a8229",
+  "canvas": {
+    "width": 760,
+    "height": 252
+  },
+  "construction": "Unmodified portrait PNG embedded in transparent SVG, with Aviles-coloured vector wordmark."
+}
