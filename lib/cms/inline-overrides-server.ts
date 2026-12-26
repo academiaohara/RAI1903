@@ -21,23 +21,48 @@ function rowsToMap(data: InlineOverrideRow[]): InlineOverridesMap {
   return map;
 }
 
+const INLINE_OVERRIDES_PAGE_SIZE = 1000;
+
 async function fetchInlineOverridesFromTable(
   supabase: SupabaseClient,
   seasonId: string,
 ): Promise<InlineOverridesMap> {
-  let { data, error } = await supabase
-    .from("cms_inline_overrides")
-    .select("key, value")
-    .eq("season_id", seasonId);
+  const allRows: InlineOverrideRow[] = [];
+  let legacyMode = false;
 
-  if (error && isMissingSeasonIdColumnError(error.message)) {
-    const legacy = await supabase.from("cms_inline_overrides").select("key, value");
-    data = legacy.data;
-    error = legacy.error;
+  for (let from = 0; ; from += INLINE_OVERRIDES_PAGE_SIZE) {
+    const to = from + INLINE_OVERRIDES_PAGE_SIZE - 1;
+    let query = supabase
+      .from("cms_inline_overrides")
+      .select("key, value")
+      .order("key", { ascending: true })
+      .range(from, to);
+
+    if (!legacyMode) {
+      query = query.eq("season_id", seasonId);
+    }
+
+    let { data, error } = await query;
+
+    if (error && !legacyMode && isMissingSeasonIdColumnError(error.message)) {
+      legacyMode = true;
+      const legacy = await supabase
+        .from("cms_inline_overrides")
+        .select("key, value")
+        .order("key", { ascending: true })
+        .range(from, to);
+      data = legacy.data;
+      error = legacy.error;
+    }
+
+    if (error) break;
+    const page = (data ?? []) as InlineOverrideRow[];
+    allRows.push(...page);
+    if (page.length < INLINE_OVERRIDES_PAGE_SIZE) break;
   }
 
-  if (error || !data?.length) return {};
-  return rowsToMap(data as InlineOverrideRow[]);
+  if (!allRows.length) return {};
+  return rowsToMap(allRows);
 }
 
 /** Carga overrides en el servidor (visitantes ven el CMS sin esperar al cliente). */
