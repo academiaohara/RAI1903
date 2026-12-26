@@ -172,14 +172,14 @@ export function actualFeaturedTeamScorerIds(
   if (teamScore === undefined || teamScore === null) return [];
   if (teamScore === 0) return [QUINIELA_SCORER_NONE];
 
-  if (options?.goals && options.squad) {
-    const fromJornada = getSupportedTeamScorerIds(match, supportedTeamId, options.goals, options.squad);
-    if (fromJornada.length > 0) return fromJornada;
-  }
-
   if (supportedTeamId === RAI_TEAM_ID && options?.events && options.squad) {
     const fromChronicle = getAllAvilesScorerIdsFromEvents(match, options.events, options.squad);
     if (fromChronicle.length > 0) return fromChronicle;
+  }
+
+  if (options?.goals && options.squad) {
+    const fromJornada = getSupportedTeamScorerIds(match, supportedTeamId, options.goals, options.squad);
+    if (fromJornada.length > 0) return fromJornada;
   }
 
   return [];
@@ -203,14 +203,14 @@ export function actualFeaturedTeamScorers(
   if (teamScore === undefined || teamScore === null) return [];
   if (teamScore === 0) return ["nadie"];
 
-  if (options?.goals && options.squad) {
-    const fromJornada = getSupportedTeamScorerLabels(match, supportedTeamId, options.goals, options.squad);
-    if (fromJornada.length > 0) return fromJornada;
-  }
-
   if (supportedTeamId === RAI_TEAM_ID && options?.events && options.squad) {
     const fromChronicle = getAllAvilesScorerLabelsFromEvents(match, options.events, options.squad);
     if (fromChronicle.length > 0) return fromChronicle;
+  }
+
+  if (options?.goals && options.squad) {
+    const fromJornada = getSupportedTeamScorerLabels(match, supportedTeamId, options.goals, options.squad);
+    if (fromJornada.length > 0) return fromJornada;
   }
 
   return [];

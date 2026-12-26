@@ -3,10 +3,11 @@ import type { InlineOverridesMap } from "@/lib/cms/inline-overrides";
 import { getCmsRivalSquad } from "@/lib/cms/rival-squads-bundle";
 import type { SeasonBundlesMap } from "@/lib/cms/season-bundles";
 import { getSquadBundle } from "@/lib/cms/season-bundles";
+import { buildMatchDetail } from "@/lib/match-detail";
 import { buildSquadFromImport } from "@/lib/rival-squad-imports";
 import { readMatchGoalsOverride } from "@/lib/match-goals";
 import { isFeaturedTeamMatch } from "@/lib/quiniela";
-import type { Match, Matchday } from "@/types";
+import type { Match, Matchday, MatchEvent } from "@/types";
 import type { MatchGoalEntry } from "@/types/match-goals";
 import type { SquadPlayer } from "@/types/squad";
 
@@ -14,6 +15,7 @@ export type QuinielaScoringContext = {
   supportedTeamId: string;
   squadByTeamId: Map<string, SquadPlayer[]>;
   goalsByMatchId: Map<string, MatchGoalEntry[]>;
+  eventsByMatchId: Map<string, MatchEvent[]>;
 };
 
 export type QuinielaRankingScoringResources = {
@@ -76,6 +78,7 @@ export function buildQuinielaScoringContext(
   const teamId = supportedTeamId || RAI_TEAM_ID;
   const squadByTeamId = new Map<string, SquadPlayer[]>();
   const goalsByMatchId = new Map<string, MatchGoalEntry[]>();
+  const eventsByMatchId = new Map<string, MatchEvent[]>();
 
   for (const matchday of matchdays) {
     for (const match of matchday.matches) {
@@ -85,6 +88,16 @@ export function buildQuinielaScoringContext(
         const teamName =
           match.homeTeamId === teamId ? match.homeTeam : match.awayTeam;
         squadByTeamId.set(teamId, resolveTeamSquad(bundles, teamId, teamName));
+      }
+
+      if (teamId === RAI_TEAM_ID) {
+        const overrideEvents = getOverride?.(`match:${match.id}:events`);
+        const events = Array.isArray(overrideEvents)
+          ? (overrideEvents as MatchEvent[])
+          : buildMatchDetail(match, "masculino").events;
+        if (events.length > 0) {
+          eventsByMatchId.set(match.id, events);
+        }
       }
 
       if (getOverride) {
@@ -100,12 +113,13 @@ export function buildQuinielaScoringContext(
     squadByTeamId.set(teamId, resolveTeamSquad(bundles, teamId, "Equipo"));
   }
 
-  return { supportedTeamId: teamId, squadByTeamId, goalsByMatchId };
+  return { supportedTeamId: teamId, squadByTeamId, goalsByMatchId, eventsByMatchId };
 }
 
 export function scoringOptionsForMatch(context: QuinielaScoringContext, match: Match) {
   if (!isFeaturedTeamMatch(match, context.supportedTeamId)) return undefined;
   return {
+    events: context.eventsByMatchId.get(match.id),
     goals: context.goalsByMatchId.get(match.id),
     squad: context.squadByTeamId.get(context.supportedTeamId) ?? [],
     supportedTeamId: context.supportedTeamId,
