@@ -1,12 +1,16 @@
 import { DEFAULT_FORMATION, isFormationId, type FormationId } from "@/lib/lineup-formations";
 import type { PrimerEquipoGender } from "@/lib/primer-equipo";
 
+/** Custom position of a slot on the pitch, in percentages. `null` = formation default. */
+export type LineupPosition = { x: number; y: number } | null;
+
 export type SavedLineup = {
   formation: FormationId;
   slots: Array<string | null>;
   substitutes?: Array<string | null>;
   showRival?: boolean;
   showSubstitutes?: boolean;
+  positions?: LineupPosition[];
 };
 
 const STORAGE_PREFIX = "rai-lineup";
@@ -29,8 +33,16 @@ export function loadSavedLineup(seasonId: string, gender: PrimerEquipoGender): S
     const substitutes = Array.isArray(parsed.substitutes)
       ? parsed.substitutes.map((entry) => (typeof entry === "string" ? entry : null))
       : [];
+    const positions = Array.isArray(parsed.positions)
+      ? parsed.positions.map((entry) =>
+          entry && Number.isFinite(entry.x) && Number.isFinite(entry.y)
+            ? { x: entry.x, y: entry.y }
+            : null,
+        )
+      : [];
     return {
       formation,
+      positions,
       slots,
       substitutes,
       showRival: parsed.showRival !== false,
@@ -47,6 +59,10 @@ export function saveLineup(seasonId: string, gender: PrimerEquipoGender, lineup:
 }
 
 export function createEmptySlots(count: number): Array<string | null> {
+  return Array.from({ length: count }, () => null);
+}
+
+export function createDefaultPositions(count: number): LineupPosition[] {
   return Array.from({ length: count }, () => null);
 }
 

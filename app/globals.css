@@ -2128,6 +2128,24 @@ a {
   z-index: 2;
 }
 
+/* Filled slots can be dragged around the pitch */
+.lineup-pitch-slot--movable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.lineup-pitch-slot--movable img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.lineup-pitch-slot--dragging {
+  cursor: grabbing;
+  z-index: 20;
+}
+
 /* Player node on pitch: circle photo + name below */
 .pitch-player-node {
   align-items: center;
