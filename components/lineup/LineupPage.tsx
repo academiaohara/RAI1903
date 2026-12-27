@@ -19,11 +19,13 @@ import { MATCH_CALENDAR_TIMEZONE, formatMatchKickoffTime } from "@/lib/match-kic
 import { matchRoundTitle } from "@/lib/competition-labels";
 import { isSchedulableMatchDate } from "@/lib/match-calendar-dates";
 import {
+  createDefaultPositions,
   createEmptySlots,
   loadSavedLineup,
   resizeLineupSlots,
   resizeLineupSubstitutes,
   saveLineup,
+  type LineupPosition,
 } from "@/lib/lineup-storage";
 import { type PrimerEquipoGender } from "@/lib/primer-equipo";
 import { getTeamCrestById } from "@/lib/team-crests";
@@ -47,7 +49,8 @@ function initialLineupState(seasonId: string, gender: PrimerEquipoGender) {
     : createEmptySlots(slotCount);
   const showRival = saved?.showRival !== false;
   const showSubstitutes = saved?.showSubstitutes === true;
-  return { formation, assignments, substitutes, showRival, showSubstitutes };
+  const positions = createDefaultPositions(slotCount).map((_, i) => saved?.positions?.[i] ?? null);
+  return { formation, assignments, substitutes, positions, showRival, showSubstitutes };
 }
 
 type LineupListPanelProps = {
@@ -135,6 +138,7 @@ type LineupPizarraCardProps = {
   slots: FormationSlot[];
   assignments: Array<string | null>;
   substitutes: Array<string | null>;
+  positions: LineupPosition[];
   showSubstitutes: boolean;
   playersById: Map<string, SquadPlayer>;
   squad: SquadPlayer[];
@@ -147,6 +151,8 @@ type LineupPizarraCardProps = {
   onRemovePlayer?: (slotIndex: number) => void;
   onSubstituteAssign?: (playerId: string, slotIndex: number) => void;
   onRemoveSubstitute?: (slotIndex: number) => void;
+  onMoveSlot?: (slotIndex: number, x: number, y: number) => void;
+  onSwapSlots?: (fromIndex: number, toIndex: number) => void;
 };
 
 function LineupPizarraCard({
@@ -154,6 +160,7 @@ function LineupPizarraCard({
   slots,
   assignments,
   substitutes,
+  positions,
   showSubstitutes,
   playersById,
   squad,
@@ -166,6 +173,8 @@ function LineupPizarraCard({
   onRemovePlayer,
   onSubstituteAssign,
   onRemoveSubstitute,
+  onMoveSlot,
+  onSwapSlots,
 }: LineupPizarraCardProps) {
   return (
     <div
@@ -203,6 +212,7 @@ function LineupPizarraCard({
         slots={slots}
         assignments={assignments}
         substitutes={substitutes}
+        positions={positions}
         showSubstitutes={showSubstitutes}
         playersById={playersById}
         squad={squad}
@@ -211,6 +221,8 @@ function LineupPizarraCard({
         onRemovePlayer={onRemovePlayer ?? (() => {})}
         onSubstituteAssign={onSubstituteAssign ?? (() => {})}
         onRemoveSubstitute={onRemoveSubstitute ?? (() => {})}
+        onMoveSlot={onMoveSlot ?? (() => {})}
+        onSwapSlots={onSwapSlots ?? (() => {})}
         exportMode={exportMode}
       />
       {exportMode && (
@@ -232,8 +244,10 @@ type LineupBoardProps = {
 function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps) {
   const exportRef = useRef<HTMLDivElement>(null);
   const shareMenuRef = useRef<HTMLDivElement>(null);
-  const [{ formation, assignments, substitutes, showRival, showSubstitutes }, setLineupState] =
-    useState(() => initialLineupState(seasonId, gender));
+  const [
+    { formation, assignments, substitutes, positions, showRival, showSubstitutes },
+    setLineupState,
+  ] = useState(() => initialLineupState(seasonId, gender));
   const [sharing, setSharing] = useState(false);
   const [shareMenuOpen, setShareMenuOpen] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
@@ -293,10 +307,11 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
       formation,
       slots: assignments,
       substitutes,
+      positions,
       showRival,
       showSubstitutes,
     });
-  }, [assignments, substitutes, formation, gender, seasonId, showRival, showSubstitutes]);
+  }, [assignments, substitutes, positions, formation, gender, seasonId, showRival, showSubstitutes]);
 
   useEffect(() => {
     if (!shareMenuOpen) return;
@@ -316,6 +331,7 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
         formation: nextFormation,
         assignments: resizeLineupSlots(current.assignments, nextCount),
         substitutes: resizeLineupSubstitutes(current.substitutes, nextCount),
+        positions: createDefaultPositions(nextCount),
         showRival: current.showRival,
         showSubstitutes: current.showSubstitutes,
       };
@@ -341,7 +357,14 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
       const nextSubstitutes = [...current.substitutes];
       nextAssignments[slotIndex] = null;
       nextSubstitutes[slotIndex] = null;
-      return { ...current, assignments: nextAssignments, substitutes: nextSubstitutes };
+      const nextPositions = [...current.positions];
+      nextPositions[slotIndex] = null;
+      return {
+        ...current,
+        assignments: nextAssignments,
+        substitutes: nextSubstitutes,
+        positions: nextPositions,
+      };
     });
   }, []);
 
@@ -365,6 +388,39 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
       return { ...current, substitutes: nextSubstitutes };
     });
   }, []);
+
+  const moveSlot = useCallback((slotIndex: number, x: number, y: number) => {
+    setLineupState((current) => {
+      const nextPositions = [...current.positions];
+      nextPositions[slotIndex] = { x, y };
+      return { ...current, positions: nextPositions };
+    });
+  }, []);
+
+  const swapSlots = useCallback((fromIndex: number, toIndex: number) => {
+    setLineupState((current) => {
+      const nextAssignments = [...current.assignments];
+      const nextSubstitutes = [...current.substitutes];
+      [nextAssignments[fromIndex], nextAssignments[toIndex]] = [
+        nextAssignments[toIndex],
+        nextAssignments[fromIndex],
+      ];
+      [nextSubstitutes[fromIndex], nextSubstitutes[toIndex]] = [
+        nextSubstitutes[toIndex],
+        nextSubstitutes[fromIndex],
+      ];
+      return { ...current, assignments: nextAssignments, substitutes: nextSubstitutes };
+    });
+  }, []);
+
+  const resetPositions = useCallback(() => {
+    setLineupState((current) => ({
+      ...current,
+      positions: createDefaultPositions(current.positions.length),
+    }));
+  }, []);
+
+  const hasCustomPositions = positions.some(Boolean);
 
   const runShareAction = useCallback(
     async (action: "native" | "x" | "download") => {
@@ -428,6 +484,15 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
               ))}
             </select>
           </label>
+          {hasCustomPositions && (
+            <button
+              type="button"
+              onClick={resetPositions}
+              className="rounded-xl border border-[#214C9B]/15 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm"
+            >
+              Restablecer posiciones
+            </button>
+          )}
           <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#214C9B]/15 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm">
             <input
               type="checkbox"
@@ -503,6 +568,7 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
               slots={slots}
               assignments={assignments}
               substitutes={substitutes}
+              positions={positions}
               showSubstitutes={showSubstitutes}
               playersById={playersById}
               squad={squad}
@@ -514,9 +580,12 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
               onRemovePlayer={removeFromSlot}
               onSubstituteAssign={assignSubstituteToSlot}
               onRemoveSubstitute={removeSubstituteFromSlot}
+              onMoveSlot={moveSlot}
+              onSwapSlots={swapSlots}
             />
           </section>
           <p className="mt-2 text-center text-xs font-semibold text-slate-500">
+            {starterCount > 0 && "Arrastra las fichas para moverlas · "}
             {starterCount < 11
               ? `Pulsa una posición para elegir jugador · ${starterCount}/11 colocados`
               : showSubstitutes

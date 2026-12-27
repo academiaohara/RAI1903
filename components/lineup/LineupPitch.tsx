@@ -8,6 +8,7 @@ import type { SquadPlayer } from "@/types/squad";
 import { SQUAD_POSITIONS, SQUAD_POSITION_LABELS } from "@/types/squad";
 import { getPlayerDisplayName, getPlayerShortName, groupPlayersByPosition } from "@/lib/squad-utils";
 import type { FormationId, FormationSlot } from "@/lib/lineup-formations";
+import type { LineupPosition } from "@/lib/lineup-storage";
 
 function useIsClient(): boolean {
   return useSyncExternalStore(
@@ -16,6 +17,23 @@ function useIsClient(): boolean {
     () => false,
   );
 }
+
+/** Pointer travel (px) before a press counts as a drag instead of a click. */
+const DRAG_THRESHOLD_PX = 6;
+
+type DragState = {
+  slotIndex: number;
+  pointerId: number;
+  startX: number;
+  startY: number;
+  originX: number;
+  originY: number;
+  x: number;
+  y: number;
+  moved: boolean;
+};
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 type PickerMode = "starter" | "substitute";
 
@@ -31,6 +49,7 @@ type LineupPitchProps = {
   slots: FormationSlot[];
   assignments: Array<string | null>;
   substitutes: Array<string | null>;
+  positions: LineupPosition[];
   showSubstitutes: boolean;
   playersById: Map<string, SquadPlayer>;
   squad: SquadPlayer[];
@@ -39,6 +58,8 @@ type LineupPitchProps = {
   onRemovePlayer: (slotIndex: number) => void;
   onSubstituteAssign: (playerId: string, slotIndex: number) => void;
   onRemoveSubstitute: (slotIndex: number) => void;
+  onMoveSlot: (slotIndex: number, x: number, y: number) => void;
+  onSwapSlots: (fromIndex: number, toIndex: number) => void;
   exportMode?: boolean;
 };
 
@@ -47,6 +68,7 @@ export function LineupPitch({
   slots,
   assignments,
   substitutes,
+  positions,
   showSubstitutes,
   playersById,
   squad,
@@ -55,12 +77,17 @@ export function LineupPitch({
   onRemovePlayer,
   onSubstituteAssign,
   onRemoveSubstitute,
+  onMoveSlot,
+  onSwapSlots,
   exportMode = false,
 }: LineupPitchProps) {
   const [dropdown, setDropdown] = useState<DropdownState | null>(null);
   const [query, setQuery] = useState("");
   const isClient = useIsClient();
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pitchRef = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<DragState | null>(null);
+  const suppressClickRef = useRef(false);
   const groupedPlayers = useMemo(() => groupPlayersByPosition(squad), [squad]);
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -90,8 +117,76 @@ export function LineupPitch({
     setDropdown({ slotIndex, top, left, mode });
   };
 
+  const slotPosition = (index: number) => positions[index] ?? slots[index];
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>, slotIndex: number) => {
+    suppressClickRef.current = false;
+    if (exportMode || event.button !== 0 || !assignments[slotIndex]) return;
+    // The remove / substitute buttons inside the chip keep their own behaviour.
+    if ((event.target as HTMLElement).closest("button")) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const { x, y } = slotPosition(slotIndex);
+    setDrag({
+      slotIndex,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: x,
+      originY: y,
+      x,
+      y,
+      moved: false,
+    });
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const rect = pitchRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+    setDropdown(null);
+    setDrag({
+      ...drag,
+      moved: true,
+      x: clamp(drag.originX + (dx / rect.width) * 100, 7, 93),
+      y: clamp(drag.originY + (dy / rect.height) * 100, 7, 93),
+    });
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    setDrag(null);
+    if (!drag.moved) return;
+    suppressClickRef.current = true;
+
+    // Dropping a chip on top of another slot swaps them; anywhere else moves it freely.
+    const targetIndex = slots.findIndex((_, index) => {
+      if (index === drag.slotIndex) return false;
+      const el = slotRefs.current[index];
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const distance = Math.hypot(
+        event.clientX - (rect.left + rect.width / 2),
+        event.clientY - (rect.top + rect.height / 2),
+      );
+      return distance < rect.width * 0.4;
+    });
+
+    if (targetIndex >= 0) {
+      onSwapSlots(drag.slotIndex, targetIndex);
+    } else {
+      onMoveSlot(drag.slotIndex, drag.x, drag.y);
+    }
+  };
+
   const handleSlotClick = (slotIndex: number) => {
     if (exportMode) return;
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
     openDropdown(slotIndex, "starter");
   };
 
@@ -124,12 +219,17 @@ export function LineupPitch({
 
   return (
     <div className="lineup-pitch-shell">
-      <div className={`lineup-pitch${exportMode ? " lineup-pitch--export" : ""}`}>
+      <div
+        ref={pitchRef}
+        className={`lineup-pitch${exportMode ? " lineup-pitch--export" : ""}`}
+      >
         {slots.map((slot, index) => {
           const playerId = assignments[index];
           const player = playerId ? playersById.get(playerId) : undefined;
           const subId = substitutes[index];
           const sub = subId ? playersById.get(subId) : undefined;
+          const isDragging = drag?.slotIndex === index && drag.moved;
+          const position = isDragging ? drag : slotPosition(index);
 
           return (
             <div
@@ -150,8 +250,15 @@ export function LineupPitch({
                       }
                     }
               }
-              className="lineup-pitch-slot"
-              style={{ left: `${slot.x}%`, top: `${slot.y}%` }}
+              onPointerDown={(e) => handlePointerDown(e, index)}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => setDrag(null)}
+              onDragStart={(e) => e.preventDefault()}
+              className={`lineup-pitch-slot${player ? " lineup-pitch-slot--movable" : ""}${
+                isDragging ? " lineup-pitch-slot--dragging" : ""
+              }`}
+              style={{ left: `${position.x}%`, top: `${position.y}%` }}
               aria-label={
                 player
                   ? `${getPlayerShortName(player)}, cambiar`
