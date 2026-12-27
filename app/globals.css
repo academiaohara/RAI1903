@@ -2188,13 +2188,24 @@ a {
   top: -0.25rem;
   width: 1.35rem;
   z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
 }
 
-@media (pointer: coarse) {
-  .pitch-player-remove {
-    height: 1.7rem;
-    width: 1.7rem;
+/* Only visible while hovering the chip (or reaching it by keyboard). On touch screens
+   the player is removed from the picker that opens when tapping the chip. */
+@media (hover: hover) {
+  .lineup-pitch-slot:not(.lineup-pitch-slot--dragging):hover .pitch-player-remove {
+    opacity: 1;
+    pointer-events: auto;
   }
+}
+
+.lineup-pitch-slot:has(:focus-visible) .pitch-player-remove,
+.lineup-pitch-slot:focus-visible .pitch-player-remove {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .pitch-player-remove:hover {

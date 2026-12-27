@@ -590,7 +590,7 @@ function LineupBoard({ gender, seasonId, seasonLabel, squad }: LineupBoardProps)
               ? `Pulsa una posición para elegir jugador · ${starterCount}/11 colocados`
               : showSubstitutes
                 ? "Once completo · Pulsa el cartel granate para añadir suplente"
-                : "Once completo · Pulsa ✕ sobre un jugador para quitarlo"}
+                : "Once completo · Pulsa un jugador para cambiarlo o quitarlo"}
           </p>
         </div>
 
