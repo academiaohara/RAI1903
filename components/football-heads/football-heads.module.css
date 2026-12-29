@@ -156,3 +156,22 @@
 .setupCard>button{flex-shrink:0}
 .friendlySide{min-width:0}
 .friendlySide>.players{margin-top:12px}
+
+.cupScoreboard {
+  grid-template-columns: 43px 52px minmax(32px, 1fr) 59px minmax(32px, 1fr);
+  border: 1px solid var(--division-bright);
+  border-radius: 4px;
+  background: linear-gradient(110deg, var(--division-dark), #101019);
+  box-shadow: 0 3px 0 var(--division-accent), 0 5px 12px #0007;
+}
+.cupScoreboard > time { border-color: var(--division-bright); }
+.cupScoreboard > strong { background: var(--division-accent); }
+.cupScoreboardTag {
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  background: var(--division-bright);
+  color: #14141c;
+  font-size: 10px;
+  letter-spacing: .04em;
+}

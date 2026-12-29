@@ -1,3 +1,4 @@
+import europeanSquads from "@/data/football-heads/european-squads-2026-27.json";
 import type { ArenaId, EffectId } from "./types";
 
 /**
@@ -23,6 +24,7 @@ export const FOOTBALL_HEADS_ART: {
   bootInjured: string | null;
 } = {
   heads: {
+    ...Object.fromEntries(europeanSquads.flatMap(({ players }) => players.map(({ id }) => [id, `/juegos/football-heads/cabezas/2026-27/${id}.png`]))),
     "aguilas-2627-head-1": "/juegos/football-heads/cabezas/2026-27/aguilas-2627-head-1.png",
     "aguilas-2627-head-2": "/juegos/football-heads/cabezas/2026-27/aguilas-2627-head-2.png",
     "aguilas-2627-head-3": "/juegos/football-heads/cabezas/2026-27/aguilas-2627-head-3.png",

@@ -16,6 +16,7 @@ export interface MatchResultPanelProps {
   mode?: MatchMode;
   division?: DivisionId;
   competitionLabel?: string;
+  aggregateLead?: number;
   reward?: number;
   stats?: { label: string; home: number; away: number }[];
   posts?: number;
@@ -39,12 +40,13 @@ function Team({ club, side, mode }: { club: HeadClub; side: Side; mode: MatchMod
 }
 
 /** The season has already saved this result; this panel only presents it and offers navigation. */
-export function MatchResultPanel({ home, away, result, kind, controlledSide, mode = "cpu", division = "primera-rfef", competitionLabel, reward = 0, stats = [], posts = 0, onReplay, onReturn }: MatchResultPanelProps) {
+export function MatchResultPanel({ home, away, result, kind, controlledSide, mode = "cpu", division = "primera-rfef", competitionLabel, aggregateLead, reward = 0, stats = [], posts = 0, onReplay, onReturn }: MatchResultPanelProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
-  const tied = result.homeGoals === result.awayGoals;
-  const won = controlledSide === "home" ? result.homeGoals > result.awayGoals : result.awayGoals > result.homeGoals;
-  const heading = mode === "versus" ? "Final del amistoso" : tied ? "Empate" : won ? "¡Ganaste!" : "Derrota";
+  const difference = result.homeGoals - result.awayGoals + (aggregateLead ?? 0);
+  const tied = difference === 0;
+  const won = controlledSide === "home" ? difference > 0 : difference < 0;
+  const heading = mode === "versus" ? "Final del amistoso" : aggregateLead !== undefined ? won ? "¡Clasificado!" : "Eliminado" : tied ? "Empate" : won ? "¡Ganaste!" : "Derrota";
   const summary = mode === "versus"
     ? tied ? "Empate entre J1 y J2" : `Gana ${result.homeGoals > result.awayGoals ? "J1" : "J2"}`
     : `${home.name} · ${away.name}`;
@@ -67,7 +69,7 @@ export function MatchResultPanel({ home, away, result, kind, controlledSide, mod
 
   return <section ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} onKeyDown={handleKeys}>
     <header className={styles.header}>
-      <DivisionBadge division={division} />
+      {competitionLabel ? <Trophy aria-hidden="true" size={18} /> : <DivisionBadge division={division} />}
       <span>{competitionLabel ? competitionLabel.toUpperCase() : kind === "career" ? DIVISIONS[division].name.toUpperCase() : "PARTIDO AMISTOSO"}</span>
       <strong>FINAL</strong>
     </header>

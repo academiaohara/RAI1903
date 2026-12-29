@@ -2,6 +2,8 @@ import { FOOTBALL_HEADS_CLUBS_2026_27 } from "@/data/football-heads/clubs-2026-2
 import selectedPlayers from "@/data/football-heads/players-2026-27.json";
 import { UPPER_DIVISION_CLUBS } from "@/data/football-heads/upper-divisions-2026-27";
 import { DIVISIONS, type DivisionId } from "./divisions";
+import { EUROPEAN_COMPETITIONS, EUROPEAN_FIELDS, EUROPEAN_RIVALS, EUROPEAN_ROUNDS, EUROPEAN_TITLE_BERTHS, europeanQualification, isEuropeanCompetition, type EuropeanCompetitionId, type EuropeanStage } from "./europe";
+import { EUROPEAN_KNOCKOUT, europeanKnockoutCalendar, europeanLeagueCalendar, europeanLeagueDates, type EuropeanKnockoutStage } from "./european-season";
 import type { HeadClub, HeadPlayer, ItemId, ItemStock, MatchResult, Side, UpgradeId } from "./types";
 
 /** The user's fixed 2026/27 selection; Group 1 names come only from the supplied photo manifest. */
@@ -84,10 +86,10 @@ export const ITEM_HINTS: Record<ItemId, string> = {
 export const ITEM_PRICES: Record<ItemId, number> = { bigHead: 150, smallGoal: 110 };
 export const MAX_ITEM_STOCK = 5;
 
-export type CompetitionId = "league" | "playoff" | "copa" | "supercopa";
+export type CompetitionId = "league" | "playoff" | "copa" | "supercopa" | EuropeanCompetitionId;
 export type CopaStage = "copa-r64" | "copa-r32" | "copa-r16" | "copa-qf" | "copa-sf" | "copa-final";
 export type SupercopaStage = "supercopa-sf" | "supercopa-final";
-export type FixtureStage = "regular" | "semifinal" | "final" | CopaStage | SupercopaStage;
+export type FixtureStage = "regular" | "semifinal" | "final" | CopaStage | SupercopaStage | EuropeanStage | EuropeanKnockoutStage | "europe-league";
 
 export const COPA_STAGES: readonly CopaStage[] = ["copa-r64", "copa-r32", "copa-r16", "copa-qf", "copa-sf", "copa-final"];
 export const COPA_STAGE_LABELS: Record<CopaStage, string> = {
@@ -119,13 +121,19 @@ export function fixtureCompetition(fixture: Pick<CareerFixture, "competition" | 
 
 export function isCupFixture(fixture: Pick<CareerFixture, "competition" | "stage">): boolean {
   const comp = fixtureCompetition(fixture);
-  return comp === "copa" || comp === "supercopa";
+  return comp === "copa" || comp === "supercopa" || isEuropeanCompetition(comp);
 }
 
 export function fixtureLabel(fixture: CareerFixture, totalRounds: number): string {
   const comp = fixtureCompetition(fixture);
   if (comp === "copa") return `Copa del Rey · ${COPA_STAGE_LABELS[fixture.stage as CopaStage]}`;
   if (comp === "supercopa") return `Supercopa de España · ${SUPERCOPA_STAGE_LABELS[fixture.stage as SupercopaStage]}`;
+  if (isEuropeanCompetition(comp)) {
+    const name = EUROPEAN_COMPETITIONS[comp].name;
+    if (fixture.stage === "europe-league") return `${name} · Fase de liga · Jornada ${fixture.matchday}/${europeanLeagueDates(comp).length}`;
+    const round = EUROPEAN_KNOCKOUT.find(({ stage }) => stage === fixture.stage);
+    return round ? `${name} · ${round.label}${fixture.leg ? fixture.leg === 1 ? " (ida)" : " (vuelta)" : ""}` : name;
+  }
   if (comp === "playoff") {
     const roundName = fixture.stage === "semifinal" ? "Semifinal" : "Final";
     return `Playoff · ${roundName} (${fixture.leg === 1 ? "ida" : "vuelta"})`;
@@ -140,6 +148,7 @@ export interface CareerFixture {
   round: number;
   competition?: CompetitionId;
   stage: FixtureStage;
+  matchday?: number;
   requiresWinner: boolean;
   /** Before a return leg: aggregate goals of its home club minus its away club. */
   aggregateLead: number;
@@ -192,6 +201,10 @@ export interface Career {
   copaRunnerUp?: string | null;
   supercopaWinner?: string | null;
   supercopaQualifiers?: [string, string, string, string];
+  europeanCompetition?: EuropeanCompetitionId;
+  europeanFullDraw?: true;
+  europeanFormat?: "league";
+  europeanWinner?: string;
   /** 1 for a fresh career; +1 each time a finished season continues with nextSeason(). */
   season: number;
   /** What this season started with (carried over from the previous one). Purchases are counted from here. */
@@ -214,6 +227,7 @@ export interface SeasonRecord {
   champion: boolean;
   copaWinner?: boolean;
   supercopaWinner?: boolean;
+  europeanTitle?: EuropeanCompetitionId;
   finishReason: Exclude<Career["finishReason"], null>;
 }
 export const STARTING_COINS = 120;
@@ -271,6 +285,9 @@ export function createCareer(
     leagueMembers?: LeagueMembership;
     division?: DivisionId;
     supercopaQualifiers?: [string, string, string, string];
+    europeanCompetition?: EuropeanCompetitionId;
+    europeanFullDraw?: true;
+    europeanFormat?: "league";
   },
 ): Career {
   const club = ALL_HEAD_CLUBS.find((entry) => entry.id === clubId) ?? HEAD_CLUBS[0];
@@ -293,6 +310,9 @@ export function createCareer(
     round: 1, stage: "regular", fixtures: regularFixtures(division, leagueMembers), results: [], lastReward: 0,
     promoted: false, relegated: false, champion: false, finishReason: null,
     copaWinner: null, copaRunnerUp: null, supercopaWinner: null, supercopaQualifiers,
+    ...(continuation?.europeanCompetition ? { europeanCompetition: continuation.europeanCompetition } : {}),
+    ...(continuation?.europeanFullDraw ? { europeanFullDraw: true as const } : {}),
+    ...(continuation?.europeanFormat ? { europeanFormat: continuation.europeanFormat } : {}),
     season: continuation?.season ?? 1, carry, history: continuation?.history ?? [],
   };
 }
@@ -320,6 +340,17 @@ function nextSupercopaQualifiers(career: Career): [string, string, string, strin
   return chosen as [string, string, string, string];
 }
 
+export function nextEuropeanCompetition(career: Career): EuropeanCompetitionId | undefined {
+  if (career.stage !== "complete") return undefined;
+  const title = career.europeanWinner === career.clubId ? career.europeanCompetition : undefined;
+  const titleBerth = title && EUROPEAN_TITLE_BERTHS[title];
+  if (titleBerth === "champions") return titleBerth;
+  const domesticBerth = careerDivision(career) === "primera"
+    ? europeanQualification(getStandings(career).map((row) => row.clubId), career.copaWinner, career.clubId)
+    : career.copaWinner === career.clubId ? "europa" : undefined;
+  return domesticBerth === "champions" ? domesticBerth : titleBerth ?? domesticBerth;
+}
+
 /** A new campaign keeps wallets/stock/history, moves clubs, and starts every head's training at zero. */
 export function nextSeason(career: Career): Career {
   if (career.stage !== "complete" || !career.finishReason) return career;
@@ -335,17 +366,21 @@ export function nextSeason(career: Career): Career {
     champion: career.champion,
     copaWinner: career.copaWinner === career.clubId,
     supercopaWinner: career.supercopaWinner === career.clubId,
+    ...(career.europeanWinner === career.clubId && career.europeanCompetition ? { europeanTitle: career.europeanCompetition } : {}),
     finishReason: career.finishReason,
   };
   const all = synced(career).progress;
   const leagueMembers = nextLeagueMembership(career);
   const supercopaQualifiers = nextSupercopaQualifiers(career);
+  const europeanCompetition = nextEuropeanCompetition(career);
   return createCareer(career.clubId, career.playerId, {
     carry: { players: Object.fromEntries(Object.entries(all).map(([id, entry]) => [id, { coins: entry.coins, upgrades: { ...EMPTY_UPGRADES }, items: { ...entry.items } }])) },
     season: Math.min(999, career.season + 1),
     history: [...career.history, record].slice(-MAX_HISTORY), leagueMembers,
     division: memberDivision(leagueMembers, career.clubId),
     supercopaQualifiers,
+    europeanCompetition,
+    europeanFormat: europeanCompetition ? "league" : undefined,
   });
 }
 
@@ -565,6 +600,59 @@ function addCopaRound(career: Career, stageIndex: number, round: number): Career
   return { ...career, fixtures: [...career.fixtures, ...created] };
 }
 
+function addEuropeanRound(career: Career, competition: EuropeanCompetitionId, index: number): Career {
+  const { stage, round } = EUROPEAN_ROUNDS[index];
+  const previous = EUROPEAN_ROUNDS[index - 1];
+  const entrants = previous
+    ? career.fixtures.filter((fixture) => fixture.stage === previous.stage)
+      .map((fixture) => singleMatchWinner(career, fixture)).filter((id): id is string => id !== null)
+    : europeanEntrants(career, competition);
+  const fixtures: CareerFixture[] = [];
+  for (let i = 0; i + 1 < entrants.length; i += 2) {
+    fixtures.push({
+      id: `${competition}-${stage}-${i / 2}`, homeId: entrants[i], awayId: entrants[i + 1],
+      round, competition, stage, requiresWinner: true, aggregateLead: 0,
+    });
+  }
+  return { ...career, fixtures: [...career.fixtures, ...fixtures] };
+}
+
+function europeanEntrants(career: Career, competition: EuropeanCompetitionId): string[] {
+  const order = (ids: string[], salt: string) => ids.sort((a, b) => hash(`${career.id}-${salt}-${a}`) - hash(`${career.id}-${salt}-${b}`));
+  const rivals = career.europeanFullDraw
+    ? order(EUROPEAN_FIELDS[competition].filter((id) => id !== career.clubId), `${competition}-entrants`).slice(0, 7)
+    : EUROPEAN_RIVALS[competition].map((club) => club.id);
+  return order([career.clubId, ...rivals], competition);
+}
+
+function settleEuropeanRound(career: Career, stage: FixtureStage): Career {
+  const next = simulateStage(career, career.round, stage);
+  if (stage !== "europe-final") return next;
+  const final = next.fixtures.find((fixture) => fixture.stage === stage);
+  const winner = final && singleMatchWinner(next, final);
+  return winner ? { ...next, europeanWinner: winner } : next;
+}
+
+function scheduleEuropeanRound(career: Career, competition: EuropeanCompetitionId): { career: Career; stage: FixtureStage } | undefined {
+  if (career.europeanFormat === "league") {
+    const dates = europeanLeagueDates(competition);
+    if (dates.includes(career.round)) {
+      const prepared = career.round === dates[0]
+        ? { ...career, fixtures: [...career.fixtures, ...europeanLeagueCalendar(career, competition)] }
+        : career;
+      return { career: prepared, stage: "europe-league" };
+    }
+    const index = EUROPEAN_KNOCKOUT.findIndex(({ rounds }) => rounds.some((round) => round === career.round));
+    if (index === -1) return undefined;
+    const { stage, rounds } = EUROPEAN_KNOCKOUT[index];
+    if (career.round !== rounds[0]) return { career, stage };
+    const fixtures = europeanKnockoutCalendar(career, competition, index, hash(`${career.id}-${competition}-knockout`), (id) => tieWinner(career, id));
+    return { career: { ...career, fixtures: [...career.fixtures, ...fixtures] }, stage };
+  }
+  const index = EUROPEAN_ROUNDS.findIndex(({ round }) => round === career.round);
+  return index < 0 ? undefined : { career: addEuropeanRound(career, competition, index), stage: EUROPEAN_ROUNDS[index].stage };
+}
+
 function addSupercopaSemis(career: Career, round: number): Career {
   if (career.fixtures.some((fixture) => fixture.stage === "supercopa-sf")) return career;
   const qualifiers = career.supercopaQualifiers ?? [...DEFAULT_SUPERCOPA_QUALIFIERS];
@@ -681,7 +769,7 @@ function nextLeagueMembership(career: Career): LeagueMembership {
   };
 }
 function validScore(result: MatchResult): boolean {
-  return result && Number.isInteger(result.homeGoals) && Number.isInteger(result.awayGoals) && result.homeGoals >= 0 && result.awayGoals >= 0 && result.homeGoals <= 99 && result.awayGoals <= 99;
+  return result && integer(result.homeGoals, 0, 99) && integer(result.awayGoals, 0, 99);
 }
 
 export function completeFixture(career: Career, result: MatchResult): Career {
@@ -733,6 +821,12 @@ export function completeFixture(career: Career, result: MatchResult): Career {
     return { ...next, round: career.round + 1 };
   }
 
+  if (isEuropeanCompetition(comp)) {
+    next = settleEuropeanRound(next, fixture.stage);
+    const bonus = fixture.stage === "europe-final" && next.europeanWinner === career.clubId ? EUROPEAN_COMPETITIONS[comp].bonus : 0;
+    return { ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus };
+  }
+
   if (comp === "league") {
     next = simulateStage(next, career.round, "regular");
     const scRound = supercopaTriggerRound(division);
@@ -757,6 +851,13 @@ export function completeFixture(career: Career, result: MatchResult): Career {
       if (userInCopa) return next;
       next = simulateStage(next, career.round, copaStage);
       if (copaStage === "copa-final") next = settleCopaFinalMeta(next);
+    }
+    const europe = career.europeanCompetition;
+    const europeRound = europe ? scheduleEuropeanRound(next, europe) : undefined;
+    if (europeRound) {
+      next = europeRound.career;
+      if (getNextFixture(next)) return next;
+      next = settleEuropeanRound(next, europeRound.stage);
     }
     if (career.round < regularEnd) return { ...next, round: career.round + 1 };
     const position = positionOf(next, career.clubId);
@@ -835,7 +936,8 @@ function parseHistory(raw: unknown): SeasonRecord[] | null {
     if (!record(entry)) return null;
     const division = entry.division === undefined ? "primera-rfef" : entry.division;
     if (!isDivision(division) || !integer(entry.season, 1, 999) || typeof entry.clubId !== "string" || !ALL_HEAD_CLUBS.some((club) => club.id === entry.clubId) || !integer(entry.position, 1, division === "segunda" ? 22 : 20) || !integer(entry.points, 0, divisionTotalRounds(division) * 3) || typeof entry.promoted !== "boolean" || !reasons.includes(String(entry.finishReason)) || (entry.relegated !== undefined && typeof entry.relegated !== "boolean") || (entry.champion !== undefined && typeof entry.champion !== "boolean") || (entry.copaWinner !== undefined && typeof entry.copaWinner !== "boolean") || (entry.supercopaWinner !== undefined && typeof entry.supercopaWinner !== "boolean")) return null;
-    history.push({ season: entry.season, clubId: entry.clubId, division, position: entry.position, points: entry.points, promoted: entry.promoted, relegated: entry.relegated === true, champion: entry.champion === true, ...(entry.copaWinner ? { copaWinner: true } : {}), ...(entry.supercopaWinner ? { supercopaWinner: true } : {}), finishReason: entry.finishReason as SeasonRecord["finishReason"] });
+    if (entry.europeanTitle !== undefined && !isEuropeanCompetition(entry.europeanTitle)) return null;
+    history.push({ season: entry.season, clubId: entry.clubId, division, position: entry.position, points: entry.points, promoted: entry.promoted, relegated: entry.relegated === true, champion: entry.champion === true, ...(entry.copaWinner !== undefined ? { copaWinner: entry.copaWinner } : {}), ...(entry.supercopaWinner !== undefined ? { supercopaWinner: entry.supercopaWinner } : {}), ...(entry.europeanTitle ? { europeanTitle: entry.europeanTitle } : {}), finishReason: entry.finishReason as SeasonRecord["finishReason"] });
   }
   return history;
 }
@@ -865,7 +967,15 @@ export function parseCareer(raw: string | null): Career | null {
     const division = memberDivision(leagueMembers, club.id);
     if (value.division !== undefined && value.division !== division) return null;
     const regularCount = division === "primera-rfef" ? 760 : division === "segunda" ? 462 : 380;
-    const maxFixtures = regularCount + (division === "primera-rfef" ? 12 : division === "segunda" ? 6 : 0) + 63 + 3;
+    const europeanCompetition = value.europeanCompetition;
+    if (europeanCompetition !== undefined && !isEuropeanCompetition(europeanCompetition)) return null;
+    const europeanFullDraw = value.europeanFullDraw;
+    if (europeanFullDraw !== undefined && (europeanFullDraw !== true || !europeanCompetition)) return null;
+    const europeanFormat = value.europeanFormat;
+    if (europeanFormat !== undefined && (europeanFormat !== "league" || !europeanCompetition)) return null;
+    const europeanDates = !europeanCompetition ? 0 : europeanFormat ? europeanLeagueDates(europeanCompetition).length + 9 : 3;
+    const europeanFixtures = !europeanCompetition ? 0 : europeanFormat ? europeanLeagueDates(europeanCompetition).length * 18 + 45 : 7;
+    const maxFixtures = regularCount + (division === "primera-rfef" ? 12 : division === "segunda" ? 6 : 0) + 63 + 3 + europeanFixtures;
     const maxRound = divisionTotalRounds(division) + (division === "primera" ? 0 : 4);
     if (!integer(value.coins, 0, 100000) || !integer(value.round, 1, maxRound) || !integer(value.lastReward, 0, 800) || typeof value.promoted !== "boolean" || !["regular", "playoff", "complete"].includes(String(value.stage)) || ![null, "direct", "playoff", "eliminated", "league", "champion", "relegation"].includes(value.finishReason as null)) return null;
     if (!record(value.upgrades) || !["speed", "jump", "power"].every((key) => integer(value.upgrades && (value.upgrades as Record<string, unknown>)[key], 0, MAX_UPGRADE_LEVEL))) return null;
@@ -892,9 +1002,9 @@ export function parseCareer(raw: string | null): Career | null {
       if (!Array.isArray(value.supercopaQualifiers) || value.supercopaQualifiers.length !== 4 || !value.supercopaQualifiers.every((id) => typeof id === "string" && ALL_HEAD_CLUBS.some((entry) => entry.id === id))) return null;
       supercopaQualifiers = [...value.supercopaQualifiers] as [string, string, string, string];
     }
-    let canonical = { ...createCareer(club.id, value.playerId, { carry, season, history, leagueMembers, division, supercopaQualifiers }), id: value.id };
+    let canonical = { ...createCareer(club.id, value.playerId, { carry, season, history, leagueMembers, division, supercopaQualifiers, europeanCompetition, europeanFullDraw, europeanFormat }), id: value.id };
     let totalRewards = 0;
-    for (let played = 0; played < maxRound + 12; played++) {
+    for (let played = 0; played < maxRound + 8 + europeanDates; played++) {
       const fixture = getNextFixture(canonical);
       const result = fixture ? results.get(fixture.id) : undefined;
       if (!result) break;
@@ -904,6 +1014,7 @@ export function parseCareer(raw: string | null): Career | null {
       totalRewards += canonical.lastReward;
     }
     if ((value.relegated !== undefined && canonical.relegated !== value.relegated) || (value.champion !== undefined && canonical.champion !== value.champion) || canonical.results.length !== results.size || canonical.round !== value.round || canonical.stage !== value.stage || canonical.promoted !== value.promoted || canonical.finishReason !== value.finishReason || canonical.lastReward !== value.lastReward || canonical.fixtures.length !== value.fixtures.length) return null;
+    if (canonical.europeanWinner !== value.europeanWinner) return null;
     for (const result of canonical.results) {
       const saved = results.get(result.fixtureId);
       if (!saved || saved.homeGoals !== result.homeGoals || saved.awayGoals !== result.awayGoals) return null;
@@ -946,6 +1057,13 @@ export function parseCareer(raw: string | null): Career | null {
       if (!consistent(value.playerId, selected) && !(legacySave && consistent(value.playerId, selected, true))) return null;
       progress = Object.fromEntries(ids.map((id) => [id, id === value.playerId ? selected : { coins: selected.coins, upgrades: { ...levels }, items: { ...EMPTY_ITEMS }, itemsBought: { ...itemsBought } }]));
     }
-    return { ...canonical, coins: value.coins, upgrades: levels, items, itemsBought, progress };
+    const pendingEuropeanDraw = europeanCompetition && canonical.stage !== "complete"
+      && !canonical.fixtures.some((fixture) => isEuropeanCompetition(fixture.competition));
+    const canAdoptLeague = pendingEuropeanDraw && canonical.round <= europeanLeagueDates(europeanCompetition)[0];
+    return {
+      ...canonical,
+      ...(canAdoptLeague ? { europeanFormat: "league" as const } : pendingEuropeanDraw ? { europeanFullDraw: true as const } : {}),
+      coins: value.coins, upgrades: levels, items, itemsBought, progress,
+    };
   } catch { return null; }
 }

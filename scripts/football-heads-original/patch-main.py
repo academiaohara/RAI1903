@@ -75,7 +75,7 @@ def transform(source: str) -> str:
     begin("checkWin", "         if(raiConfig != null) return false;\n")
     begin("saveGame", "         if(raiConfig != null) return;\n")
     begin("submitScore", "         if(raiConfig != null) return;\n")
-    begin("spawnPU", "         if(raiConfig != null && raiExtrasSpawnPickup()) return;\n")
+    begin("spawnPU", '         if(raiConfig != null && (raiPeriod == "golden" || raiExtrasSpawnPickup())) return;\n')
     edit("checkWinPoint", lambda body: body.replace("++scoreRight;", "if(raiConfig != null && !raiExtrasBeforeGoal(raiRightSide)) return;\n               ++scoreRight;").replace("++scoreLeft;", "if(raiConfig != null && !raiExtrasBeforeGoal(raiLeftSide)) return;\n               ++scoreLeft;"))
     end("CollisionHappened", "         raiContact(param2,param3);")
     # The external season owns achievements and saves. Hide native awards without touching contacts.
@@ -83,7 +83,7 @@ def transform(source: str) -> str:
     source = source.replace('if(raiConfig == null) achAward.Award(4);', 'if(raiConfig != null) raiEmit("event",{type:"clearance",side:raiRightSide}); else achAward.Award(4);')
     end("onFrame_game", "         raiCheckClearances();")
     source = source.replace("PUHandler.gotOne(ballSender,_loc1_);", "PUHandler.gotOne(ballSender,_loc1_);\n               raiPickup(ballSender,_loc1_);")
-    # Native golden goal uses the same original timed physics; only its clock is held.
+    # Native golden goal keeps the original ball physics while the clock stops.
     source = source.replace("++timeLeftBitch;", 'if(raiConfig == null || raiPeriod != "golden") ++timeLeftBitch;')
     # Native frame23 selects an arena's original team index. Supply the two chosen names independently.
     source = source.replace("scores.teamLeft_txt.text = teamLeftName;", 'if(raiConfig != null) teamLeftName = String(raiConfig[raiLeftSide].shortName || raiConfig[raiLeftSide].clubName);\n         scores.teamLeft_txt.text = teamLeftName;')

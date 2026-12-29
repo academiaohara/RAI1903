@@ -1,7 +1,7 @@
 {
   "source": "User-supplied 3992.swf",
   "sourceSha256": "219ee4496843d45e7cf624a9187f3bda8c3e465fd1db4cb49cd6f24a1a0ec48d",
-  "outputSha256": "6a2e09022c87a9a800d328a50ba9192d242c9ca2f4d87ecf50ff7ecfcb9558e6",
+  "outputSha256": "5f376bdf5606768aa2ab553d81d60c4eef64eece81cbbb3022178e6948364863",
   "stage": {
     "fps": 30,
     "width": 800,
@@ -10,6 +10,6 @@
   "compiler": "JPEXS FFDec 26.5.0",
   "runtime": "Ruffle 0.8.0",
   "bridgeVersion": 1,
-  "buildBaselineSha256": "73e5e9fcd8ec19031b6c2cdbbe39077be568bf92dc9069f16a501de44274ae10",
-  "buildNote": "MainTimeline recompiled from cached original AS3 against previously validated SWF. Native tags and Box2D verified before publication. Portrait bounds now ignore nearly transparent generated-image noise, preserving native drawing size and transforms."
+  "buildBaselineSha256": "6a2e09022c87a9a800d328a50ba9192d242c9ca2f4d87ecf50ff7ecfcb9558e6",
+  "buildNote": "Golden-goal pickup guard and native golden ball tint. Replaced only spawnPU and raiApplyRound on the validated build. The native timeline and Box2D passed conservation checks."
 }

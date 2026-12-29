@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Gamepad2, Medal, RotateCcw, Swords } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Medal, RotateCcw, Swords, Trophy } from "lucide-react";
 import Image from "next/image";
 import type { HeadClub, HeadPlayer } from "@/lib/football-heads/types";
 import { DEMO_SEASON } from "@/lib/football-heads/season";
@@ -6,7 +6,7 @@ import { DIVISIONS, type DivisionId } from "@/lib/football-heads/divisions";
 import { HeadPortrait } from "./HeadPortrait";
 import styles from "./menu.module.css";
 
-export type MenuTarget = "season" | "new-season" | "friendly" | "achievements" | "help";
+export type MenuTarget = "season" | "new-season" | "friendly" | "achievements" | "trophies" | "help";
 
 interface MainMenuProps {
   club: HeadClub;
@@ -19,11 +19,12 @@ interface MainMenuProps {
   achievements: { done: number; total: number };
   seasonComplete: boolean;
   division?: DivisionId;
+  competitionName?: string;
   onSelect: (target: MenuTarget) => void;
 }
 
 /** Title content sits over the shared stadium supplied once by the game frame. */
-export function MainMenu({ club, player, opponent, seasonLine, season, achievements, onSelect, division = "primera-rfef" }: MainMenuProps) {
+export function MainMenu({ club, player, opponent, seasonLine, season, achievements, onSelect, division = "primera-rfef", competitionName }: MainMenuProps) {
   const startYear = Number(DEMO_SEASON.split("-")[0]) + season - 1;
   const seasonLabel = `${startYear}/${String((startYear + 1) % 100).padStart(2, "0")}`;
   return (
@@ -32,7 +33,7 @@ export function MainMenu({ club, player, opponent, seasonLine, season, achieveme
       {opponent && <div className={styles.headRight} aria-hidden="true"><HeadPortrait club={opponent.club} player={opponent.player} /><span>{opponent.player.name}</span></div>}
 
       <div className={styles.center}>
-        <p className={styles.kicker}>{DIVISIONS[division].name.toUpperCase()} · {seasonLabel} · TEMPORADA {season}</p>
+        <p className={styles.kicker}>{(competitionName ?? DIVISIONS[division].name).toUpperCase()} · {seasonLabel} · TEMPORADA {season}</p>
         <h1 className={styles.logo}><Image src="/juegos/football-heads/rai-heads-logo.svg" alt="RAI HEADS" width={760} height={252} unoptimized loading="eager" /></h1>
 
         <nav className={styles.buttons} aria-label="Menú principal">
@@ -40,6 +41,7 @@ export function MainMenu({ club, player, opponent, seasonLine, season, achieveme
             <Gamepad2 size={22} /><span><strong>Continuar temporada</strong><small>{seasonLine}</small></span><ArrowRight size={20} />
           </button>
           <button type="button" className={styles.button} onClick={() => onSelect("new-season")}><RotateCcw size={20} /><span><strong>Nueva temporada</strong><small>Elige el escudo que defiendes</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("trophies")}><Trophy size={20} /><span><strong>Vitrina de trofeos</strong></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("help")}><BookOpen size={20} /><span><strong>Cómo se juega</strong><small>Controles y objetos</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("achievements")}><Medal size={20} /><span><strong>Logros</strong><small>{achievements.done} de {achievements.total}</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>Contra la CPU o en el mismo teclado</small></span></button>

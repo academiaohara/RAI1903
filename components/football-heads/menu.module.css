@@ -57,3 +57,24 @@
 :global([data-division="segunda"]) .primary:hover,:global([data-division="primera"]) .primary:hover{background:var(--division-bright)}
 :global([data-division="segunda"]) .sticker,:global([data-division="primera"]) .sticker,:global([data-division="segunda"]) .headLeft span,:global([data-division="primera"]) .headLeft span,:global([data-division="segunda"]) .headRight span,:global([data-division="primera"]) .headRight span{border:0;border-left:4px solid var(--red);border-radius:0;background:#08031f}
 :global([data-division="segunda"]) .keys,:global([data-division="primera"]) .keys{border:0;border-radius:0;background:#08031fe6}
+
+:global([data-competition]:not([data-competition="league"])) .menu {
+  background: radial-gradient(ellipse at 50% 20%, rgb(var(--division-rgb) / .42), transparent 70%);
+}
+:global([data-competition]:not([data-competition="league"])) .kicker {
+  border: 1px solid var(--division-bright);
+  border-radius: 4px;
+  background: var(--division-dark);
+  color: #fff;
+}
+:global([data-competition]:not([data-competition="league"])) .primary {
+  border: 1px solid var(--division-bright);
+  border-left-width: 6px;
+  border-radius: 4px;
+  background: linear-gradient(110deg, var(--division-accent), var(--division-dark));
+  color: #fff;
+}
+:global([data-competition]:not([data-competition="league"])) .primary small { color: #fff; }
+:global([data-competition]:not([data-competition="league"])) .primary:hover {
+  background: var(--division-dark);
+}

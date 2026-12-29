@@ -857,6 +857,7 @@ export class FootballHeadsEngine {
   }
 
   private updatePickups(dt: number): void {
+    if (this.period === "golden") return;
     if (!this.pickup) {
       this.nextPickup -= dt;
       if (this.nextPickup <= 0) {
@@ -1310,6 +1311,7 @@ export class FootballHeadsEngine {
   private drawBall(): void {
     const ctx = this.ctx;
     const ball = this.ball;
+    const golden = this.period === "golden";
     ctx.fillStyle = "#051b214d";
     ctx.beginPath(); ctx.ellipse(ball.x, FLOOR + 7, ball.r * 0.8, 4, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.translate(ball.x, ball.y); ctx.rotate(this.ballAngle);
@@ -1326,21 +1328,21 @@ export class FootballHeadsEngine {
       ctx.fillText(String(Math.ceil(this.worldEffect.left)), ball.x, ball.y + 4);
       return;
     }
-    if (ready(sprite)) {
+    if (!golden && ready(sprite)) {
       ctx.drawImage(sprite, -ball.r, -ball.r, ball.r * 2, ball.r * 2);
       ctx.restore();
       return;
     }
-    ctx.fillStyle = "#faf7e9"; ctx.strokeStyle = "#0b1b2a"; ctx.lineWidth = 2;
+    ctx.fillStyle = golden ? "#ffd766" : "#faf7e9"; ctx.strokeStyle = golden ? "#4a2d0b" : "#0b1b2a"; ctx.lineWidth = 2;
     circle(ctx, 0, 0, ball.r); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-    ctx.fillStyle = "#173348";
+    ctx.fillStyle = golden ? "#a76517" : "#173348";
     polygon(ctx, 0, 0, ball.r * 0.4, 5); ctx.fill();
     for (let i = 0; i < 5; i += 1) {
       const angle = i * Math.PI * 2 / 5;
       const x = Math.cos(angle) * ball.r * 0.83;
       const y = Math.sin(angle) * ball.r * 0.83;
       polygon(ctx, x, y, ball.r * 0.19, 5); ctx.fill();
-      ctx.lineWidth = 0.8; ctx.strokeStyle = "#526371";
+      ctx.lineWidth = 0.8; ctx.strokeStyle = golden ? "#bb7e26" : "#526371";
       ctx.beginPath(); ctx.moveTo(Math.cos(angle) * ball.r * 0.3, Math.sin(angle) * ball.r * 0.3); ctx.lineTo(x, y); ctx.stroke();
     }
     ctx.restore();

@@ -153,6 +153,11 @@
          raiHideHud();
          raiSyncHeads();
          raiExtrasResetRound();
+         if(raiPeriod == "golden" && ball != null)
+         {
+            var goldenBall:DisplayObject = ball.GetUserData() as DisplayObject;
+            if(goldenBall != null) goldenBall.transform.colorTransform = new flash.geom.ColorTransform(1,0.70,0.28,1,16,8,2,0);
+         }
       }
 
       private function raiSyncRoundScore() : void

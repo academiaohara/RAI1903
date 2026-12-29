@@ -11,10 +11,12 @@ import { HeadsAudio } from "@/lib/football-heads/audio";
 import { effectsForRules } from "@/lib/football-heads/effects";
 import { DIVISIONS, DIVISION_ORDER, divisionDifficulty, divisionForClub, type DivisionId } from "@/lib/football-heads/divisions";
 import { buildClubSelectionLeagues } from "@/lib/football-heads/club-selection";
+import { cupTheme } from "@/lib/football-heads/competition-theme";
 import { createDivisionPreview, type PreviewDivision } from "@/lib/football-heads/division-preview";
+import { EUROPEAN_CLUBS, EUROPEAN_COMPETITIONS, isEuropeanCompetition } from "@/lib/football-heads/europe";
 import { OriginalFootballEngine } from "@/lib/football-heads/original-runtime";
 import { HeldMatchInputs } from "@/lib/football-heads/input";
-import { DEMO_SEASON, HEAD_CLUBS, ALL_HEAD_CLUBS, ITEM_LABELS, UPGRADE_LABELS, buyItem, buyUpgrade, completeFixture, consumeItems, createCareer, getNextFixture, getStandings, nextSeason, parseCareer, selectCareerPlayer, careerDivision, careerGroup, divisionTotalRounds, fixtureLabel, getCareerClubs, isCupFixture, type Career, type CareerFixture } from "@/lib/football-heads/season";
+import { DEMO_SEASON, HEAD_CLUBS, ALL_HEAD_CLUBS, ITEM_LABELS, UPGRADE_LABELS, buyItem, buyUpgrade, completeFixture, consumeItems, createCareer, getNextFixture, getStandings, nextSeason, parseCareer, selectCareerPlayer, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, getCareerClubs, isCupFixture, type Career, type CareerFixture } from "@/lib/football-heads/season";
 import type { ArenaId, EffectId, HeadClub, ItemId, MatchArt, MatchEvent, MatchInput, MatchOptions, MatchResult, MatchSnapshot, RuleSet, Side, UpgradeId } from "@/lib/football-heads/types";
 import { AchievementsPanel } from "./AchievementsPanel";
 import { HeadPortrait } from "./HeadPortrait";
@@ -25,6 +27,7 @@ import { MatchResultPanel } from "./MatchResultPanel";
 import { SeasonHub } from "./SeasonHub";
 import { StadiumBackdrop } from "./StadiumBackdrop";
 import { TeamSelector } from "./TeamSelector";
+import { TrophyCabinet } from "./TrophyCabinet";
 import styles from "./football-heads.module.css";
 
 const SAVE_KEY = `rai-football-heads-demo-${DEMO_SEASON}-v1`;
@@ -65,7 +68,9 @@ function loadMatchArt(options: Session["options"]): MatchArt {
 }
 const AVILES_ID = "real-aviles-industrial";
 
-const clubById = (id: string) => ALL_HEAD_CLUBS.find((club) => club.id === id) ?? HEAD_CLUBS[0]!;
+const CLUBS_BY_ID = new Map([...ALL_HEAD_CLUBS, ...EUROPEAN_CLUBS].map((club) => [club.id, club]));
+const clubById = (id: string) => CLUBS_BY_ID.get(id) ?? HEAD_CLUBS[0]!;
+const playerForRound = (club: HeadClub, round: number) => club.players[round % club.players.length]!;
 const tierOfClub = (career: Career, club: HeadClub): DivisionId => DIVISION_ORDER.find((tier) => getCareerClubs(career, tier).some((entry) => entry.id === club.id)) ?? divisionForClub(club);
 
 const NEW_CAREER_LEAGUES = buildClubSelectionLeagues();
@@ -153,7 +158,8 @@ function BroadcastScoreboard({ session, snapshot }: { session: Session; snapshot
   // Real-match clock: the arcade duration maps to 0'–90' (extra time 90'–120').
   const minute = snapshot.minute ?? 0;
   const clock = golden ? "120'+" : `${minute}'`;
-  if (session.division !== "primera-rfef") {
+  const theme = cupTheme(session.kind === "career" ? fixtureCompetition(session.fixture) : "league");
+  if (!theme && session.division !== "primera-rfef") {
     const options = session.options;
     const humanRight = options.humanOnRight && options.mode !== "versus";
     const topSide = humanRight ? (options.controlledSide === "home" ? "away" : "home") : "home";
@@ -164,8 +170,8 @@ function BroadcastScoreboard({ session, snapshot }: { session: Session; snapshot
       away={{ name: options[bottomSide].club.name, badge: <Crest club={options[bottomSide].club} />, goals: goals[bottomSide] }}
       clock={laLigaClock(snapshot, options.duration)} period={snapshot.period} />;
   }
-  return <div className={styles.broadcastScoreboard} aria-label={`${session.options.home.club.name} ${snapshot.homeGoals}, ${session.options.away.club.name} ${snapshot.awayGoals}. ${snapshot.period || "Tiempo"} ${clock}`}>
-    <DivisionBadge division={session.division} />
+  return <div className={`${styles.broadcastScoreboard} ${theme ? styles.cupScoreboard : ""}`} aria-label={`${theme ? `${theme.name}. ` : ""}${session.options.home.club.name} ${snapshot.homeGoals}, ${session.options.away.club.name} ${snapshot.awayGoals}. ${snapshot.period || "Tiempo"} ${clock}`}>
+    {theme ? <span className={styles.cupScoreboardTag} title={theme.name}>{theme.shortName}</span> : <DivisionBadge division={session.division} />}
     <time title={snapshot.period || "Minuto de partido"}>{snapshot.period && <small>{golden ? "ORO" : "PRÓR."}</small>}{clock}</time>
     {/* Clubs in pitch order: with the human on the right, the CPU's club is shown first. */}
     {(() => {
@@ -200,7 +206,8 @@ function SuperMeter({ session, snapshot, side }: { session: Session; snapshot: M
 export function FootballHeadsGame({ previewDivision }: { previewDivision?: PreviewDivision }) {
   const [career, setCareer] = useState<Career | null>(null);
   const careerRef = useRef<Career | null>(null);
-  const [tab, setTab] = useState<"menu" | "locker" | "friendly" | "achievements" | "help">(previewDivision ? "locker" : "menu");
+  const [tab, setTab] = useState<"menu" | "locker" | "friendly" | "achievements" | "trophies" | "help">(previewDivision ? "locker" : "menu");
+  const [trophyReturn, setTrophyReturn] = useState<"menu" | "locker">("menu");
   const [achievements, setAchievements] = useState<AchievementState>(EMPTY_ACHIEVEMENTS);
   const achievementsRef = useRef<AchievementState>(EMPTY_ACHIEVEMENTS);
   const [achievementToast, setAchievementToast] = useState<AchievementId[]>([]);
@@ -351,6 +358,25 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     const held = heldInputsRef.current;
     held.clear();
     let finished = false;
+    const finish = (score: MatchResult) => {
+      if (finished) return;
+      finished = true;
+      held.clear();
+      sound?.stopCrowd();
+      sound?.stopMusic();
+      setMatchStats({ stats: statsFrom(matchEventsRef.current), posts: matchEventsRef.current.filter((event) => event.type === "post").length });
+      const final = matchAchievements({ humans, events: matchEventsRef.current, result: score }, achievementsRef.current);
+      award(final.earned, final.pickups);
+      if (session.kind === "friendly") { setResult({ ...score, reward: 0 }); return; }
+      const before = careerRef.current;
+      if (!before) return;
+      // Shop items are spent only by a completed match: big-head charges used, plus the small goal if brought.
+      const own = session.options[session.options.controlledSide];
+      const usedBig = matchEventsRef.current.filter((event) => event.type === "item" && event.id === "bigHead" && event.side === session.options.controlledSide).length;
+      const next = consumeItems(completeFixture(before, score), { bigHead: usedBig, smallGoal: own.items?.smallGoal ? 1 : 0 });
+      commit(next);
+      setResult({ ...score, reward: next.coins - before.coins });
+    };
     const engine = new OriginalFootballEngine(canvasRef.current, {
       ...session.options,
       art: loadMatchArt(session.options),
@@ -361,26 +387,12 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
         const live = matchAchievements({ humans, events: matchEventsRef.current }, achievementsRef.current);
         award(live.earned, live.pickups);
       },
-      onUpdate: (next) => { if (next.paused && !pausedRef.current) held.clear(); pausedRef.current = next.paused; setSnapshot(next); },
-      onFinish: (score) => {
-        if (finished) return;
-        finished = true;
-        held.clear();
-        sound?.stopCrowd();
-        sound?.stopMusic();
-        setMatchStats({ stats: statsFrom(matchEventsRef.current), posts: matchEventsRef.current.filter((event) => event.type === "post").length });
-        const final = matchAchievements({ humans, events: matchEventsRef.current, result: score }, achievementsRef.current);
-        award(final.earned, final.pickups);
-        if (session.kind === "friendly") { setResult({ ...score, reward: 0 }); return; }
-        const before = careerRef.current;
-        if (!before) return;
-        // Shop items are spent only by a completed match: big-head charges used, plus the small goal if brought.
-        const own = session.options[session.options.controlledSide];
-        const usedBig = matchEventsRef.current.filter((event) => event.type === "item" && event.id === "bigHead" && event.side === session.options.controlledSide).length;
-        const next = consumeItems(completeFixture(before, score), { bigHead: usedBig, smallGoal: own.items?.smallGoal ? 1 : 0 });
-        commit(next);
-        setResult({ ...score, reward: next.coins - before.coins });
+      onUpdate: (next) => {
+        if (next.paused && !pausedRef.current) held.clear();
+        pausedRef.current = next.paused;
+        setSnapshot(next);
       },
+      onFinish: finish,
     }, {
       onReady: () => { setRuntimeStatus("ready"); focusLiveCanvas(); },
       onError: (error) => { setRuntimeError(error.message); setRuntimeStatus("error"); },
@@ -433,12 +445,16 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
 
   const club = clubById(career.clubId);
   const careerTier = careerDivision(career);
+  const nextFixture = getNextFixture(career);
   const displayTier = session?.division ?? (tab === "friendly" ? tierOfClub(career, clubById(friendly.homeClubId)) : careerTier);
-  const palette = DIVISIONS[displayTier].palette;
+  const themedFixture = session ? session.kind === "career" ? session.fixture : null : tab === "menu" || tab === "locker" ? nextFixture : null;
+  const displayCompetition = themedFixture ? fixtureCompetition(themedFixture) : "league";
+  const theme = cupTheme(displayCompetition);
+  const palette = theme?.palette ?? DIVISIONS[displayTier].palette;
   const themeStyle = { "--division-accent": palette.accent, "--division-bright": palette.accentBright, "--division-dark": palette.accentDark, "--division-rgb": [1, 3, 5].map((start) => parseInt(palette.accent.slice(start, start + 2), 16)).join(" ") } as CSSProperties;
   const player = club.players.find((entry) => entry.id === career.playerId) ?? club.players[0]!;
-  const nextFixture = getNextFixture(career);
   const opponent = nextFixture ? clubById(nextFixture.homeId === club.id ? nextFixture.awayId : nextFixture.homeId) : null;
+  const opponentPlayer = opponent ? playerForRound(opponent, career.round) : undefined;
   const table = getStandings(career, careerTier === "primera-rfef" ? group : 1);
   const ownStanding = getStandings(career, careerGroup(career)).find((row) => row.clubId === club.id);
   const stageLabel = career.stage === "complete" ? "Temporada finalizada" : nextFixture ? fixtureLabel(nextFixture, divisionTotalRounds(career)) : `Jornada ${career.round} / ${divisionTotalRounds(career)}`;
@@ -454,7 +470,9 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     const rivalTier = cupMatch ? tierOfClub(career, rival) : careerTier;
     const rivalGroup = careerGroup(career, rival.id);
     const rivalPosition = cupMatch ? undefined : getStandings(career, rivalGroup).find((row) => row.clubId === rival.id)?.position ?? 10;
-    const skill = Math.min(0.98, divisionDifficulty(rivalTier, rivalPosition, cupMatch ? undefined : getCareerClubs(career, careerTier, rivalGroup).length) + (nextFixture.stage === "regular" ? 0 : 0.04));
+    const competition = fixtureCompetition(nextFixture);
+    const skill = isEuropeanCompetition(competition) ? EUROPEAN_COMPETITIONS[competition].difficulty
+      : Math.min(0.98, divisionDifficulty(rivalTier, rivalPosition, cupMatch ? undefined : getCareerClubs(career, careerTier, rivalGroup).length) + (nextFixture.stage === "regular" ? 0 : 0.04));
     const fixtureSalt = [...nextFixture.id].reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 7) & 0xffff;
     const seed = career.round * 7919 + ALL_HEAD_CLUBS.indexOf(home) * 71 + fixtureSalt;
     const items = { bigHead: career.items.bigHead, smallGoal: career.items.smallGoal > 0 };
@@ -469,8 +487,8 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     setRuntimeError("");
     setSession({ kind: "career", division: careerTier, fixture: nextFixture, options: {
       mode: "cpu", difficulty: skill,
-      home: { club: home, player: home.id === club.id ? ownPlayer : home.players[career.round % 3]!, levels: home.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(home.id === club.id ? { items } : {}) },
-      away: { club: away, player: away.id === club.id ? ownPlayer : away.players[career.round % 3]!, levels: away.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(away.id === club.id ? { items } : {}) },
+      home: { club: home, player: home.id === club.id ? ownPlayer : playerForRound(home, career.round), levels: home.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(home.id === club.id ? { items } : {}) },
+      away: { club: away, player: away.id === club.id ? ownPlayer : playerForRound(away, career.round), levels: away.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(away.id === club.id ? { items } : {}) },
       controlledSide: home.id === club.id ? "home" : "away", arena: randomArena(seed), duration: 60, rules: "classic", hideScoreboard: true,
       seed,
       ...(nextFixture.requiresWinner ? { knockout: { aggregateLead: nextFixture.aggregateLead, tieBreakSide: nextFixture.tieBreakSide } } : {}),
@@ -514,9 +532,14 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
 
   function openFromMenu(target: MenuTarget) {
     if (target === "new-season") openSetup();
+    else if (target === "trophies") openTrophies("menu");
     else if (target === "friendly") setTab("friendly");
     else if (target === "achievements" || target === "help") setTab(target);
     else { if (career) setGroup(careerGroup(career)); setTab("locker"); }
+  }
+  function openTrophies(from: "menu" | "locker") {
+    setTrophyReturn(from);
+    setTab("trophies");
   }
   function toggleMusic() {
     const next = !musicMuted;
@@ -560,7 +583,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   }
 
   return (
-    <div data-division={displayTier} style={themeStyle} className={`${styles.root} ${styles.rootArcade} ${session ? styles.rootMatch : tab === "menu" ? styles.rootMenu : tab === "locker" ? styles.rootHub : ""}`}>
+    <div data-division={displayTier} data-competition={displayCompetition} style={themeStyle} className={`${styles.root} ${styles.rootArcade} ${session ? styles.rootMatch : tab === "menu" ? styles.rootMenu : tab === "locker" ? styles.rootHub : ""}`}>
       {!session && <StadiumBackdrop homeColor={club.colors[0]} awayColor={opponent?.colors[0]} />}
       {previewDivision && !session && <aside className={styles.previewBanner}>
         <div><strong>PRUEBA · {club.shortName} en {DIVISIONS[careerTier].name}</strong><span>Tu temporada guardada se conserva. Esta prueba se reinicia al recargar.</span></div>
@@ -610,7 +633,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             </div>}
             {achievementToast[0] && <div className={styles.achievementToast} role="status"><Medal size={18} /><div><small>¡LOGRO CONSEGUIDO!</small><strong>{achievementName(achievementToast[0])}</strong></div></div>}
             {!fieldReveal && ((runtimeStatus === "ready" && snapshot.paused) || result || quitPrompt) && <div className={styles.matchOverlay}>
-              {result ? <MatchResultPanel home={session.options.home.club} away={session.options.away.club} result={result} kind={session.kind} division={session.division} competitionLabel={session.kind === "career" && session.fixture.stage !== "regular" ? fixtureLabel(session.fixture, divisionTotalRounds(career)) : undefined} controlledSide={session.options.controlledSide} mode={session.options.mode} reward={result.reward} stats={matchStats?.stats} posts={matchStats?.posts} onReplay={replay} onReturn={returnToMenu} /> : <div className={styles.overlayCard}>
+              {result ? <MatchResultPanel home={session.options.home.club} away={session.options.away.club} result={result} kind={session.kind} division={session.division} competitionLabel={session.kind === "career" && session.fixture.stage !== "regular" ? fixtureLabel(session.fixture, divisionTotalRounds(career)) : undefined} aggregateLead={session.kind === "career" && isEuropeanCompetition(fixtureCompetition(session.fixture)) && session.fixture.leg === 2 ? session.fixture.aggregateLead : undefined} controlledSide={session.options.controlledSide} mode={session.options.mode} reward={result.reward} stats={matchStats?.stats} posts={matchStats?.posts} onReplay={replay} onReturn={returnToMenu} /> : <div className={styles.overlayCard}>
                 {quitPrompt ? <><h2>¿Volver al vestuario?</h2><p>Este partido empezará desde cero. Tu progreso anterior está guardado.</p><button className={styles.primary} onClick={() => { quitPromptRef.current = false; setQuitPrompt(false); engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Seguir jugando <Play size={18} /></button><button className={styles.textButton} onClick={returnToMenu}>Abandonar este partido</button></>
                   : <><Pause size={32} /><h2>Tiempo muerto</h2><p>El balón te espera.</p><button className={styles.primary} onClick={() => { engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Reanudar <Play size={18} /></button></>}
               </div>}
@@ -624,25 +647,27 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       ) : <>
         {tab === "menu" && <MainMenu
           club={club} player={player}
-          opponent={opponent ? { club: opponent, player: opponent.players[career.round % 3]! } : null}
+          opponent={opponent && opponentPlayer ? { club: opponent, player: opponentPlayer } : null}
           seasonLine={career.stage === "complete" ? (career.champion ? "¡Campeón de Primera! Sigue defendiendo el título" : career.promoted ? "¡Ascenso conseguido! Empieza la siguiente" : career.relegated ? "Una nueva temporada para volver a subir" : "Mira tu palmarés y vuelve a intentarlo") : `${stageLabel}${opponent ? ` · vs ${opponent.shortName}` : ""}`}
           division={careerTier}
+          competitionName={theme?.name}
           season={career.season} coins={career.coins}
           position={ownStanding?.played ? `${ownStanding.position}º` : "—"}
           achievements={{ done: ACHIEVEMENTS.filter((entry) => achievements.unlocked[entry.id]).length, total: ACHIEVEMENTS.length }}
           seasonComplete={career.stage === "complete"}
           onSelect={openFromMenu}
         />}
-        {tab !== "menu" && tab !== "locker" && <nav className={styles.tabs} aria-label="Volver al inicio">
-          <button onClick={() => setTab("menu")}><ArrowLeft size={17} /> Inicio</button>
+        {tab !== "menu" && tab !== "locker" && <nav className={styles.tabs} aria-label="Navegación">
+          <button onClick={() => setTab(tab === "trophies" ? trophyReturn : "menu")}><ArrowLeft size={17} /> {tab === "trophies" && trophyReturn === "locker" ? "Vestuario" : "Inicio"}</button>
           <span className={styles.saveLabel}><Check size={13} /> {previewDivision ? "Prueba temporal" : storageWarning ? "Guardado no disponible" : "Guardado en este navegador"}</span>
         </nav>}
 
         {tab === "locker" && <SeasonHub
-          career={career} club={club} player={player} opponent={opponent}
+          career={career} club={club} player={player} opponent={opponent} opponentPlayer={opponentPlayer}
           nextFixture={nextFixture} standings={table} stageLabel={stageLabel} group={careerTier === "primera-rfef" ? group : 1}
           onPlayerChange={(id) => commit(selectCareerPlayer(career, id))}
           onGroupChange={setGroup} onPlay={startMatch} onMenu={() => setTab("menu")}
+          onTrophies={() => openTrophies("locker")}
           onUpgrade={train} onItem={shop} onContinueSeason={continueSeason} onNewSeason={openSetup}
         />}
 
@@ -675,6 +700,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
         </section>}
 
         {tab === "achievements" && <AchievementsPanel state={achievements} />}
+        {tab === "trophies" && <TrophyCabinet career={career} clubName={club.name} />}
 
         {tab === "help" && <section className={styles.helpPanel}>
           <span className={styles.eyebrow}>FÁCIL DE ENTENDER. DIFÍCIL DE SOLTAR.</span><h2>Un balón. Dos cabezas. Todo por ganar.</h2>

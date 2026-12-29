@@ -1,13 +1,17 @@
 import assert from "node:assert/strict";
-import { ALL_HEAD_CLUBS, HEAD_CLUBS, buyUpgrade, careerDivision, careerGroup, completeFixture, createCareer, divisionTotalRounds, getCareerClubs, getNextFixture, getStandings, initialLeagueMembers, nextSeason, parseCareer, playerProgress, selectCareerPlayer, type Career } from "@/lib/football-heads/season";
+import { EUROPEAN_RIVALS, EUROPEAN_ROUNDS, europeanQualification } from "@/lib/football-heads/europe";
+import { EUROPEAN_KNOCKOUT, europeanLeagueDates, europeanStandings } from "@/lib/football-heads/european-season";
+import { ALL_HEAD_CLUBS, HEAD_CLUBS, buyUpgrade, careerDivision, careerGroup, completeFixture, createCareer, divisionTotalRounds, fixtureCompetition, getCareerClubs, getNextFixture, getStandings, initialLeagueMembers, nextSeason, parseCareer, playerProgress, selectCareerPlayer, type Career, type CompetitionId } from "@/lib/football-heads/season";
+import { careerTrophies } from "@/lib/football-heads/trophies";
 
 const club = HEAD_CLUBS.find((entry) => entry.id === "real-aviles-industrial")!;
-function sweep(input: Career, win: boolean): Career {
+function sweep(input: Career, win: boolean | CompetitionId): Career {
   let career = input;
-  for (let index = 0; index < 50 && career.stage !== "complete"; index++) {
+  for (let index = 0; index < 80 && career.stage !== "complete"; index++) {
     const fixture = getNextFixture(career);
     assert.ok(fixture);
-    const homeWins = (fixture.homeId === career.clubId) === win;
+    const won = typeof win === "boolean" ? win : fixtureCompetition(fixture) === win;
+    const homeWins = (fixture.homeId === career.clubId) === won;
     career = completeFixture(career, homeWins ? { homeGoals: 9, awayGoals: 0 } : { homeGoals: 0, awayGoals: 9 });
   }
   assert.equal(career.stage, "complete");
@@ -36,6 +40,7 @@ assert.equal(ALL_HEAD_CLUBS.length, 82);
 assert.equal(new Set(ALL_HEAD_CLUBS.map((team) => team.id)).size, 82);
 assert.equal(careerDivision(finished), "primera-rfef");
 assert.equal(careerDivision(continued), "segunda", "RFEF promotion enters Segunda rather than repeating RFEF");
+assert.equal(continued.europeanCompetition, "europa", "Winning Copa qualifies a lower-division club");
 assert.equal(continued.clubId, club.id);
 assert.equal(continued.playerId, finished.playerId);
 assert.equal(continued.fixtures.length, 462);
@@ -51,6 +56,8 @@ assert.equal(segundaWinner.finishReason, "direct");
 checkMembership(segundaWinner);
 let primera = nextSeason(segundaWinner);
 assert.equal(careerDivision(primera), "primera");
+assert.equal(primera.europeanCompetition, "champions", "An Europa League winner enters Champions");
+assert.deepEqual(careerTrophies(primera), careerTrophies(segundaWinner), "The cabinet carries each trophy into history once");
 assert.equal(primera.fixtures.length, 380);
 assert.equal(divisionTotalRounds(primera), 38);
 assert.equal(getStandings(primera).length, 20);
@@ -62,11 +69,105 @@ assert.equal(primera.finishReason, "champion");
 assert.equal(getStandings(primera).find((row) => row.clubId === club.id)?.points, 114);
 checkMembership(primera);
 
-const topNext = nextSeason(primera);
+const topNext = { ...nextSeason(primera), id: "european-league-format-test" };
 assert.equal(careerDivision(topNext), "primera");
+assert.equal(topNext.europeanCompetition, "champions");
+assert.equal(topNext.europeanFormat, "league");
+function playToEuropeanDebut(career: Career): Career {
+  let next = career;
+  while (next.round <= EUROPEAN_ROUNDS[0].round) {
+    const fixture = getNextFixture(next)!;
+    if (fixtureCompetition(fixture) === "champions") return next;
+    next = completeFixture(next, fixture.homeId === next.clubId ? { homeGoals: 3, awayGoals: 0 } : { homeGoals: 0, awayGoals: 3 });
+  }
+  throw new Error("Missing European debut");
+}
+const europeanDebut = playToEuropeanDebut(topNext);
+assert.equal(getNextFixture(europeanDebut)?.stage, "europe-league");
+assert.notEqual(completeFixture(europeanDebut, { homeGoals: 1, awayGoals: 1 }), europeanDebut, "A league fixture can end in a draw");
+checkMembership(europeanDebut);
+const opponents = (career: Career) => [...new Set(career.fixtures
+  .filter((fixture) => fixture.stage === "europe-qf").flatMap(({ homeId, awayId }) => [homeId, awayId]))]
+  .filter((id) => id !== career.clubId);
+const undrawnLegacy = { ...topNext };
+delete undrawnLegacy.europeanFormat;
+assert.equal(parseCareer(JSON.stringify(undrawnLegacy))?.europeanFormat, "league", "Undrawn saves can adopt the league format");
+const legacyDebut = playToEuropeanDebut(undrawnLegacy);
+assert.equal(getNextFixture(legacyDebut)?.stage, "europe-qf");
+assert.deepEqual(opponents(legacyDebut).sort(), EUROPEAN_RIVALS.champions.map(({ id }) => id).sort());
+checkMembership(legacyDebut);
+const europeChampion = sweep(topNext, true);
+assert.equal(europeChampion.europeanWinner, topNext.clubId);
+const europeanFixtures = europeChampion.fixtures.filter((fixture) => fixtureCompetition(fixture) === "champions");
+assert.equal(europeanFixtures.length, 189);
+const ownFixtures = europeanFixtures.filter((f) => f.homeId === topNext.clubId || f.awayId === topNext.clubId);
+assert.deepEqual(ownFixtures.map((f) => f.round), [...europeanLeagueDates("champions"), ...EUROPEAN_KNOCKOUT.slice(1).flatMap(({ rounds }) => rounds)]);
+assert.equal(ownFixtures.filter((f) => f.stage === "europe-league" && f.homeId === topNext.clubId).length, 4);
+assert.equal(europeanStandings(europeChampion, "champions")[0]?.position, 1);
+assert.ok(europeanStandings(europeChampion, "champions").some((row) => row.clubId === topNext.clubId && row.position <= 8 && row.points === 24));
+checkMembership(europeChampion);
+const afterEuropeanTitle = nextSeason(europeChampion);
+assert.equal(afterEuropeanTitle.history.at(-1)?.europeanTitle, "champions");
+checkMembership(afterEuropeanTitle);
 const firstDrop = sweep(topNext, false);
 assert.equal(firstDrop.relegated, true);
 assert.equal(firstDrop.finishReason, "relegation");
+assert.notEqual(firstDrop.europeanWinner, topNext.clubId);
+assert.equal(firstDrop.fixtures.filter((fixture) => fixtureCompetition(fixture) === "champions").length, 189, "The CPU completes the bracket after elimination");
+assert.ok(firstDrop.fixtures.every((fixture) => fixture.stage === "europe-league" || fixtureCompetition(fixture) !== "champions" || ![fixture.homeId, fixture.awayId].includes(firstDrop.clubId)));
+checkMembership(firstDrop);
+
+let euroPlayoff: Career | undefined;
+for (let wins = 5; wins >= 2 && !euroPlayoff; wins--) {
+  let candidate = topNext;
+  while (candidate.round < EUROPEAN_KNOCKOUT[0].rounds[0] || getNextFixture(candidate)?.stage === "regular") {
+    const fixture = getNextFixture(candidate)!;
+    const won = fixture.stage !== "europe-league" || fixture.matchday! <= wins;
+    const homeWins = (fixture.homeId === candidate.clubId) === won;
+    candidate = completeFixture(candidate, homeWins ? { homeGoals: 2, awayGoals: 0 } : { homeGoals: 0, awayGoals: 2 });
+  }
+  if (getNextFixture(candidate)?.stage === "europe-playoff") euroPlayoff = candidate;
+}
+assert.ok(euroPlayoff, "A club ranked 9–24 plays the knockout playoff");
+const playoffDraw = completeFixture(euroPlayoff, { homeGoals: 0, awayGoals: 0 });
+const knockoutReturn = playToRoundReturn(playoffDraw);
+const euroDecider = getNextFixture(knockoutReturn)!;
+assert.equal(euroDecider.leg, 2);
+assert.equal(completeFixture(knockoutReturn, { homeGoals: 0, awayGoals: 0 }), knockoutReturn);
+const goldenGoal = completeFixture(knockoutReturn, euroDecider.homeId === knockoutReturn.clubId
+  ? { homeGoals: 1, awayGoals: 0 } : { homeGoals: 0, awayGoals: 1 });
+assert.notEqual(goldenGoal, knockoutReturn);
+checkMembership(goldenGoal);
+assert.equal(sweep(goldenGoal, true).europeanWinner, knockoutReturn.clubId);
+
+function playToRoundReturn(input: Career): Career {
+  const fixture = getNextFixture(input)!;
+  assert.equal(fixture.stage, "regular");
+  return completeFixture(input, { homeGoals: 0, awayGoals: 0 });
+}
+
+for (const [tournament, berth] of [["champions", "champions"], ["europa", "champions"], ["conference", "europa"]] as const) {
+  const cupWinner = sweep({ ...topNext, europeanCompetition: tournament }, tournament);
+  assert.equal(cupWinner.relegated, true);
+  assert.equal(cupWinner.europeanWinner, cupWinner.clubId);
+  const euroLeague = cupWinner.fixtures.filter((fixture) => fixture.stage === "europe-league");
+  assert.equal(euroLeague.length, tournament === "conference" ? 108 : 144);
+  const ownLeague = euroLeague.filter((fixture) => [fixture.homeId, fixture.awayId].includes(cupWinner.clubId));
+  assert.equal(ownLeague.filter((fixture) => fixture.homeId === cupWinner.clubId).length, ownLeague.length / 2);
+  assert.ok(careerTrophies(cupWinner).find((trophy) => trophy.id === tournament)?.seasons.includes(cupWinner.season));
+  const following = nextSeason(cupWinner);
+  assert.equal(careerDivision(following), "segunda");
+  assert.equal(following.europeanCompetition, berth, "A holder keeps their European berth through relegation");
+  assert.deepEqual(careerTrophies(following), careerTrophies(cupWinner));
+  checkMembership(following);
+}
+assert.equal(nextSeason(sweep({ ...topNext, europeanCompetition: "conference" }, true)).europeanCompetition, "champions", "A league berth in Champions outranks the Conference winner's Europa League berth");
+
+const firstDivision = ["1", "2", "3", "4", "5", "6", "7", "8"];
+assert.equal(europeanQualification(firstDivision, "4", "6"), "europa");
+assert.equal(europeanQualification(firstDivision, "4", "7"), "conference");
+assert.equal(europeanQualification(firstDivision, "8", "8"), "europa");
+assert.equal(europeanQualification(firstDivision, "8", "6"), "conference");
 const secondAgain = nextSeason(firstDrop);
 assert.equal(careerDivision(secondAgain), "segunda");
 checkMembership(secondAgain);
@@ -99,9 +200,12 @@ for (const division of ["primera", "segunda"] as const) {
 let playoff: Career | undefined;
 for (let wins = 17; wins <= 30 && !playoff; wins++) {
   let candidate = { ...createCareer(continued.clubId, continued.playerId, { carry: continued.carry, season: continued.season, history: continued.history, leagueMembers: continued.leagueMembers }), id: "segunda-playoff-test" };
-  for (let round = 0; round < 42; round++) {
+  for (let round = 0; round < 42;) {
     const fixture = getNextFixture(candidate)!;
-    const homeWins = (fixture.homeId === candidate.clubId) === (round < wins);
+    const regular = fixture.stage === "regular";
+    const win = regular && round < wins;
+    if (regular) round++;
+    const homeWins = (fixture.homeId === candidate.clubId) === win;
     candidate = completeFixture(candidate, homeWins ? { homeGoals: 7, awayGoals: 0 } : { homeGoals: 0, awayGoals: 7 });
   }
   if (candidate.stage === "playoff") playoff = candidate;
@@ -112,7 +216,7 @@ assert.equal(playoff.fixtures.filter((fixture) => fixture.stage === "semifinal")
 const playoffWinner = sweep(playoff, true);
 assert.equal(playoffWinner.promoted, true);
 assert.equal(playoffWinner.finishReason, "playoff");
-assert.equal(playoffWinner.results.length, 468);
+assert.equal(playoffWinner.results.filter(({ fixtureId }) => !fixtureId.startsWith("copa-") && !fixtureId.startsWith("supercopa-")).length, 468);
 assert.equal(careerDivision(nextSeason(playoffWinner)), "primera");
 checkMembership(playoffWinner);
 

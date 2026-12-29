@@ -28,7 +28,7 @@
 .heading > span { display: block; color: var(--accent); font-size: 8px; font-weight: 900; letter-spacing: 1.8px; }
 .heading h1 { margin: 2px 0 0; font-family: 'Arial Narrow', Impact, 'Arial Black', Arial, sans-serif; font-size: 20px; font-weight: 950; font-style: normal; line-height: 1; }
 .headerExtras { display: flex; align-items: center; justify-content: flex-end; gap: 9px; margin-left: auto; }
-.detailActions { display: flex; gap: 5px; }
+.detailActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
 .detailActions button { padding: 7px 8px; border: 1px solid #9b9fa74d; border-radius: 6px; background: linear-gradient(#2a2b2f, #0b0c0e); color: var(--white); font-size: 9px !important; font-weight: 800 !important; }
 .detailActions button:hover { border-color: var(--accent); color: var(--accent); }
 .stage { padding: 7px 10px; border: 1px solid rgb(var(--division-rgb,217 11 27) / 0.3333); border-radius: 6px; background: linear-gradient(#2a2b2f, #0b0c0e); font-size: 10px; font-weight: 800; text-align: right; }
@@ -70,6 +70,7 @@
 .fixtureStage { margin-top: 7px; font-size: 11px; font-weight: 800; }
 .opponentCrest { display: block; width: 78px; height: 78px; margin: 19px 0 10px; object-fit: contain; filter: drop-shadow(0 4px 3px #0005); }
 .nextMatch h2 { margin: 0; font-size: clamp(20px, 2.3vw, 29px); font-style: normal; font-weight: 950; line-height: 1.1; overflow-wrap: anywhere; }
+.featuredRival { margin: 5px 0 0; font-size: 11px; font-weight: 750; color: var(--muted); }
 .venue { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; color: var(--muted); font-size: 9px; }
 .fixtureNames { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; padding-top: 16px; font-size: 10px; font-weight: 800; line-height: 1.35; }
 .fixtureNames b { color: var(--accent); font-size: 10px; font-style: italic; }
@@ -247,3 +248,21 @@
 :global([data-division="segunda"]) .detailHeader,:global([data-division="primera"]) .detailHeader{background:#fff;color:#08031f}
 :global([data-division="segunda"]) .detailHeader .kicker,:global([data-division="primera"]) .detailHeader .kicker{color:#08031f}
 :global([data-division="segunda"]) .closeDetails,:global([data-division="primera"]) .closeDetails{border-color:#08031f40;color:#08031f}
+.europeanField {
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  border: 1px solid #ffffff36;
+  border-radius: 6px;
+  color: var(--white);
+}
+.europeanField > summary { cursor: pointer; font-size: 12px; font-weight: 800; }
+.europeanField > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 5px 12px;
+  margin: 10px 0 0;
+  padding-left: 1.15em;
+  font-size: 11px;
+}
+.europeanMatchdays { list-style: none; padding: 0; margin: 8px 0 0; }
+.europeanMatchdays > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 6px 0; font-size: 11px; }

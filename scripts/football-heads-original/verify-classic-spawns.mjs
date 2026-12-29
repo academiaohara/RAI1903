@@ -19,5 +19,9 @@ const nativeSlot=probe('extended',0.1);
 assert.equal(nativeSlot.result,false);
 const extra=probe('extended',0.999);
 assert.deepEqual(extra,{result:true,removed:1,added:1,id:'ghost'});
-console.log('Native/classic spawn passthrough and optional extended slots verified');
+const patch = fs.readFileSync('scripts/football-heads-original/patch-main.py', 'utf8');
+assert.match(patch, /begin\("spawnPU", '.*raiPeriod == "golden" \|\| raiExtrasSpawnPickup\(\)/);
+const bridge = fs.readFileSync('scripts/football-heads-original/bridge.as.inc', 'utf8');
+assert.match(bridge, /if\(raiPeriod == "golden" && ball != null\)[\s\S]*?goldenBall\.transform\.colorTransform = new flash\.geom\.ColorTransform/);
+console.log('Native spawns and the golden-goal pickup guard and ball tint verified');
 

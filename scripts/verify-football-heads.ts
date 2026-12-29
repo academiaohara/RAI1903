@@ -158,10 +158,12 @@ assert.deepEqual(parseCareer(JSON.stringify(progressed)), progressed);
 
 function playLeague(wins: number): Career {
   let season = { ...createCareer(aviles.id, aviles.players[0].id), id: "verification-career" };
-  for (let played = 0; played < 38; played++) {
+  for (let played = 0; played < 38;) {
     const fixture = getNextFixture(season)!;
-    assert.ok(fixture && fixture.stage === "regular");
-    const win = played < wins;
+    assert.ok(fixture);
+    const regular = fixture.stage === "regular";
+    const win = regular && played < wins;
+    if (regular) played++;
     const homeWin = (fixture.homeId === season.clubId) === win;
     season = completeFixture(season, homeWin ? { homeGoals: 4, awayGoals: 0 } : { homeGoals: 0, awayGoals: 4 });
   }
@@ -221,7 +223,7 @@ for (let leg = 0; leg < 4; leg++) {
 assert.equal(playoff.stage, "complete");
 assert.equal(playoff.promoted, true);
 assert.equal(playoff.finishReason, "playoff");
-assert.equal(playoff.results.length, 772, "All regular and two-leg playoff fixtures are settled once");
+assert.equal(playoff.results.filter(({ fixtureId }) => !fixtureId.startsWith("copa-") && !fixtureId.startsWith("supercopa-")).length, 772, "All regular and two-leg playoff fixtures are settled once");
 
 for (const raw of [null, "", "null", "{", "[]", JSON.stringify({ ...career, version: 999 }), JSON.stringify({ ...career, coins: -2 }), JSON.stringify({ ...career, upgrades: { speed: 7, jump: 0, power: 0 } }), JSON.stringify({ ...career, upgrades: { speed: 0, backtrack: 9, jump: 0, power: 0 } }), JSON.stringify({ ...career, clubId: "unknown" }), JSON.stringify({ ...career, fixtures: career.fixtures.slice(1) }), JSON.stringify({ ...career, results: [{ fixtureId: first.id, homeGoals: 1e100, awayGoals: 0 }] }), JSON.stringify({ ...career, results: [...career.results, career.results[0]] })]) {
   assert.equal(parseCareer(raw), null, "Invalid or truncated saves must be rejected safely");

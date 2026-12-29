@@ -1,0 +1,1802 @@
+[
+  {
+    "clubId": "europe-bayern",
+    "squadSource": "https://www.fotmob.com/teams/9823/squad/bayern-munchen",
+    "players": [
+      {
+        "id": "europe-bayern-head-1",
+        "name": "Michael Olise",
+        "number": 17,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1029063.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-liverpool",
+    "squadSource": "https://www.fotmob.com/teams/8650/squad/liverpool",
+    "players": [
+      {
+        "id": "europe-liverpool-head-1",
+        "name": "Alexander Isak",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/690107.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-inter",
+    "squadSource": "https://www.fotmob.com/teams/8636/squad/inter",
+    "players": [
+      {
+        "id": "europe-inter-head-1",
+        "name": "Lautaro Martínez",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/690230.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-paris",
+    "squadSource": "https://www.fotmob.com/teams/9847/squad/paris-saint-germain",
+    "players": [
+      {
+        "id": "europe-paris-head-1",
+        "name": "Khvicha Kvaratskhelia",
+        "number": 7,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/900433.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-arsenal",
+    "squadSource": "https://www.fotmob.com/teams/9825/squad/arsenal",
+    "players": [
+      {
+        "id": "europe-arsenal-head-1",
+        "name": "William Saliba",
+        "number": 2,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/955406.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-dortmund",
+    "squadSource": "https://www.fotmob.com/teams/9789/squad/borussia-dortmund",
+    "players": [
+      {
+        "id": "europe-dortmund-head-1",
+        "name": "Felix Nmecha",
+        "number": 8,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/966019.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-benfica",
+    "squadSource": "https://www.fotmob.com/teams/9772/squad/benfica",
+    "players": [
+      {
+        "id": "europe-benfica-head-1",
+        "name": "Gianluca Prestianni",
+        "number": 25,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1363660.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-porto",
+    "squadSource": "https://www.fotmob.com/teams/9773/squad/fc-porto",
+    "players": [
+      {
+        "id": "europe-porto-head-1",
+        "name": "Victor Froholdt",
+        "number": 8,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1436856.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-roma",
+    "squadSource": "https://www.fotmob.com/teams/8686/squad/roma",
+    "players": [
+      {
+        "id": "europe-roma-head-1",
+        "name": "Manu Koné",
+        "number": 17,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1016132.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lyon",
+    "squadSource": "https://www.fotmob.com/teams/9748/squad/lyon",
+    "players": [
+      {
+        "id": "europe-lyon-head-1",
+        "name": "Tyler Morton",
+        "number": 23,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1113724.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-ajax",
+    "squadSource": "https://www.fotmob.com/teams/8593/squad/ajax",
+    "players": [
+      {
+        "id": "europe-ajax-head-1",
+        "name": "Tolu Arokodare",
+        "number": 99,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1072864.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-frankfurt",
+    "squadSource": "https://www.fotmob.com/teams/9810/squad/eintracht-frankfurt",
+    "players": [
+      {
+        "id": "europe-frankfurt-head-1",
+        "name": "Can Uzun",
+        "number": 42,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1367924.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-rangers",
+    "squadSource": "https://www.fotmob.com/teams/8548/squad/rangers",
+    "players": [
+      {
+        "id": "europe-rangers-head-1",
+        "name": "Youssef Chermiti",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1356310.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-fenerbahce",
+    "squadSource": "https://www.fotmob.com/teams/8695/squad/fenerbahce",
+    "players": [
+      {
+        "id": "europe-fenerbahce-head-1",
+        "name": "Mason Greenwood",
+        "number": 11,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/950473.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-gent",
+    "squadSource": "https://www.fotmob.com/teams/9991/squad/gent",
+    "players": [
+      {
+        "id": "europe-gent-head-1",
+        "name": "Tibe De Vlieger",
+        "number": 27,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1553506.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-basel",
+    "squadSource": "https://www.fotmob.com/teams/9931/squad/basel",
+    "players": [
+      {
+        "id": "europe-basel-head-1",
+        "name": "Metinho",
+        "number": 5,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1256694.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-rapid",
+    "squadSource": "https://www.fotmob.com/teams/10015/squad/rapid-wien",
+    "players": [
+      {
+        "id": "europe-rapid-head-1",
+        "name": "Nikolaus Wurmbrand",
+        "number": 15,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1663487.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-legia",
+    "squadSource": "https://www.fotmob.com/teams/8673/squad/legia-warszawa",
+    "players": [
+      {
+        "id": "europe-legia-head-1",
+        "name": "Kamil Piątkowski",
+        "number": 91,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1070813.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-hearts",
+    "squadSource": "https://www.fotmob.com/teams/9860/squad/heart-midlothian",
+    "players": [
+      {
+        "id": "europe-hearts-head-1",
+        "name": "Cláudio Braga",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1363019.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-rosenborg",
+    "squadSource": "https://www.fotmob.com/teams/8422/squad/rosenborg",
+    "players": [
+      {
+        "id": "europe-rosenborg-head-1",
+        "name": "Amin Chiakha",
+        "number": 18,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1555050.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-paok",
+    "squadSource": "https://www.fotmob.com/teams/8619/squad/paok-thessaloniki",
+    "players": [
+      {
+        "id": "europe-paok-head-1",
+        "name": "Ognjen Ugrešić",
+        "number": 16,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1574188.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-aek-athens",
+    "name": "AEK Athens",
+    "shortName": "AEK Athens",
+    "colors": [
+      "#d99f00",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8563/squad/aek-athens",
+    "players": [
+      {
+        "id": "europe-aek-athens-head-1",
+        "name": "Lovro Majer",
+        "number": 14,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/762721.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-aston-villa",
+    "name": "Aston Villa",
+    "shortName": "Aston Villa",
+    "colors": [
+      "#7D1142",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10252/squad/aston-villa",
+    "players": [
+      {
+        "id": "europe-aston-villa-head-1",
+        "name": "Ibrahim Mbaye",
+        "number": 19,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1593857.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-bodoglimt",
+    "name": "Bodø/Glimt",
+    "shortName": "Bodø/Glimt",
+    "colors": [
+      "#e09d00",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8402/squad/bodoglimt",
+    "players": [
+      {
+        "id": "europe-bodoglimt-head-1",
+        "name": "Jens Petter Hauge",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/741397.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-club-brugge",
+    "name": "Club Brugge",
+    "shortName": "Club Brugge",
+    "colors": [
+      "#0572FF",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8342/squad/club-brugge",
+    "players": [
+      {
+        "id": "europe-club-brugge-head-1",
+        "name": "Joel Ordóñez",
+        "number": 4,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1354085.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-como",
+    "name": "Como",
+    "shortName": "Como",
+    "colors": [
+      "#005ea9",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10171/squad/como",
+    "players": [
+      {
+        "id": "europe-como-head-1",
+        "name": "Nico Paz",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1347574.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-feyenoord",
+    "name": "Feyenoord",
+    "shortName": "Feyenoord",
+    "colors": [
+      "#D8232A",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10235/squad/feyenoord",
+    "players": [
+      {
+        "id": "europe-feyenoord-head-1",
+        "name": "Givairo Read",
+        "number": 26,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1351133.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-galatasaray",
+    "name": "Galatasaray",
+    "shortName": "Galatasaray",
+    "colors": [
+      "#8D072A",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8637/squad/galatasaray",
+    "players": [
+      {
+        "id": "europe-galatasaray-head-1",
+        "name": "Victor Osimhen",
+        "number": 45,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/687681.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lask",
+    "name": "LASK",
+    "shortName": "LASK",
+    "colors": [
+      "#101010",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9977/squad/lask",
+    "players": [
+      {
+        "id": "europe-lask-head-1",
+        "name": "Moses Usor",
+        "number": 8,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1366348.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lens",
+    "name": "Lens",
+    "shortName": "Lens",
+    "colors": [
+      "#d89f00",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8588/squad/lens",
+    "players": [
+      {
+        "id": "europe-lens-head-1",
+        "name": "Ismaëlo Ganiou",
+        "number": 25,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1406645.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lille",
+    "name": "Lille",
+    "shortName": "Lille",
+    "colors": [
+      "#E01D13",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8639/squad/lille",
+    "players": [
+      {
+        "id": "europe-lille-head-1",
+        "name": "Hákon Arnar Haraldsson",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1044470.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-manchester-city",
+    "name": "Manchester City",
+    "shortName": "Man City",
+    "colors": [
+      "#69A8D8",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8456/squad/manchester-city",
+    "players": [
+      {
+        "id": "europe-manchester-city-head-1",
+        "name": "Erling Haaland",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/737066.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-manchester-united",
+    "name": "Manchester United",
+    "shortName": "Man United",
+    "colors": [
+      "#C70101",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10260/squad/manchester-united",
+    "players": [
+      {
+        "id": "europe-manchester-united-head-1",
+        "name": "Kobbie Mainoo",
+        "number": 37,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1292810.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-napoli",
+    "name": "Napoli",
+    "shortName": "Napoli",
+    "colors": [
+      "#12A0D7",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9875/squad/napoli",
+    "players": [
+      {
+        "id": "europe-napoli-head-1",
+        "name": "Rasmus Højlund",
+        "number": 19,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1199272.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-psv-eindhoven",
+    "name": "PSV Eindhoven",
+    "shortName": "PSV Eindhoven",
+    "colors": [
+      "#E00000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8640/squad/psv-eindhoven",
+    "players": [
+      {
+        "id": "europe-psv-eindhoven-head-1",
+        "name": "Ricardo Pepi",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1036401.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-rb-leipzig",
+    "name": "RB Leipzig",
+    "shortName": "RB Leipzig",
+    "colors": [
+      "#DD0741",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/178475/squad/rb-leipzig",
+    "players": [
+      {
+        "id": "europe-rb-leipzig-head-1",
+        "name": "Castello Lukeba",
+        "number": 23,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1253852.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-sabah-fk",
+    "name": "Sabah FK",
+    "shortName": "Sabah FK",
+    "colors": [
+      "#101010",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/matches/villarreal-vs-sabah-fk/5wm5ptg0#6106329",
+    "players": [
+      {
+        "id": "europe-sabah-fk-head-1",
+        "name": "Stas Pokatilov",
+        "number": 92,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/489507.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-shakhtar-donetsk",
+    "name": "Shakhtar Donetsk",
+    "shortName": "Shakhtar Donetsk",
+    "colors": [
+      "#F0602B",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/matches/slovan-bratislava-vs-shakhtar-donetsk/21ts92#6106395",
+    "players": [
+      {
+        "id": "europe-shakhtar-donetsk-head-1",
+        "name": "Dmytro Riznyk",
+        "number": 31,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/976428.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-slavia-prague",
+    "name": "Slavia Prague",
+    "shortName": "Slavia Prague",
+    "colors": [
+      "#D82333",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/7787/squad/slavia-prague",
+    "players": [
+      {
+        "id": "europe-slavia-prague-head-1",
+        "name": "Stepán Chaloupek",
+        "number": 2,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1288146.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-slovan-bratislava",
+    "name": "Slovan Bratislava",
+    "shortName": "Slovan Bratislava",
+    "colors": [
+      "#43B1E6",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/6019/squad/slovan-bratislava",
+    "players": [
+      {
+        "id": "europe-slovan-bratislava-head-1",
+        "name": "Nino Marcelli",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1449716.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-sporting-cp",
+    "name": "Sporting CP",
+    "shortName": "Sporting CP",
+    "colors": [
+      "#106840",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9768/squad/sporting-cp",
+    "players": [
+      {
+        "id": "europe-sporting-cp-head-1",
+        "name": "Maxi Araújo",
+        "number": 20,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1031656.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-vfb-stuttgart",
+    "name": "VfB Stuttgart",
+    "shortName": "VfB Stuttgart",
+    "colors": [
+      "#D30029",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10269/squad/vfb-stuttgart",
+    "players": [
+      {
+        "id": "europe-vfb-stuttgart-head-1",
+        "name": "Finn Jeltsch",
+        "number": 29,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1487877.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-viking",
+    "name": "Viking",
+    "shortName": "Viking",
+    "colors": [
+      "#132847",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8478/squad/viking",
+    "players": [
+      {
+        "id": "europe-viking-head-1",
+        "name": "Henrik Falchener",
+        "number": 25,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1110550.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-afc-bournemouth",
+    "name": "AFC Bournemouth",
+    "shortName": "Bournemouth",
+    "colors": [
+      "#D71921",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8678/squad/afc-bournemouth",
+    "players": [
+      {
+        "id": "europe-afc-bournemouth-head-1",
+        "name": "Junior Kroupi",
+        "number": 22,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1460534.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-anderlecht",
+    "name": "Anderlecht",
+    "shortName": "Anderlecht",
+    "colors": [
+      "#3F2B72",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8635/squad/anderlecht",
+    "players": [
+      {
+        "id": "europe-anderlecht-head-1",
+        "name": "Mihajlo Cvetković",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1480699.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-ararat-armenia",
+    "name": "Ararat Armenia",
+    "shortName": "Ararat Armenia",
+    "colors": [
+      "#404040",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/866109/squad/ararat-armenia",
+    "players": [
+      {
+        "id": "europe-ararat-armenia-head-1",
+        "name": "João Bravim",
+        "number": 98,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1185314.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-az-alkmaar",
+    "name": "AZ Alkmaar",
+    "shortName": "AZ Alkmaar",
+    "colors": [
+      "#CB0008",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10229/squad/az-alkmaar",
+    "players": [
+      {
+        "id": "europe-az-alkmaar-head-1",
+        "name": "Kees Smit",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1417581.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-bayer-leverkusen",
+    "name": "Bayer Leverkusen",
+    "shortName": "Leverkusen",
+    "colors": [
+      "#cf1e1e",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8178/squad/bayer-leverkusen",
+    "players": [
+      {
+        "id": "europe-bayer-leverkusen-head-1",
+        "name": "Ibrahim Maza",
+        "number": 30,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1457626.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-besiktas",
+    "name": "Beşiktaş",
+    "shortName": "Beşiktaş",
+    "colors": [
+      "#000000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10188/squad/besiktas",
+    "players": [
+      {
+        "id": "europe-besiktas-head-1",
+        "name": "Dušan Vlahović",
+        "number": 28,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/737857.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-celtic",
+    "name": "Celtic",
+    "shortName": "Celtic",
+    "colors": [
+      "#007838",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9925/squad/celtic",
+    "players": [
+      {
+        "id": "europe-celtic-head-1",
+        "name": "Benjamin Nygren",
+        "number": 8,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/931605.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-crystal-palace",
+    "name": "Crystal Palace",
+    "shortName": "Crystal Palace",
+    "colors": [
+      "#0055A5",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9826/squad/crystal-palace",
+    "players": [
+      {
+        "id": "europe-crystal-palace-head-1",
+        "name": "Adam Wharton",
+        "number": 20,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1296650.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-dinamo-zagreb",
+    "name": "Dinamo Zagreb",
+    "shortName": "Dinamo Zagreb",
+    "colors": [
+      "#183888",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10156/squad/dinamo-zagreb",
+    "players": [
+      {
+        "id": "europe-dinamo-zagreb-head-1",
+        "name": "Sergi Domínguez",
+        "number": 36,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1665435.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-ferencvaros",
+    "name": "Ferencváros",
+    "shortName": "Ferencváros",
+    "colors": [
+      "#008040",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8222/squad/ferencvaros",
+    "players": [
+      {
+        "id": "europe-ferencvaros-head-1",
+        "name": "Lenny Joseph",
+        "number": 75,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1242314.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-hapoel-beer-sheva",
+    "name": "Hapoel Beer Sheva",
+    "shortName": "Hapoel Beer Sheva",
+    "colors": [
+      "#C80828",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9754/squad/hapoel-beer-sheva",
+    "players": [
+      {
+        "id": "europe-hapoel-beer-sheva-head-1",
+        "name": "Forson Amankwah",
+        "number": 17,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1229526.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-hoffenheim",
+    "name": "Hoffenheim",
+    "shortName": "Hoffenheim",
+    "colors": [
+      "#005098",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8226/squad/hoffenheim",
+    "players": [
+      {
+        "id": "europe-hoffenheim-head-1",
+        "name": "Leon Avdullahu",
+        "number": 7,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1478148.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-jagiellonia-biaystok",
+    "name": "Jagiellonia Białystok",
+    "shortName": "Jagiellonia Białystok",
+    "colors": [
+      "#D81921",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/1957/squad/jagiellonia-biaystok",
+    "players": [
+      {
+        "id": "europe-jagiellonia-biaystok-head-1",
+        "name": "Sławomir Abramowicz",
+        "number": 50,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1306211.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-juventus",
+    "name": "Juventus",
+    "shortName": "Juventus",
+    "colors": [
+      "#000001",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9885/squad/juventus",
+    "players": [
+      {
+        "id": "europe-juventus-head-1",
+        "name": "Kenan Yıldız",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1412132.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lech-poznan",
+    "name": "Lech Poznań",
+    "shortName": "Lech Poznań",
+    "colors": [
+      "#004898",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/2182/squad/lech-poznan",
+    "players": [
+      {
+        "id": "europe-lech-poznan-head-1",
+        "name": "Wojciech Mońka",
+        "number": 27,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1641009.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-levski-sofia",
+    "name": "Levski Sofia",
+    "shortName": "Levski Sofia",
+    "colors": [
+      "#28348A",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8632/squad/levski-sofia",
+    "players": [
+      {
+        "id": "europe-levski-sofia-head-1",
+        "name": "Svetoslav Vutsov",
+        "number": 92,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1037768.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lillestrom",
+    "name": "Lillestrøm",
+    "shortName": "Lillestrøm",
+    "colors": [
+      "#dba000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8476/squad/lillestrom",
+    "players": [
+      {
+        "id": "europe-lillestrom-head-1",
+        "name": "Gustav Kjølstad Nyheim",
+        "number": 14,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1280665.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-marseille",
+    "name": "Marseille",
+    "shortName": "Marseille",
+    "colors": [
+      "#0A60A8",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8592/squad/marseille",
+    "players": [
+      {
+        "id": "europe-marseille-head-1",
+        "name": "Igor Paixão",
+        "number": 14,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1265963.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-milan",
+    "name": "Milan",
+    "shortName": "Milan",
+    "colors": [
+      "#CF2C27",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8564/squad/milan",
+    "players": [
+      {
+        "id": "europe-milan-head-1",
+        "name": "Gonçalo Ramos",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/940087.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-nec-nijmegen",
+    "name": "NEC Nijmegen",
+    "shortName": "NEC Nijmegen",
+    "colors": [
+      "#ED1C24",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8464/squad/nec-nijmegen",
+    "players": [
+      {
+        "id": "europe-nec-nijmegen-head-1",
+        "name": "Noé Lebreton",
+        "number": 20,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1366049.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-nk-celje",
+    "name": "NK Celje",
+    "shortName": "NK Celje",
+    "colors": [
+      "#021B5C",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/4622/squad/nk-celje",
+    "players": [
+      {
+        "id": "europe-nk-celje-head-1",
+        "name": "Svit Sešlar",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1284555.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-ofi-crete",
+    "name": "OFI Crete",
+    "shortName": "OFI Crete",
+    "colors": [
+      "#101010",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/7753/squad/ofi-crete",
+    "players": [
+      {
+        "id": "europe-ofi-crete-head-1",
+        "name": "Giannis Apostolakis",
+        "number": 21,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1318668.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-olympiacos",
+    "name": "Olympiacos",
+    "shortName": "Olympiacos",
+    "colors": [
+      "#DC0D15",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8638/squad/olympiacos",
+    "players": [
+      {
+        "id": "europe-olympiacos-head-1",
+        "name": "Gustavo Puerta",
+        "number": 15,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1331597.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-omonia-nicosia",
+    "name": "Omonia Nicosia",
+    "shortName": "Omonia Nicosia",
+    "colors": [
+      "#0B582C",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8044/squad/omonia-nicosia",
+    "players": [
+      {
+        "id": "europe-omonia-nicosia-head-1",
+        "name": "Jean-Kévin Duverne",
+        "number": 93,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/769168.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-rennes",
+    "name": "Rennes",
+    "shortName": "Rennes",
+    "colors": [
+      "#E13327",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9851/squad/rennes",
+    "players": [
+      {
+        "id": "europe-rennes-head-1",
+        "name": "Estéban Lepaul",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1280225.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-salzburg",
+    "name": "Salzburg",
+    "shortName": "Salzburg",
+    "colors": [
+      "#F13032",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10013/squad/salzburg",
+    "players": [
+      {
+        "id": "europe-salzburg-head-1",
+        "name": "Karim Konaté",
+        "number": 19,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1293688.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-sparta-prague",
+    "name": "Sparta Prague",
+    "shortName": "Sparta Prague",
+    "colors": [
+      "#8E192B",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10247/squad/sparta-prague",
+    "players": [
+      {
+        "id": "europe-sparta-prague-head-1",
+        "name": "Adam Karabec",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1135655.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-sturm-graz",
+    "name": "Sturm Graz",
+    "shortName": "Sturm Graz",
+    "colors": [
+      "#000000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10014/squad/sturm-graz",
+    "players": [
+      {
+        "id": "europe-sturm-graz-head-1",
+        "name": "Nelson Weiper",
+        "number": 44,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1367614.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-sunderland",
+    "name": "Sunderland",
+    "shortName": "Sunderland",
+    "colors": [
+      "#DC0814",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8472/squad/sunderland",
+    "players": [
+      {
+        "id": "europe-sunderland-head-1",
+        "name": "Brian Brobbey",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/940446.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-torreense",
+    "name": "Torreense",
+    "shortName": "Torreense",
+    "colors": [
+      "#951A2F",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/212820/squad/torreense",
+    "players": [
+      {
+        "id": "europe-torreense-head-1",
+        "name": "Javi Vázquez",
+        "number": 23,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/886809.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-union-stgilloise",
+    "name": "Union St.Gilloise",
+    "shortName": "Union St.Gilloise",
+    "colors": [
+      "#daa000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/7978/squad/union-stgilloise",
+    "players": [
+      {
+        "id": "europe-union-stgilloise-head-1",
+        "name": "Adem Zorgane",
+        "number": 8,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/972406.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-viktoria-plzen",
+    "name": "Viktoria Plzeň",
+    "shortName": "Viktoria Plzeň",
+    "colors": [
+      "#DF041C",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/6033/squad/viktoria-plzen",
+    "players": [
+      {
+        "id": "europe-viktoria-plzen-head-1",
+        "name": "Amar Memić",
+        "number": 99,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1300385.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-agf",
+    "name": "AGF",
+    "shortName": "AGF",
+    "colors": [
+      "#000000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8071/squad/agf",
+    "players": [
+      {
+        "id": "europe-agf-head-1",
+        "name": "Kristian Arnstad",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1053293.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-atalanta",
+    "name": "Atalanta",
+    "shortName": "Atalanta",
+    "colors": [
+      "#004ca6",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8524/squad/atalanta",
+    "players": [
+      {
+        "id": "europe-atalanta-head-1",
+        "name": "Giorgio Scalvini",
+        "number": 42,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1202358.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-borac-banja-luka",
+    "name": "Borac Banja Luka",
+    "shortName": "Borac Banja Luka",
+    "colors": [
+      "#ED1B23",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10116/squad/borac-banja-luka",
+    "players": [
+      {
+        "id": "europe-borac-banja-luka-head-1",
+        "name": "Nikola Ćetković",
+        "number": 21,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1269941.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-braga",
+    "name": "Braga",
+    "shortName": "Braga",
+    "colors": [
+      "#D9222A",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10264/squad/braga",
+    "players": [
+      {
+        "id": "europe-braga-head-1",
+        "name": "Pau Víctor",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1159237.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-brann",
+    "name": "Brann",
+    "shortName": "Brann",
+    "colors": [
+      "#DE1215",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8468/squad/brann",
+    "players": [
+      {
+        "id": "europe-brann-head-1",
+        "name": "Noah Holm",
+        "number": 29,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1186576.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-brighton-hove-albion",
+    "name": "Brighton & Hove Albion",
+    "shortName": "Brighton",
+    "colors": [
+      "#0850A0",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10204/squad/brighton-hove-albion",
+    "players": [
+      {
+        "id": "europe-brighton-hove-albion-head-1",
+        "name": "Luka Vušković",
+        "number": 44,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1413996.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-cska-sofia",
+    "name": "CSKA Sofia",
+    "shortName": "CSKA Sofia",
+    "colors": [
+      "#D80800",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10144/squad/cska-sofia",
+    "players": [
+      {
+        "id": "europe-cska-sofia-head-1",
+        "name": "Leandro Godoy",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1188769.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-egnatia",
+    "name": "Egnatia",
+    "shortName": "Egnatia",
+    "colors": [
+      "#2FAE4C",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10039/squad/egnatia",
+    "players": [
+      {
+        "id": "europe-egnatia-head-1",
+        "name": "Alessandro Albanese",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1168833.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-fc-kobenhavn",
+    "name": "FC København",
+    "shortName": "FC København",
+    "colors": [
+      "#375196",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8391/squad/fc-kobenhavn",
+    "players": [
+      {
+        "id": "europe-fc-kobenhavn-head-1",
+        "name": "Maher Carrizo",
+        "number": 7,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1618860.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-fc-midtjylland",
+    "name": "FC Midtjylland",
+    "shortName": "FC Midtjylland",
+    "colors": [
+      "#000000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8113/squad/fc-midtjylland",
+    "players": [
+      {
+        "id": "europe-fc-midtjylland-head-1",
+        "name": "Ousmane Diao",
+        "number": 4,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1525187.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-fc-twente",
+    "name": "FC Twente",
+    "shortName": "FC Twente",
+    "colors": [
+      "#CA0216",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8611/squad/fc-twente",
+    "players": [
+      {
+        "id": "europe-fc-twente-head-1",
+        "name": "Sondre Ørjasæter",
+        "number": 27,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1353293.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-fk-crvena-zvezda",
+    "name": "FK Crvena Zvezda",
+    "shortName": "FK Crvena Zvezda",
+    "colors": [
+      "#D80017",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8687/squad/fk-crvena-zvezda",
+    "players": [
+      {
+        "id": "europe-fk-crvena-zvezda-head-1",
+        "name": "Vasilije Kostov",
+        "number": 22,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1647023.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-fk-kauno-zalgiris",
+    "name": "FK Kauno Žalgiris",
+    "shortName": "FK Kauno Žalgiris",
+    "colors": [
+      "#206030",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/439132/squad/fk-kauno-zalgiris",
+    "players": [
+      {
+        "id": "europe-fk-kauno-zalgiris-head-1",
+        "name": "Motiejus Burba",
+        "number": 24,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1178624.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-freiburg",
+    "name": "Freiburg",
+    "shortName": "Freiburg",
+    "colors": [
+      "#BD1C2C",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8358/squad/freiburg",
+    "players": [
+      {
+        "id": "europe-freiburg-head-1",
+        "name": "Igor Matanović",
+        "number": 31,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1210893.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-hajduk-split",
+    "name": "Hajduk Split",
+    "shortName": "Hajduk Split",
+    "colors": [
+      "#034EA2",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10154/squad/hajduk-split",
+    "players": [
+      {
+        "id": "europe-hajduk-split-head-1",
+        "name": "Michele Šego",
+        "number": 11,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/921593.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-iberia-1999",
+    "name": "Iberia 1999",
+    "shortName": "Iberia 1999",
+    "colors": [
+      "#101010",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/480291/squad/iberia-1999",
+    "players": [
+      {
+        "id": "europe-iberia-1999-head-1",
+        "name": "Nikoloz Dadiani",
+        "number": 6,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1661580.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-inter-club-descaldes",
+    "name": "Inter Club d'Escaldes",
+    "shortName": "Inter Club d'Escaldes",
+    "colors": [
+      "#304BB1",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10050/squad/inter-club-descaldes",
+    "players": [
+      {
+        "id": "europe-inter-club-descaldes-head-1",
+        "name": "Dacu",
+        "number": 17,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1565976.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-jablonec",
+    "name": "Jablonec",
+    "shortName": "Jablonec",
+    "colors": [
+      "#01311F",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/7758/squad/jablonec",
+    "players": [
+      {
+        "id": "europe-jablonec-head-1",
+        "name": "Garang Kuol",
+        "number": 36,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1324022.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-kairat-almaty",
+    "name": "Kairat Almaty",
+    "shortName": "Kairat Almaty",
+    "colors": [
+      "#e09d00",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8037/squad/kairat-almaty",
+    "players": [
+      {
+        "id": "europe-kairat-almaty-head-1",
+        "name": "Temirlan Anarbekov",
+        "number": 1,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1270388.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-kups",
+    "name": "KuPS",
+    "shortName": "KuPS",
+    "colors": [
+      "#e19c00",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/1693/squad/kups",
+    "players": [
+      {
+        "id": "europe-kups-head-1",
+        "name": "Arttu Lötjönen",
+        "number": 23,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1400535.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lincoln-red-imps-fc",
+    "name": "Lincoln Red Imps FC",
+    "shortName": "Lincoln Red Imps FC",
+    "colors": [
+      "#d50000",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/545012/squad/lincoln-red-imps-fc",
+    "players": [
+      {
+        "id": "europe-lincoln-red-imps-fc-head-1",
+        "name": "Julliani Eersteling",
+        "number": 66,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1180655.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-lugano",
+    "name": "Lugano",
+    "shortName": "Lugano",
+    "colors": [
+      "#101010",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/7896/squad/lugano",
+    "players": [
+      {
+        "id": "europe-lugano-head-1",
+        "name": "Mattia Zanotti",
+        "number": 46,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1276510.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-mjallby",
+    "name": "Mjällby",
+    "shortName": "Mjällby",
+    "colors": [
+      "#e09d00",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/8127/squad/mjallby",
+    "players": [
+      {
+        "id": "europe-mjallby-head-1",
+        "name": "Abdullah Iqbal",
+        "number": 5,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1285706.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-monaco",
+    "name": "Monaco",
+    "shortName": "Monaco",
+    "colors": [
+      "#C80C13",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9829/squad/monaco",
+    "players": [
+      {
+        "id": "europe-monaco-head-1",
+        "name": "Lamine Camara",
+        "number": 8,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1436305.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-nordsjaelland",
+    "name": "Nordsjælland",
+    "shortName": "Nordsjælland",
+    "colors": [
+      "#D8132E",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10202/squad/nordsjaelland",
+    "players": [
+      {
+        "id": "europe-nordsjaelland-head-1",
+        "name": "Prince Junior",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1785785.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-pafos-fc",
+    "name": "Pafos FC",
+    "shortName": "Pafos FC",
+    "colors": [
+      "#1fb3e2",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/2137/squad/pafos-fc",
+    "players": [
+      {
+        "id": "europe-pafos-fc-head-1",
+        "name": "Biel",
+        "number": 20,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1249719.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-panathinaikos",
+    "name": "Panathinaikos",
+    "shortName": "Panathinaikos",
+    "colors": [
+      "#206830",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10200/squad/panathinaikos",
+    "players": [
+      {
+        "id": "europe-panathinaikos-head-1",
+        "name": "Azzedine Ounahi",
+        "number": 21,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1073143.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-riga-fc",
+    "name": "Riga FC",
+    "shortName": "Riga FC",
+    "colors": [
+      "#38A9FF",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/624924/squad/riga-fc",
+    "players": [
+      {
+        "id": "europe-riga-fc-head-1",
+        "name": "Abner",
+        "number": 3,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1463350.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-sttruiden",
+    "name": "St.Truiden",
+    "shortName": "St.Truiden",
+    "colors": [
+      "#204888",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9997/squad/sttruiden",
+    "players": [
+      {
+        "id": "europe-sttruiden-head-1",
+        "name": "Kota Takai",
+        "number": 4,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1308600.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-thun",
+    "name": "Thun",
+    "shortName": "Thun",
+    "colors": [
+      "#E30513",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/10191/squad/thun",
+    "players": [
+      {
+        "id": "europe-thun-head-1",
+        "name": "Olivier Mambwa",
+        "number": 2,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1803296.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-trabzonspor",
+    "name": "Trabzonspor",
+    "shortName": "Trabzonspor",
+    "colors": [
+      "#6e2330",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/9752/squad/trabzonspor",
+    "players": [
+      {
+        "id": "europe-trabzonspor-head-1",
+        "name": "Franculino",
+        "number": 9,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1374500.png"
+      }
+    ]
+  },
+  {
+    "clubId": "europe-universitatea-craiova",
+    "name": "Universitatea Craiova",
+    "shortName": "Universitatea Craiova",
+    "colors": [
+      "#1080C8",
+      "#ffffff"
+    ],
+    "squadSource": "https://www.fotmob.com/teams/480286/squad/universitatea-craiova",
+    "players": [
+      {
+        "id": "europe-universitatea-craiova-head-1",
+        "name": "Ștefan Baiaram",
+        "number": 10,
+        "photoSource": "https://images.fotmob.com/image_resources/playerimages/1068880.png"
+      }
+    ]
+  }
+]

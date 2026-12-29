@@ -6,6 +6,7 @@ import { FOOTBALL_HEADS_CLUBS_2026_27 } from "@/data/football-heads/clubs-2026-2
 import { UPPER_DIVISION_CLUBS } from "@/data/football-heads/upper-divisions-2026-27";
 import { FOOTBALL_HEADS_ART, GENERIC_HEAD_ART, headArtFor } from "@/lib/football-heads/art-manifest";
 import { DIVISIONS, DIVISION_ORDER, divisionDifficulty, divisionForClub } from "@/lib/football-heads/divisions";
+import { EUROPEAN_CLUBS, EUROPEAN_FIELDS } from "@/lib/football-heads/europe";
 import { ALL_HEAD_CLUBS } from "@/lib/football-heads/season";
 
 const allClubs = [...FOOTBALL_HEADS_CLUBS_2026_27, ...UPPER_DIVISION_CLUBS];
@@ -87,5 +88,30 @@ for (const club of ALL_HEAD_CLUBS) {
 }
 assert.equal(customCount + fallbackCount, 246);
 assert.ok(customCount >= 70, `Expected at least 70 custom heads, got ${customCount}`);
+
+const eligible = new Set([...ALL_HEAD_CLUBS, ...EUROPEAN_CLUBS].map(({ id }) => id));
+const fullField = new Set(Object.values(EUROPEAN_FIELDS).flat());
+assert.equal(fullField.size, 108);
+for (const clubs of Object.values(EUROPEAN_FIELDS)) {
+  assert.equal(clubs.length, 36);
+  assert.ok(clubs.every((id) => eligible.has(id)));
+}
+const europeanArt = new Set<string>();
+for (const club of EUROPEAN_CLUBS) {
+  assert.equal(club.rosterVerified, true);
+  assert.equal(club.players.length, 1);
+  const [player] = club.players;
+  assert.doesNotMatch(player.name, /^Jugador \d+$/);
+  const art = headArtFor(player.id);
+  assert.ok(art && !GENERIC_HEAD_ART.some((path) => path === art));
+  const bytes = readFileSync(join(process.cwd(), "public", art));
+  assert.deepEqual([...bytes.subarray(0, 8)], PNG_MAGIC);
+  assert.equal(bytes.readUInt32BE(16), 160);
+  assert.equal(bytes.readUInt32BE(20), 160);
+  assert.equal(bytes[25], 6, "European portraits use PNG truecolor with alpha");
+  europeanArt.add(art);
+}
+assert.equal(europeanArt.size, EUROPEAN_CLUBS.length);
+assert.equal(EUROPEAN_CLUBS.filter(({ id }) => fullField.has(id)).length, 100);
 
 console.log(`Football Heads divisions: 82 unique clubs, 42 verified crest files, 246 verified players, ${customCount} custom + ${fallbackCount} fallback heads, league formats and automatic difficulty passed.`);
