@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Coins, Crosshair, Goal, MapPin, Plus, ScanFace, Shield, Trophy, X } from "lucide-react";
-import { ALL_HEAD_CLUBS, COPA_STAGES, COPA_STAGE_LABELS, DEMO_SEASON, ITEM_HINTS, ITEM_IDS, ITEM_LABELS, ITEM_PRICES, MAX_ITEM_STOCK, MAX_UPGRADE_LEVEL, SUPERCOPA_STAGE_LABELS, UPGRADE_HINTS, UPGRADE_LABELS, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, isCupFixture, nextEuropeanCompetition, upgradeCost, type Career, type CareerFixture, type StandingRow, type SupercopaStage } from "@/lib/football-heads/season";
+import { ALL_HEAD_CLUBS, COPA_STAGES, COPA_STAGE_LABELS, DEMO_SEASON, ITEM_HINTS, ITEM_IDS, ITEM_LABELS, ITEM_PRICES, MAX_ITEM_STOCK, MAX_UPGRADE_LEVEL, PLAYER_STATUS_META, SUPERCOPA_STAGE_LABELS, UPGRADE_HINTS, UPGRADE_LABELS, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, isCupFixture, nextEuropeanCompetition, playerCondition, upgradeCost, type Career, type CareerFixture, type StandingRow, type SupercopaStage } from "@/lib/football-heads/season";
 import { cupTheme } from "@/lib/football-heads/competition-theme";
 import { DIVISIONS, type DivisionId } from "@/lib/football-heads/divisions";
 import { EUROPEAN_CLUBS, EUROPEAN_COMPETITIONS, EUROPEAN_FIELDS, EUROPEAN_ROUNDS, EUROPEAN_TITLE_BERTHS, isEuropeanCompetition } from "@/lib/football-heads/europe";
@@ -58,6 +58,8 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
   const detailsTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [details, setDetails] = useState<"history" | "playoff" | "copa" | "supercopa" | "europe">("history");
   const selectedIndex = Math.max(0, club.players.findIndex((entry) => entry.id === player.id));
+  const condition = playerCondition(career, player.id);
+  const suspended = condition.suspendedMatches > 0;
   const complete = career.stage === "complete";
   const division = careerDivision(career);
   const competition = DIVISIONS[division];
@@ -144,6 +146,24 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
           </div>
           <div className={styles.playerIdentity} aria-live="polite">
             <h3>{player.name}</h3>
+            <div className={styles.statusRow}>
+              <span className={`${styles.statusPill} ${condition.yellowCards >= 4 ? styles.statusWarn : styles.statusNeutral}`} title="Ciclo de 5 amarillas = 1 partido de sanción">
+                🟨 {condition.yellowCards}/5
+              </span>
+              {suspended && (
+                <span className={`${styles.statusPill} ${styles.statusBad}`} title="No puede jugar hasta cumplir sanción">
+                  🟥 Sancionado ({condition.suspendedMatches}p)
+                </span>
+              )}
+              {condition.statuses.map((entry) => {
+                const meta = PLAYER_STATUS_META[entry.id];
+                return (
+                  <span key={entry.id} className={`${styles.statusPill} ${meta.tone === "good" ? styles.statusGood : styles.statusBad}`} title={meta.description}>
+                    {meta.shortLabel} ({entry.matchesLeft}p)
+                  </span>
+                );
+              })}
+            </div>
           </div>
           <div className={styles.abilities}>
             <p className={styles.subheading}>Mejoras de este jugador</p>
@@ -181,7 +201,7 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
               </div>;
             })}
           </div>
-          <p className={styles.walletNote}>Las monedas de cada partido van a los tres jugadores; lo que compras aquí solo lo paga y lo usa {player.name.split(" ")[0]}.</p>
+          <p className={styles.walletNote}>Solo el jugador que disputa el partido gana monedas; lo que compras aquí solo lo paga y lo usa {player.name.split(" ")[0]}.</p>
         </section>
 
         <section className={`${styles.panel} ${styles.matchPanel}`} aria-label={complete ? "Final de temporada" : "Próximo partido"}>
@@ -209,8 +229,23 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
               {nextFixture?.leg === 2 && <p className={styles.aggregate}>{ownAggregateLead === 0 ? "Global empatado" : `Global: ${Math.abs(ownAggregateLead)} ${Math.abs(ownAggregateLead) === 1 ? "gol" : "goles"} ${ownAggregateLead > 0 ? "a favor" : "en contra"}`}</p>}
             </div>
             <div className={styles.kickoff}>
-              <button type="button" className={styles.playButton} onClick={onPlay} disabled={!nextFixture || !opponent}>Jugar partido <ArrowRight size={21} /></button>
-              <p className={styles.fieldHint}>Campo por sorteo antes del saque</p>
+              {career.teamBonus?.id === "manager_talk" && (
+                <p className={styles.teamBonusBanner}>Charla del míster activa: +25% monedas si ganas</p>
+              )}
+              {career.lastEvents && career.lastEvents.length > 0 && (
+                <ul className={styles.eventFeed} aria-label="Novedades del vestuario">
+                  {career.lastEvents.map((event) => (
+                    <li key={event.id} className={event.tone === "good" ? styles.eventGood : event.tone === "bad" ? styles.eventBad : styles.eventNeutral}>
+                      <strong>{event.title}</strong>
+                      <span>{event.description}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <button type="button" className={styles.playButton} onClick={onPlay} disabled={!nextFixture || !opponent || suspended}>
+                {suspended ? "Jugador sancionado" : <>Jugar partido <ArrowRight size={21} /></>}
+              </button>
+              <p className={styles.fieldHint}>{suspended ? "Cambia a otro jugador del vestuario para poder disputar el partido" : "Campo por sorteo antes del saque"}</p>
               <div className={styles.settings} aria-label="Reglas de temporada"><span>{nextTheme?.name ?? competition.name}</span><span>60 s · Clásico · dificultad automática</span></div>
               <p className={styles.controls}>← → moverse · ↑ saltar · Espacio chutar</p>
             </div>

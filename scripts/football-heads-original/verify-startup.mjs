@@ -21,7 +21,7 @@ const context = {
   TwoPlayers: false, raiRightSide: '', raiLeftSide: '', round: 0, faceNum: 0, nextOpponent: 0, tpskin1: 0, tpskin2: 0,
   homeADV: true, tpGameType: 0, tpSpecials: 0, upgradeLOCK: false, upgradeList: [[]], raiItems: {}, teamList: [['', 0], ['', 0]], tpPitch: 0,
   raiPendingStart: false, raiPendingLevel: 0, raiGameReady: false,
-  raiLevel: () => 0, raiExtrasStart() {}, raiAudio() {}, raiLoadHead() { events.push('head'); },
+  raiLevel: () => 0, raiHasStatus: () => false, raiExtrasStart() {}, raiAudio() {}, raiLoadHead() { events.push('head'); },
   startLevel() { events.push('navigate'); }, raiEmit(kind) { events.push(kind); },
 };
 vm.runInNewContext(`(function(config) { ${bodyOf('raiStart')} })(config)`, context);

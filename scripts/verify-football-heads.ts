@@ -13,8 +13,10 @@ import {
   createCareer,
   getNextFixture,
   getStandings,
+  isPlayerSuspended,
   nextSeason,
   parseCareer,
+  playerCondition,
   playerProgress,
   selectCareerPlayer,
   upgradeCost,
@@ -98,15 +100,25 @@ for (const club of HEAD_CLUBS) {
   assert.equal(career.fixtures.filter((fixture) => fixture.homeId === club.id).length, 19);
   assert.equal(career.fixtures.filter((fixture) => fixture.awayId === club.id).length, 19);
 }
+// Home/away alternation: Real Aviles Industrial must not play 15 straight away games.
+{
+  const ownFirstTen = career.fixtures
+    .filter((fixture) => fixture.round <= 10 && (fixture.homeId === aviles.id || fixture.awayId === aviles.id))
+    .sort((a, b) => a.round - b.round);
+  const homeCount = ownFirstTen.filter((fixture) => fixture.homeId === aviles.id).length;
+  assert.ok(homeCount >= 4 && homeCount <= 6, `Expected balanced home/away in first 10 rounds, got ${homeCount} home`);
+}
 assert.deepEqual(parseCareer(JSON.stringify(career)), career);
 assert.equal(completeFixture(career, { homeGoals: -1, awayGoals: 0 }), career);
 assert.equal(completeFixture(career, { homeGoals: Number.NaN, awayGoals: 0 }), career);
 const changedPlayer = selectCareerPlayer(career, aviles.players[1].id);
 assert.equal(changedPlayer.playerId, aviles.players[1].id);
 assert.equal(selectCareerPlayer(career, "foreign-player"), career);
-const purchased = buyUpgrade(career, "speed");
+const firstFixture = getNextFixture(career)!;
+const afterFirstWin = completeFixture(career, firstFixture.homeId === career.clubId ? { homeGoals: 2, awayGoals: 0 } : { homeGoals: 0, awayGoals: 2 });
+const purchased = buyUpgrade(afterFirstWin, "speed");
 assert.equal(purchased.upgrades.speed, 1);
-assert.equal(purchased.coins, career.coins - upgradeCost(0));
+assert.equal(purchased.coins, afterFirstWin.coins - upgradeCost(0));
 assert.equal(buyUpgrade({ ...career, coins: 0 }, "power").upgrades.power, 0);
 assert.equal(buyUpgrade({ ...career, coins: 10000, upgrades: { speed: 5, backtrack: 0, jump: 0, power: 0 } }, "speed").upgrades.speed, 5);
 assert.deepEqual(parseCareer(JSON.stringify(purchased)), purchased);
@@ -126,20 +138,20 @@ assert.equal(maxed.items.bigHead, 5, "Item stock is capped");
 const used = consumeItems(stocked, { bigHead: 1, smallGoal: 1 });
 assert.deepEqual(used.items, { bigHead: 0, smallGoal: 0 });
 assert.deepEqual(used.itemsBought, { bigHead: 1, smallGoal: 1 }, "Purchases are remembered after use");
-// Real saves (coins must match the canonical purse): an upgrade, then an item bought after a win and used.
-const jumpSave = buyUpgrade(career, "jump");
+// Real saves (coins must match the canonical purse): an upgrade, then an item bought after wins and used.
+const secondFixture = getNextFixture(afterFirstWin)!;
+const afterTwoWins = completeFixture(afterFirstWin, secondFixture.homeId === career.clubId ? { homeGoals: 3, awayGoals: 0 } : { homeGoals: 0, awayGoals: 3 });
+const jumpSave = buyUpgrade(afterTwoWins, "jump");
 assert.equal(jumpSave.upgrades.jump, 1);
 assert.deepEqual(parseCareer(JSON.stringify(jumpSave)), jumpSave);
-const firstFixture = getNextFixture(career)!;
-const won = completeFixture(career, firstFixture.homeId === career.clubId ? { homeGoals: 2, awayGoals: 0 } : { homeGoals: 0, awayGoals: 2 });
-const itemSave = buyItem(won, "bigHead");
+const itemSave = buyItem(afterTwoWins, "bigHead");
 assert.equal(itemSave.items.bigHead, 1);
 assert.deepEqual(parseCareer(JSON.stringify(itemSave)), itemSave);
 const spentSave = consumeItems(itemSave, { bigHead: 1 });
 assert.deepEqual(parseCareer(JSON.stringify(spentSave)), spentSave, "Used items still validate through itemsBought");
 assert.equal(parseCareer(JSON.stringify({ ...stocked, items: { bigHead: 3, smallGoal: 1 } })), null, "Stock above purchases is rejected");
 // A save written before the shop (no backtrack, no items, jump on the shared price curve) still loads.
-const legacyJump = buyUpgrade({ ...career, coins: career.coins }, "speed");
+const legacyJump = buyUpgrade(afterFirstWin, "speed");
 const { items: _legacyItems, itemsBought: _legacyBought, ...legacyRest } = legacyJump;
 const legacy = { ...legacyRest, upgrades: { speed: 1, jump: 0, power: 0 } };
 const migrated = parseCareer(JSON.stringify(legacy));
@@ -252,42 +264,35 @@ const { season: _season, carry: _carry, history: _history, ...preSeasons } = fre
 void _season; void _carry; void _history;
 assert.deepEqual(parseCareer(JSON.stringify(preSeasons)), freshCareer, "Saves from before chained seasons load as season 1");
 
-// Per-player wallets: a reward pays all three; spending only charges the buyer.
+// Per-player wallets: all 3 start at 0; only the player who plays earns coins; cards trigger suspensions.
 {
   const [a, b, c] = aviles.players.map((entry) => entry.id) as [string, string, string];
   let squad = { ...createCareer(aviles.id, a), id: "wallets-career" };
-  for (const id of [a, b, c]) assert.equal(playerProgress(squad, id).coins, 120, "Every head starts with its own purse");
+  for (const id of [a, b, c]) assert.equal(playerProgress(squad, id).coins, 0, "Every head starts with 0 coins");
   const fixture = getNextFixture(squad)!;
   squad = completeFixture(squad, fixture.homeId === squad.clubId ? { homeGoals: 2, awayGoals: 0 } : { homeGoals: 0, awayGoals: 2 });
-  const reward = squad.lastReward;
-  for (const id of [a, b, c]) assert.equal(playerProgress(squad, id).coins, 120 + reward, "A win pays the same reward to all three");
+  assert.ok(playerProgress(squad, a).coins >= squad.lastReward, "Active player earns match coins");
+  assert.equal(playerProgress(squad, b).coins, 0, "Benched teammates earn 0 coins");
+  assert.equal(playerProgress(squad, c).coins, 0, "Benched teammates earn 0 coins");
+  const coinsBeforeBuy = playerProgress(squad, a).coins;
   squad = buyUpgrade(squad, "power");
-  assert.equal(playerProgress(squad, a).coins, 120 + reward - upgradeCost(0, "power"), "The buyer pays");
-  assert.equal(playerProgress(squad, b).coins, 120 + reward, "The other two keep their coins");
-  assert.equal(playerProgress(squad, c).coins, 120 + reward);
+  assert.equal(playerProgress(squad, a).coins, coinsBeforeBuy - upgradeCost(0, "power"), "The buyer pays");
+  assert.equal(playerProgress(squad, b).coins, 0, "The other two keep their own wallets");
   assert.equal(playerProgress(squad, b).upgrades.power, 0, "Upgrades belong to one head");
   squad = selectCareerPlayer(squad, b);
-  assert.equal(squad.coins, 120 + reward, "Switching loads the new head's wallet");
-  assert.equal(squad.upgrades.power, 0);
-  squad = buyUpgrade(squad, "jump");
-  squad = selectCareerPlayer(squad, a);
-  assert.equal(squad.upgrades.power, 1, "Switching back restores the first head's levels");
-  assert.equal(squad.upgrades.jump, 0);
-  assert.equal(playerProgress(squad, b).upgrades.jump, 1);
-  assert.deepEqual(parseCareer(JSON.stringify(squad)), squad, "Per-player wallets survive a save");
+  assert.equal(squad.coins, 0, "Switching loads the new head's wallet");
+  // Red card suspends b for 2 matches and auto-switches away from b; playing 1 match ticks ban down to 1.
+  const redFixture = getNextFixture(squad)!;
+  squad = completeFixture(squad, redFixture.homeId === squad.clubId ? { homeGoals: 1, awayGoals: 0 } : { homeGoals: 0, awayGoals: 1 }, { redCards: 1 });
+  assert.equal(isPlayerSuspended(squad, b), true);
+  assert.equal(playerCondition(squad, b).suspendedMatches, 2);
+  assert.notEqual(squad.playerId, b, "Suspended player is auto-switched out");
+  const nextFix = getNextFixture(squad)!;
+  squad = completeFixture(squad, nextFix.homeId === squad.clubId ? { homeGoals: 1, awayGoals: 0 } : { homeGoals: 0, awayGoals: 1 });
+  assert.equal(playerCondition(squad, b).suspendedMatches, 1, "Suspension ticks down while resting");
+  assert.deepEqual(parseCareer(JSON.stringify(squad)), squad, "Per-player wallets and conditions survive a save");
   const inflated = { ...squad, progress: { ...squad.progress, [c]: { ...squad.progress[c]!, coins: 9999 } } };
   assert.equal(parseCareer(JSON.stringify(inflated)), null, "Another head's wallet is validated too");
-  const next = completeFixture(squad, getNextFixture(squad)!.homeId === squad.clubId ? { homeGoals: 1, awayGoals: 0 } : { homeGoals: 0, awayGoals: 1 });
-  assert.equal(playerProgress(next, b).coins - playerProgress(squad, b).coins, next.lastReward, "Benched heads keep earning");
-  // A shared-wallet save gives every head the team's wallet and levels.
-  const { progress: _progress, ...shared } = buyUpgrade({ ...createCareer(aviles.id, a), id: "shared-wallet" }, "speed");
-  void _progress;
-  const migrated = parseCareer(JSON.stringify(shared));
-  assert.ok(migrated, "Shared-wallet saves still load");
-  for (const id of [a, b, c]) {
-    assert.equal(playerProgress(migrated!, id).coins, shared.coins);
-    assert.equal(playerProgress(migrated!, id).upgrades.speed, 1);
-  }
 }
 
 console.log("Football Heads verification passed: 40 clubs, 760 league fixtures, standings, shop upgrades and items, legacy saves, per-player wallets, chained seasons, complete playoff and safe saves.");

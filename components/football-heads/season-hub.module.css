@@ -248,6 +248,21 @@
 :global([data-division="segunda"]) .detailHeader,:global([data-division="primera"]) .detailHeader{background:#fff;color:#08031f}
 :global([data-division="segunda"]) .detailHeader .kicker,:global([data-division="primera"]) .detailHeader .kicker{color:#08031f}
 :global([data-division="segunda"]) .closeDetails,:global([data-division="primera"]) .closeDetails{border-color:#08031f40;color:#08031f}
+
+.statusRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
+.statusPill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: .2px; border: 1px solid #ffffff24; }
+.statusNeutral { background: #ffffff12; color: #e5e7eb; }
+.statusWarn { background: #facc1526; border-color: #facc1580; color: #fde047; }
+.statusBad { background: #ef444429; border-color: #f8717190; color: #fecaca; }
+.statusGood { background: #22c55e26; border-color: #4ade8090; color: #bbf7d0; }
+.teamBonusBanner { margin: 0 0 8px; padding: 5px 8px; border-radius: 6px; border: 1px solid #4ade8075; background: #22c55e22; color: #bbf7d0; font-size: 9px; font-weight: 800; }
+.eventFeed { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 5px; text-align: left; }
+.eventFeed li { padding: 6px 8px; border-radius: 6px; border-left: 3px solid #9ca3af; background: #ffffff0c; font-size: 9px; line-height: 1.35; }
+.eventFeed li strong { display: block; font-size: 10px; color: #ffffff; }
+.eventFeed li span { color: var(--muted); }
+.eventGood { border-left-color: #4ade80 !important; background: #22c55e18 !important; }
+.eventBad { border-left-color: #f87171 !important; background: #ef444418 !important; }
+.eventNeutral { border-left-color: #facc15 !important; background: #facc1514 !important; }
 .europeanField {
   margin-bottom: 14px;
   padding: 9px 12px;

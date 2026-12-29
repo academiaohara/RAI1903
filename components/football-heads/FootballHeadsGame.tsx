@@ -16,7 +16,7 @@ import { createDivisionPreview, type PreviewDivision } from "@/lib/football-head
 import { EUROPEAN_CLUBS, EUROPEAN_COMPETITIONS, isEuropeanCompetition } from "@/lib/football-heads/europe";
 import { OriginalFootballEngine } from "@/lib/football-heads/original-runtime";
 import { HeldMatchInputs } from "@/lib/football-heads/input";
-import { DEMO_SEASON, HEAD_CLUBS, ALL_HEAD_CLUBS, ITEM_LABELS, UPGRADE_LABELS, buyItem, buyUpgrade, completeFixture, consumeItems, createCareer, getNextFixture, getStandings, nextSeason, parseCareer, selectCareerPlayer, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, getCareerClubs, isCupFixture, type Career, type CareerFixture } from "@/lib/football-heads/season";
+import { DEMO_SEASON, HEAD_CLUBS, ALL_HEAD_CLUBS, ITEM_LABELS, UPGRADE_LABELS, buyItem, buyUpgrade, completeFixture, consumeItems, createCareer, getNextFixture, getStandings, isPlayerSuspended, nextSeason, parseCareer, playerCondition, selectCareerPlayer, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, getCareerClubs, isCupFixture, type Career, type CareerEventLog, type CareerFixture } from "@/lib/football-heads/season";
 import type { ArenaId, EffectId, HeadClub, ItemId, MatchArt, MatchEvent, MatchInput, MatchOptions, MatchResult, MatchSnapshot, RuleSet, Side, UpgradeId } from "@/lib/football-heads/types";
 import { AchievementsPanel } from "./AchievementsPanel";
 import { HeadPortrait } from "./HeadPortrait";
@@ -147,6 +147,8 @@ function statsFrom(events: MatchEvent[]): MatchStats {
     row("Goles en propia", (event) => event.type === "goal" && event.method === "own"),
     row("Despejes en la línea", (event) => event.type === "clearance"),
     row("Objetos activados", (event) => event.type === "pickup"),
+    row("Tarjetas amarillas", (event) => event.type === "card" && event.card === "yellow"),
+    row("Tarjetas rojas", (event) => event.type === "card" && event.card === "red"),
     row("K.O. provocados", (event) => event.type === "ko"),
   ].filter((entry) => entry.home + entry.away > 0);
 }
@@ -231,7 +233,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   const [snapshot, setSnapshot] = useState(initialSnapshot);
   const [runtimeStatus, setRuntimeStatus] = useState<"loading" | "ready" | "error">("loading");
   const [runtimeError, setRuntimeError] = useState("");
-  const [result, setResult] = useState<(MatchResult & { reward: number }) | null>(null);
+  const [result, setResult] = useState<(MatchResult & { reward: number; events?: CareerEventLog[] }) | null>(null);
   const [quitPrompt, setQuitPrompt] = useState(false);
   const quitPromptRef = useRef(false);
   const [toast, setToast] = useState("");
@@ -373,9 +375,11 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       // Shop items are spent only by a completed match: big-head charges used, plus the small goal if brought.
       const own = session.options[session.options.controlledSide];
       const usedBig = matchEventsRef.current.filter((event) => event.type === "item" && event.id === "bigHead" && event.side === session.options.controlledSide).length;
-      const next = consumeItems(completeFixture(before, score), { bigHead: usedBig, smallGoal: own.items?.smallGoal ? 1 : 0 });
+      const yellowCards = matchEventsRef.current.filter((event) => event.type === "card" && event.card === "yellow" && event.side === session.options.controlledSide).length;
+      const redCards = matchEventsRef.current.filter((event) => event.type === "card" && event.card === "red" && event.side === session.options.controlledSide).length;
+      const next = consumeItems(completeFixture(before, score, { yellowCards, redCards }), { bigHead: usedBig, smallGoal: own.items?.smallGoal ? 1 : 0 });
       commit(next);
-      setResult({ ...score, reward: next.coins - before.coins });
+      setResult({ ...score, reward: next.lastReward, events: next.lastEvents });
     };
     const engine = new OriginalFootballEngine(canvasRef.current, {
       ...session.options,
@@ -461,9 +465,14 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
 
   function startMatch() {
     if (!career || !nextFixture) return;
+    if (isPlayerSuspended(career)) {
+      setToast("Este jugador está sancionado. Elige otro compañero en el vestuario.");
+      return;
+    }
     const home = clubById(nextFixture.homeId);
     const away = clubById(nextFixture.awayId);
     const ownPlayer = club.players.find((entry) => entry.id === career.playerId) ?? club.players[0]!;
+    const ownStatuses = playerCondition(career).statuses.map((entry) => entry.id);
     // Career rules are fixed; friendly selections never affect a league match.
     const rival = clubById(home.id === club.id ? away.id : home.id);
     const cupMatch = isCupFixture(nextFixture);
@@ -486,9 +495,9 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     setRuntimeStatus("loading");
     setRuntimeError("");
     setSession({ kind: "career", division: careerTier, fixture: nextFixture, options: {
-      mode: "cpu", difficulty: skill,
-      home: { club: home, player: home.id === club.id ? ownPlayer : playerForRound(home, career.round), levels: home.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(home.id === club.id ? { items } : {}) },
-      away: { club: away, player: away.id === club.id ? ownPlayer : playerForRound(away, career.round), levels: away.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(away.id === club.id ? { items } : {}) },
+      mode: "cpu", difficulty: skill, cardsEnabled: true,
+      home: { club: home, player: home.id === club.id ? ownPlayer : playerForRound(home, career.round), levels: home.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(home.id === club.id ? { items, statuses: ownStatuses } : {}) },
+      away: { club: away, player: away.id === club.id ? ownPlayer : playerForRound(away, career.round), levels: away.id === club.id ? career.upgrades : { speed: Math.min(3, Math.floor(career.round / 12)), jump: 1, power: 1 }, ...(away.id === club.id ? { items, statuses: ownStatuses } : {}) },
       controlledSide: home.id === club.id ? "home" : "away", arena: randomArena(seed), duration: 60, rules: "classic", hideScoreboard: true,
       seed,
       ...(nextFixture.requiresWinner ? { knockout: { aggregateLead: nextFixture.aggregateLead, tieBreakSide: nextFixture.tieBreakSide } } : {}),
@@ -633,7 +642,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             </div>}
             {achievementToast[0] && <div className={styles.achievementToast} role="status"><Medal size={18} /><div><small>¡LOGRO CONSEGUIDO!</small><strong>{achievementName(achievementToast[0])}</strong></div></div>}
             {!fieldReveal && ((runtimeStatus === "ready" && snapshot.paused) || result || quitPrompt) && <div className={styles.matchOverlay}>
-              {result ? <MatchResultPanel home={session.options.home.club} away={session.options.away.club} result={result} kind={session.kind} division={session.division} competitionLabel={session.kind === "career" && session.fixture.stage !== "regular" ? fixtureLabel(session.fixture, divisionTotalRounds(career)) : undefined} aggregateLead={session.kind === "career" && isEuropeanCompetition(fixtureCompetition(session.fixture)) && session.fixture.leg === 2 ? session.fixture.aggregateLead : undefined} controlledSide={session.options.controlledSide} mode={session.options.mode} reward={result.reward} stats={matchStats?.stats} posts={matchStats?.posts} onReplay={replay} onReturn={returnToMenu} /> : <div className={styles.overlayCard}>
+              {result ? <MatchResultPanel home={session.options.home.club} away={session.options.away.club} result={result} kind={session.kind} division={session.division} competitionLabel={session.kind === "career" && session.fixture.stage !== "regular" ? fixtureLabel(session.fixture, divisionTotalRounds(career)) : undefined} aggregateLead={session.kind === "career" && isEuropeanCompetition(fixtureCompetition(session.fixture)) && session.fixture.leg === 2 ? session.fixture.aggregateLead : undefined} controlledSide={session.options.controlledSide} mode={session.options.mode} reward={result.reward} events={result.events} stats={matchStats?.stats} posts={matchStats?.posts} onReplay={replay} onReturn={returnToMenu} /> : <div className={styles.overlayCard}>
                 {quitPrompt ? <><h2>¿Volver al vestuario?</h2><p>Este partido empezará desde cero. Tu progreso anterior está guardado.</p><button className={styles.primary} onClick={() => { quitPromptRef.current = false; setQuitPrompt(false); engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Seguir jugando <Play size={18} /></button><button className={styles.textButton} onClick={returnToMenu}>Abandonar este partido</button></>
                   : <><Pause size={32} /><h2>Tiempo muerto</h2><p>El balón te espera.</p><button className={styles.primary} onClick={() => { engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Reanudar <Play size={18} /></button></>}
               </div>}
@@ -709,7 +718,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             <article><Zap /><h3>Los 18 objetos originales</h3><p>Golpéalos con el balón para activarlos. El último en tocar el balón recibe el efecto: verde es una ventaja, rojo una penalización y amarillo cambia el partido para ambos. Los efectos son temporales.</p></article>
             <article><Target /><h3>Un campo diferente</h3><p>La ruleta sortea el escenario antes de cada partido. Pulsa «¡A jugar!» cuando termine el sorteo. Las cabezas, botas, postes y obstáculos desvían el balón: calcula tu salto y busca el rebote.</p></article>
             <article><Users /><h3>Amistoso y 2 jugadores</h3><p>Elige dos clubes y juega contra la CPU o un amigo en el mismo teclado. J1 usa A D W y espacio; J2 las flechas y ↓ o Enter para chutar. Los amistosos no cuentan para la temporada.</p></article>
-            <article><Coins /><h3>Entrena entre partidos</h3><p>Los tres jugadores ganan monedas al terminar partidos. Cada uno tiene su cartera, mejoras y consumibles: compra Arrancada, Repliegue, Salto o Disparo para el jugador seleccionado. Al empezar otra temporada sus mejoras vuelven a cero; conservas monedas y consumibles.</p></article>
+            <article><Coins /><h3>Entrena, rota y vigila las tarjetas</h3><p>Los tres jugadores empiezan con 0 monedas y solo gana monedas quien juega el partido. Cada uno tiene su cartera, mejoras, consumibles, tarjetas y estados: 5 amarillas, 2 en un mismo partido o 1 roja acarrean sanción. Además pueden surgir lesiones (bota vendada), resacas (controles invertidos) o rachas positivas que bajan jornada a jornada.</p></article>
             <article><Trophy /><h3>Liga, Copa, Supercopa y Playoff</h3><p>Primera Federación tiene dos grupos de 20 y 38 jornadas; sus campeones y dos ganadores del playoff suben. Segunda tiene 22 clubes y 42 jornadas: suben dos directamente y uno por playoff. En Primera luchas por el título. Además, todos disputan la Copa del Rey a partido único (en casa del club de menor categoría) y los mejores de Liga y Copa juegan la Supercopa de España a mitad de temporada.</p></article>
             <article><Flame /><h3>Cómo usar el supertiro</h3><p>Activa Arcade ampliado. Llena la barra tocando el balón o recogiendo supercarga; también sube poco a poco con el tiempo. Cuando marque LISTO, acerca el balón y déjalo delante de tu cabeza. Pulsa C o Shift: tu jugador lanzará un cañonazo, una bola de fuego o una vaselina según su estilo. En dos jugadores: J1 usa Q/Shift izquierdo; J2 usa −/Shift derecho. El tiro consume toda la barra.</p></article>
             <article><Shield /><h3>Tu campeonato</h3><p>La carrera siempre se juega a 60 segundos, en modo clásico y con dificultad automática según división y rival. Los ajustes de duración, CPU y arcade están disponibles en Amistoso. En playoff hay prórroga y ventaja por puesto; con el mismo puesto, decide el gol de oro.</p></article>

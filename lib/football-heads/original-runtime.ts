@@ -1,7 +1,7 @@
 import { headArtFor } from "./art-manifest";
 import { HEADS_EFFECTS } from "./effects";
 import { originalArenaLayout } from "./original-arenas";
-import type { MatchArt, MatchEvent, MatchInput, MatchOptions, MatchParticipant, MatchResult, MatchSnapshot, Side } from "./types";
+import type { MatchArt, MatchEvent, MatchInput, MatchOptions, MatchParticipant, MatchResult, MatchSnapshot, PlayerStatusId, Side } from "./types";
 
 const RUNTIME_ROOT = "/vendor/ruffle/0.8.0/";
 const DEFAULT_SWF = "/juegos/football-heads/original/rai-football.swf";
@@ -73,6 +73,7 @@ export interface OriginalParticipantDto {
   colors: [string, string];
   levels: { speed: number; backtrack: number; jump: number; power: number };
   items?: MatchParticipant["items"];
+  statuses?: PlayerStatusId[];
 }
 
 /** Serializable protocol consumed by the patched AS3 Rai bridge. No shop state is sent. */
@@ -87,6 +88,7 @@ export interface OriginalMatchDto {
   arena: MatchOptions["arena"];
   arenaLevel: number;
   rules: "classic" | "extended";
+  cardsEnabled?: boolean;
   seed: number;
   knockout?: MatchOptions["knockout"];
   mirror: boolean;
@@ -367,7 +369,7 @@ export class OriginalFootballEngine {
       bridgeVersion: 1, home: this.participantDto(this.options.home, "home"), away: this.participantDto(this.options.away, "away"),
       controlledSide: this.options.controlledSide, mode: this.options.mode ?? "cpu",
       difficulty: this.options.difficulty ?? 0.55, duration: this.options.duration,
-      arena: this.options.arena, arenaLevel: originalArenaLayout(this.options.arena).level, rules: this.options.rules ?? "classic", seed: this.options.seed, knockout: this.options.knockout,
+      arena: this.options.arena, arenaLevel: originalArenaLayout(this.options.arena).level, rules: this.options.rules ?? "classic", ...(this.options.cardsEnabled ? { cardsEnabled: true } : {}), seed: this.options.seed, knockout: this.options.knockout,
       mirror: this.mirror, humanIsRight: !this.mirror, homeIsLeft: this.options.mode === "versus" || (this.options.controlledSide === "home" ? this.mirror : !this.mirror),
       externalInput: true, hideScoreboard: this.options.hideScoreboard ?? true,
       soundEnabled: this.soundEnabled, musicEnabled: this.musicEnabled, art: this.artDto(),
@@ -381,7 +383,7 @@ export class OriginalFootballEngine {
       appearance: { skin: participant.player.skin, hair: participant.player.hair, hairStyle: participant.player.hairStyle, beard: participant.player.beard },
       headUrl: this.localAsset(this.art?.heads?.[side]?.src ?? headArtFor(participant.player.id) ?? ""),
       crestUrl: this.localAsset(participant.club.crest), colors: participant.club.colors,
-      levels: { speed: participant.levels.speed, backtrack: participant.levels.backtrack ?? 0, jump: participant.levels.jump, power: participant.levels.power }, items: participant.items ? { ...participant.items } : undefined,
+      levels: { speed: participant.levels.speed, backtrack: participant.levels.backtrack ?? 0, jump: participant.levels.jump, power: participant.levels.power }, items: participant.items ? { ...participant.items } : undefined, ...(participant.statuses?.length ? { statuses: [...participant.statuses] } : {}),
     };
   }
 
@@ -427,6 +429,7 @@ export class OriginalFootballEngine {
       const definition = HEADS_EFFECTS.find((effect) => effect.id === data.id);
       return definition ? { type: "pickup", side, id: definition.id } : null;
     }
+    if (data.type === "card" && (data.card === "yellow" || data.card === "red")) return { type: "card", side, card: data.card };
     if (data.type === "item" && (data.id === "bigHead" || data.id === "smallGoal")) return { type: "item", side, id: data.id };
     if (data.type === "goal") {
       const method = ["super", "header", "kick", "own", "other"].find((value) => value === data.method) as Extract<MatchEvent, { type: "goal" }>["method"] | undefined;

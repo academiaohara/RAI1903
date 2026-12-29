@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, Coins, RotateCcw, Shield, Trophy } from "lucide-react";
 import type { HeadClub, MatchMode, MatchResult, Side } from "@/lib/football-heads/types";
+import type { CareerEventLog } from "@/lib/football-heads/season";
 import { DIVISIONS, type DivisionId } from "@/lib/football-heads/divisions";
 import { DivisionBadge } from "./DivisionBadge";
 import styles from "./match-result.module.css";
@@ -18,6 +19,7 @@ export interface MatchResultPanelProps {
   competitionLabel?: string;
   aggregateLead?: number;
   reward?: number;
+  events?: CareerEventLog[];
   stats?: { label: string; home: number; away: number }[];
   posts?: number;
   onReplay?: () => void;
@@ -40,7 +42,7 @@ function Team({ club, side, mode }: { club: HeadClub; side: Side; mode: MatchMod
 }
 
 /** The season has already saved this result; this panel only presents it and offers navigation. */
-export function MatchResultPanel({ home, away, result, kind, controlledSide, mode = "cpu", division = "primera-rfef", competitionLabel, aggregateLead, reward = 0, stats = [], posts = 0, onReplay, onReturn }: MatchResultPanelProps) {
+export function MatchResultPanel({ home, away, result, kind, controlledSide, mode = "cpu", division = "primera-rfef", competitionLabel, aggregateLead, reward = 0, events = [], stats = [], posts = 0, onReplay, onReturn }: MatchResultPanelProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLElement>(null);
   const difference = result.homeGoals - result.awayGoals + (aggregateLead ?? 0);
@@ -92,7 +94,17 @@ export function MatchResultPanel({ home, away, result, kind, controlledSide, mod
         </table>}
         {posts > 0 && <p className={styles.posts}>{posts === 1 ? "1 balón al palo" : `${posts} balones al palo`}</p>}
       </div>}
-      {kind === "career" && <div className={styles.reward}><Coins size={19} aria-hidden="true" /><strong>+{Math.max(0, reward)}</strong><span>monedas para entrenar</span></div>}
+      {kind === "career" && <div className={styles.reward}><Coins size={19} aria-hidden="true" /><strong>+{Math.max(0, reward)}</strong><span>monedas para este jugador</span></div>}
+      {kind === "career" && events.length > 0 && (
+        <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "grid", gap: "6px", textAlign: "left" }} aria-label="Novedades tras el partido">
+          {events.map((event) => (
+            <li key={event.id} style={{ padding: "7px 10px", borderRadius: "7px", borderLeft: `3px solid ${event.tone === "good" ? "#4ade80" : event.tone === "bad" ? "#f87171" : "#facc15"}`, background: "rgba(255,255,255,0.06)", fontSize: "12px", lineHeight: 1.35 }}>
+              <strong style={{ display: "block", color: "#fff" }}>{event.title}</strong>
+              <span style={{ color: "#c4c8d1" }}>{event.description}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
     <footer className={styles.actions}>
       {kind === "friendly" && onReplay && <button className={styles.primary} onClick={onReplay}><RotateCcw size={18} /> Revancha</button>}

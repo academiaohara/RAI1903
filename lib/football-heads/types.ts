@@ -11,12 +11,14 @@ export type ItemId = "bigHead" | "smallGoal";
 export type ItemStock = Record<ItemId, number>;
 export type EffectId = "speed" | "jump" | "grow" | "freeze" | "slow" | "shrink" | "broken" | "bigball" | "bounce" | "gravity" | "charge" | "ghost"
   | "biggoal" | "smallgoal" | "iceself" | "lowjump" | "legbreak" | "deadball" | "smallball" | "bomb" | "streaker" | "var";
+export type PlayerStatusId = "injured" | "hangover" | "flu" | "hot_streak" | "ego_big_head";
 /** Facts the UI turns into achievements. "Human" sides are decided by the UI. */
 export type MatchEvent =
   | { type: "goal"; side: Side; method: "super" | "header" | "kick" | "own" | "other"; period: "regular" | "extra" | "golden" }
   | { type: "ko"; side: Side }
   | { type: "clearance"; side: Side }
   | { type: "pickup"; side: Side; id: EffectId }
+  | { type: "card"; side: Side; card: "yellow" | "red" }
   | { type: "post" }
   | { type: "item"; side: Side; id: ItemId }
   /** VAR decision on a goal by `side`. Annulled goals are never counted nor sent as "goal". */
@@ -85,6 +87,8 @@ export interface MatchParticipant {
   levels: UpgradeLevels;
   /** Shop items brought to this match (career only). */
   items?: { bigHead: number; smallGoal: boolean };
+  /** Active career statuses affecting this player during the match. */
+  statuses?: PlayerStatusId[];
 }
 
 export interface MatchOptions {
@@ -96,6 +100,8 @@ export interface MatchOptions {
   seed: number;
   /** Classic follows the reference's 18 objects; extended adds VAR, charged shots and three custom effects. */
   rules?: RuleSet;
+  /** Enable yellow/red card pickups on the pitch (career mode). */
+  cardsEnabled?: boolean;
   /** The React broadcast overlay supplies the score/time; keep Canvas announcements and effects. */
   hideScoreboard?: boolean;
   knockout?: { aggregateLead: number; tieBreakSide?: Side };

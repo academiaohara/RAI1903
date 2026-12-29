@@ -26,6 +26,13 @@
       private var raiPendingStart:Boolean = false;
       private var raiPendingLevel:int = 7;
       private var raiGameReady:Boolean = false;
+      private var raiPropsPending:Boolean = false;
+      private var raiCardsLayer:Sprite;
+      private var raiCardPickup:Sprite;
+      private var raiCardType:String = "";
+      private var raiCardAge:int = 0;
+      private var raiMatchYellows:Object = {home:0,away:0};
+      private var raiCardStun:Object = {home:0,away:0};
 
       private function raiBoot() : void
       {
@@ -78,9 +85,22 @@
             var right:Object = config[raiRightSide];
             var left:Object = config[raiLeftSide];
             var levels:Object = right.levels || {};
-            upgradeList[0] = [raiLevel(levels,"jump"),raiLevel(levels,"speed"),raiLevel(levels,"backtrack"),raiLevel(levels,"power"),0,0,0];
+            var rJump:int = Math.max(0,Math.min(6,raiLevel(levels,"jump") - (raiHasStatus(raiRightSide,"flu") ? 1 : 0)));
+            var rSpeed:int = Math.max(0,Math.min(6,raiLevel(levels,"speed") + (raiHasStatus(raiRightSide,"hot_streak") ? 1 : 0) - (raiHasStatus(raiRightSide,"flu") ? 1 : 0)));
+            var rBack:int = Math.max(0,Math.min(6,raiLevel(levels,"backtrack") - (raiHasStatus(raiRightSide,"flu") ? 1 : 0)));
+            var rPower:int = Math.max(0,Math.min(6,raiLevel(levels,"power") + (raiHasStatus(raiRightSide,"hot_streak") ? 1 : 0)));
+            upgradeList[0] = [rJump,rSpeed,rBack,rPower,0,0,0];
             raiItems.home = config.home.items ? Math.max(0,Math.min(5,int(config.home.items.bigHead))) : 0;
             raiItems.away = config.away.items ? Math.max(0,Math.min(5,int(config.away.items.bigHead))) : 0;
+            raiMatchYellows = {home:0,away:0};
+            raiCardStun = {home:0,away:0};
+            if(config.cardsEnabled === true)
+            {
+               raiCardsLayer = new Sprite();
+               raiCardsLayer.mouseEnabled = false;
+               raiCardsLayer.mouseChildren = false;
+               addChild(raiCardsLayer);
+            }
             // Original jersey/head frame indexes are only fallbacks while custom art loads.
             teamList[0][0] = String(right.shortName || right.clubName || "LOCAL");
             teamList[1][0] = String(left.shortName || left.clubName || "VISITANTE");
@@ -107,7 +127,156 @@
 
       private function raiLeftLevel(name:String) : int
       {
-         return raiConfig == null ? 0 : raiLevel(raiConfig[raiLeftSide].levels,name);
+         if(raiConfig == null) return 0;
+         var base:int = raiLevel(raiConfig[raiLeftSide].levels,name);
+         if(raiHasStatus(raiLeftSide,"hot_streak") && (name == "speed" || name == "power")) ++base;
+         if(raiHasStatus(raiLeftSide,"flu") && (name == "speed" || name == "backtrack" || name == "jump")) --base;
+         return Math.max(0,Math.min(6,base));
+      }
+
+      private function raiHasStatus(side:String, id:String) : Boolean
+      {
+         if(raiConfig == null || raiConfig[side] == null) return false;
+         var list:Array = raiConfig[side].statuses as Array;
+         return list != null && list.indexOf(id) >= 0;
+      }
+
+      private function raiFlushPendingProps() : void
+      {
+         if(!raiPropsPending || frameName != "game" || blueprints == null) return;
+         raiPropsPending = false;
+         blueprints.gotoAndStop(PITCH_levelNum + 1);
+         blueprints.spawnProps();
+      }
+
+      private function raiMaintainStatuses() : void
+      {
+         if(raiConfig == null || frameName != "game" || raiFinished || hero == null || opp == null) return;
+         if(raiHasStatus(raiRightSide,"injured"))
+         {
+            heroLegBroken = true;
+            if(HERORACKET != null && HERORACKET.currentFrame != 2) HERORACKET.gotoAndStop(2);
+         }
+         if(raiHasStatus(raiLeftSide,"injured"))
+         {
+            oppLegBroken = true;
+            if(OPPRACKET != null && OPPRACKET.currentFrame != 2) OPPRACKET.gotoAndStop(2);
+         }
+         if(raiHasStatus(raiRightSide,"flu"))
+         {
+            if(PUHandler.heroPUSpeedTimer >= 200) heroPUSpeed = 0;
+            if(PUHandler.heroPUJumpTimer >= 200) heroPUJump = 0;
+         }
+         if(raiHasStatus(raiLeftSide,"flu"))
+         {
+            if(PUHandler.oppPUSpeedTimer >= 200) oppPUSpeed = 0;
+            if(PUHandler.oppPUJumpTimer >= 200) oppPUJump = 0;
+         }
+      }
+
+      private function raiApplyRoundStatuses() : void
+      {
+         raiMaintainStatuses();
+         if(raiHasStatus(raiRightSide,"ego_big_head"))
+         {
+            makeHeroBig();
+            PUHandler.heroPUSizeTimer = 0;
+         }
+         if(raiHasStatus(raiLeftSide,"ego_big_head"))
+         {
+            makeOppBig();
+            PUHandler.oppPUSizeTimer = 0;
+         }
+      }
+
+      private function raiCardsSpawnPickup() : Boolean
+      {
+         if(raiConfig == null || raiConfig.cardsEnabled !== true || raiCardsLayer == null || raiCardPickup != null) return false;
+         var roll:Number = Math.random();
+         if(roll >= 0.155) return false;
+         raiCardType = roll < 0.12 ? "yellow" : "red";
+         raiCardAge = 0;
+         raiCardPickup = new Sprite();
+         raiCardPickup.x = 200 + Math.random() * 400;
+         raiCardPickup.y = 175 + Math.random() * 120;
+         var g:Graphics = raiCardPickup.graphics;
+         g.lineStyle(3,0x152539);
+         g.beginFill(0x231624,0.92);
+         g.drawCircle(0,0,22);
+         g.endFill();
+         g.lineStyle(2,raiCardType == "yellow" ? 0xffe042 : 0xff4b66);
+         g.drawCircle(0,0,19);
+         g.lineStyle(1.5,0x111827);
+         g.beginFill(raiCardType == "yellow" ? 0xfacc15 : 0xef4444);
+         g.drawRoundRect(-8,-11,16,22,3,3);
+         g.endFill();
+         g.lineStyle();
+         g.beginFill(0xffffff,0.35);
+         g.drawRect(-5,-8,4,14);
+         g.endFill();
+         raiCardsLayer.addChild(raiCardPickup);
+         return true;
+      }
+
+      private function raiCardsRemovePickup() : void
+      {
+         if(raiCardPickup != null && raiCardPickup.parent != null) raiCardPickup.parent.removeChild(raiCardPickup);
+         raiCardPickup = null;
+         raiCardType = "";
+      }
+
+      private function raiCardsFrame() : void
+      {
+         if(raiConfig == null || raiConfig.cardsEnabled !== true || raiDisposed || frameName != "game") return;
+         if(raiCardsLayer != null && raiCardsLayer.parent == this) setChildIndex(raiCardsLayer,numChildren - 1);
+         if(pauseGame || inGoal || ball == null) return;
+         for each(var s:String in ["home","away"])
+         {
+            if(int(raiCardStun[s]) > 0)
+            {
+               --raiCardStun[s];
+               if(s == raiRightSide) heroBombed = true;
+               else oppBombed = true;
+               if(int(raiCardStun[s]) == 0)
+               {
+                  if(s == raiRightSide) heroBombed = false;
+                  else oppBombed = false;
+               }
+            }
+         }
+         if(raiCardPickup == null) return;
+         ++raiCardAge;
+         raiCardPickup.alpha = 0.8 + Math.sin(raiCardAge * 0.18) * 0.2;
+         var pos:b2Vec2 = ball.GetPosition();
+         var dx:Number = pos.x - raiCardPickup.x;
+         var dy:Number = pos.y - raiCardPickup.y;
+         var view:DisplayObject = ball.GetUserData() as DisplayObject;
+         var radius:Number = view == null ? 10 : view.width / 2;
+         if(dx * dx + dy * dy < (radius + 22) * (radius + 22))
+         {
+            var side:String = ballSender == "hero" ? raiRightSide : raiLeftSide;
+            var card:String = raiCardType;
+            raiEmit("event",{type:"card",side:side,card:card});
+            Utils.playSound("whistleSound");
+            if(card == "yellow")
+            {
+               raiMatchYellows[side] = int(raiMatchYellows[side]) + 1;
+               if(int(raiMatchYellows[side]) >= 2)
+               {
+                  raiAnnouncement = "¡2.ª AMARILLA! EXPULSADO";
+                  raiCardStun[side] = 60;
+               }
+               else raiAnnouncement = "¡TARJETA AMARILLA!";
+            }
+            else
+            {
+               raiAnnouncement = "¡TARJETA ROJA! SANCIONADO";
+               raiCardStun[side] = 75;
+            }
+            raiAnnouncementFrames = 65;
+            raiCardsRemovePickup();
+         }
+         else if(raiCardAge > 330) raiCardsRemovePickup();
       }
 
       private function raiGameFrameReady() : void
@@ -149,6 +318,9 @@
          teamLeftName = String(raiConfig[raiLeftSide].shortName || raiConfig[raiLeftSide].clubName);
          teamRightName = String(raiConfig[raiRightSide].shortName || raiConfig[raiRightSide].clubName);
          raiApplyPurchasedGoalBaseline();
+         raiApplyRoundStatuses();
+         raiCardsRemovePickup();
+         raiCardStun = {home:0,away:0};
          raiSyncRoundScore();
          raiHideHud();
          raiSyncHeads();
@@ -441,6 +613,12 @@
             left = right;
             right = swap;
          }
+         if(raiHasStatus(side,"hangover"))
+         {
+            var inv:Boolean = left;
+            left = right;
+            right = inv;
+         }
          var heroSide:Boolean = side == raiRightSide;
          raiSetKey(heroSide ? 37 : 65,left);
          raiSetKey(heroSide ? 39 : 68,right);
@@ -510,6 +688,8 @@
       {
          if(raiConfig == null || raiDisposed || !raiGameReady) return;
          raiMaintainGoalItems();
+         raiMaintainStatuses();
+         raiCardsFrame();
          raiHideHud();
          raiSyncHeads();
          var newGoal:Boolean = scoreRight > raiPreviousRight || scoreLeft > raiPreviousLeft;
@@ -623,7 +803,10 @@
          var labels:Array = [];
          if(heroSide ? heroPUFreeze : oppPUFreeze) labels.push("CONGELADO");
          if(heroSide ? heroBombed : oppBombed) labels.push("ATURDIDO");
-         if(heroSide ? heroLegBroken : oppLegBroken) labels.push("BOTA ROTA");
+         if(heroSide ? heroLegBroken : oppLegBroken) labels.push(raiHasStatus(side,"injured") ? "BOTA VENDADA" : "BOTA ROTA");
+         if(raiHasStatus(side,"hangover")) labels.push("RESACA (AL REVÉS)");
+         if(raiHasStatus(side,"flu")) labels.push("GRIPE");
+         if(raiHasStatus(side,"hot_streak")) labels.push("EN RACHA");
          var speed:int = heroSide ? heroPUSpeed : oppPUSpeed;
          var jump:int = heroSide ? heroPUJump : oppPUJump;
          if(speed > 1) labels.push("VELOCIDAD");
@@ -703,6 +886,9 @@
          if(raiDisposed) return;
          pauseGame = true;
          raiReleaseKeys();
+         raiCardsRemovePickup();
+         if(raiCardsLayer != null && raiCardsLayer.parent != null) raiCardsLayer.parent.removeChild(raiCardsLayer);
+         raiCardsLayer = null;
          raiExtrasDispose();
          raiDisposed = true;
          if(raiVisitorHead != null) raiVisitorHead.visible = false;

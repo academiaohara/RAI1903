@@ -4,7 +4,7 @@ import { UPPER_DIVISION_CLUBS } from "@/data/football-heads/upper-divisions-2026
 import { DIVISIONS, type DivisionId } from "./divisions";
 import { EUROPEAN_COMPETITIONS, EUROPEAN_FIELDS, EUROPEAN_RIVALS, EUROPEAN_ROUNDS, EUROPEAN_TITLE_BERTHS, europeanQualification, isEuropeanCompetition, type EuropeanCompetitionId, type EuropeanStage } from "./europe";
 import { EUROPEAN_KNOCKOUT, europeanKnockoutCalendar, europeanLeagueCalendar, europeanLeagueDates, type EuropeanKnockoutStage } from "./european-season";
-import type { HeadClub, HeadPlayer, ItemId, ItemStock, MatchResult, Side, UpgradeId } from "./types";
+import type { HeadClub, HeadPlayer, ItemId, ItemStock, MatchResult, PlayerStatusId, Side, UpgradeId } from "./types";
 
 /** The user's fixed 2026/27 selection; Group 1 names come only from the supplied photo manifest. */
 export const DEMO_SEASON = "2026-27";
@@ -170,6 +170,42 @@ export interface StandingRow {
   goalDifference: number;
   points: number;
 }
+export interface ActivePlayerStatus {
+  id: PlayerStatusId;
+  /** Decrements after every career match played (even if this player rests on the bench). */
+  matchesLeft: number;
+}
+export interface PlayerCondition {
+  /** Yellow cards accumulated toward the 5-yellow suspension cycle (0..4). */
+  yellowCards: number;
+  /** Matches suspended (cannot play while > 0). */
+  suspendedMatches: number;
+  statuses: ActivePlayerStatus[];
+}
+export interface TeamBonus {
+  id: "manager_talk";
+  matchesLeft: number;
+}
+export interface CareerEventLog {
+  id: string;
+  title: string;
+  description: string;
+  tone: "good" | "bad" | "neutral";
+  playerId?: string;
+}
+export interface MatchCompletionMeta {
+  yellowCards?: number;
+  redCards?: number;
+}
+export const PLAYER_STATUS_META: Record<PlayerStatusId, { label: string; shortLabel: string; description: string; tone: "good" | "bad" }> = {
+  injured: { label: "Lesionado (bota vendada)", shortLabel: "Bota vendada", description: "Juega con la bota vendada y no puede chutar.", tone: "bad" },
+  hangover: { label: "Resaca de fiesta", shortLabel: "Controles al revés", description: "Controles izquierda y derecha invertidos.", tone: "bad" },
+  flu: { label: "Resfriado", shortLabel: "Gripe", description: "Menos velocidad y salto durante el partido.", tone: "bad" },
+  hot_streak: { label: "En racha", shortLabel: "En racha", description: "+1 temporal a Arrancada y Disparo.", tone: "good" },
+  ego_big_head: { label: "Portada en prensa", shortLabel: "Cabeza XL", description: "Empieza el partido con cabeza gigante gratis.", tone: "good" },
+};
+export const PLAYER_STATUS_IDS: readonly PlayerStatusId[] = ["injured", "hangover", "flu", "hot_streak", "ego_big_head"];
+
 export interface Career {
   id: string;
   version: 1;
@@ -179,8 +215,8 @@ export interface Career {
   leagueMembers: LeagueMembership;
   /**
    * coins/upgrades/items/itemsBought always mirror the SELECTED player (progress[playerId]).
-   * Each of the three players has a wallet of their own: match rewards are paid to all three,
-   * spending only charges the one who buys.
+   * Each of the three players has a wallet of their own: only the player who plays earns
+   * match coins, and spending only charges the one who buys.
    */
   coins: number;
   upgrades: CareerUpgrades;
@@ -188,6 +224,12 @@ export interface Career {
   items: ItemStock;
   itemsBought: ItemStock;
   progress: Record<string, PlayerProgress>;
+  /** Per-player yellow cards, suspensions, and temporary event statuses. */
+  conditions?: Record<string, PlayerCondition>;
+  /** Active squad-wide temporary bonus (e.g. manager pep talk). */
+  teamBonus?: TeamBonus | null;
+  /** Latest post-match events, cards, and sanctions to show in the locker room. */
+  lastEvents?: CareerEventLog[];
   round: number;
   stage: "regular" | "playoff" | "complete";
   fixtures: CareerFixture[];
@@ -230,12 +272,21 @@ export interface SeasonRecord {
   europeanTitle?: EuropeanCompetitionId;
   finishReason: Exclude<Career["finishReason"], null>;
 }
-export const STARTING_COINS = 120;
+export const STARTING_COINS = 0;
 export const MAX_HISTORY = 50;
+const emptyCondition = (): PlayerCondition => ({ yellowCards: 0, suspendedMatches: 0, statuses: [] });
 const freshPlayerCarry = (): PlayerCarry => ({ coins: STARTING_COINS, upgrades: { ...EMPTY_UPGRADES }, items: { ...EMPTY_ITEMS } });
 const clubPlayers = (clubId: string) => (ALL_HEAD_CLUBS.find((club) => club.id === clubId) ?? HEAD_CLUBS[0]).players;
 const freshCarry = (clubId: string): SeasonCarry => ({ players: Object.fromEntries(clubPlayers(clubId).map((player) => [player.id, freshPlayerCarry()])) });
 const copyCarry = (carry: PlayerCarry): PlayerCarry => ({ coins: carry.coins, upgrades: { ...carry.upgrades }, items: { ...carry.items } });
+
+export function playerCondition(career: Career, playerId = career.playerId): PlayerCondition {
+  const raw = career.conditions?.[playerId];
+  return raw ? { yellowCards: raw.yellowCards, suspendedMatches: raw.suspendedMatches, statuses: raw.statuses.map((entry) => ({ ...entry })) } : emptyCondition();
+}
+export function isPlayerSuspended(career: Career, playerId = career.playerId): boolean {
+  return playerCondition(career, playerId).suspendedMatches > 0;
+}
 
 /** The selected player's live state (top-level fields are the source of truth for them). */
 function selectedProgress(career: Career): PlayerProgress {
@@ -245,11 +296,13 @@ function selectedProgress(career: Career): PlayerProgress {
 function synced(career: Career): Career {
   return { ...career, progress: { ...career.progress, [career.playerId]: selectedProgress(career) } };
 }
-/** Pay `amount` to every player of the club (capped), keeping the mirror in step. */
+/** Pay `amount` only to the player who played the match, keeping the mirror in step. */
 function credit(career: Career, amount: number): Career {
   const base = synced(career);
-  const progress = Object.fromEntries(Object.entries(base.progress).map(([id, entry]) => [id, { ...entry, coins: Math.min(100000, entry.coins + amount) }]));
-  return { ...base, progress, coins: progress[career.playerId]!.coins };
+  const current = base.progress[career.playerId]!;
+  const nextCoins = Math.max(0, Math.min(100000, current.coins + amount));
+  const progress = { ...base.progress, [career.playerId]: { ...current, coins: nextCoins } };
+  return { ...base, progress, coins: nextCoins };
 }
 
 function regularFixtures(division: DivisionId, members: LeagueMembership): CareerFixture[] {
@@ -260,7 +313,8 @@ function regularFixtures(division: DivisionId, members: LeagueMembership): Caree
     const count = wheel.length;
     for (let day = 0; day < count - 1; day++) {
       for (let pair = 0; pair < count / 2; pair++) {
-        const swap = (day + pair) % 2 === 1;
+        // Standard Berger alternation: pair 0 alternates each round, other pairs alternate by slot parity.
+        const swap = pair === 0 ? day % 2 === 1 : pair % 2 === 1;
         const homeId = wheel[swap ? count - 1 - pair : pair];
         const awayId = wheel[swap ? pair : count - 1 - pair];
         for (let half = 0; half < 2; half++) {
@@ -772,19 +826,221 @@ function validScore(result: MatchResult): boolean {
   return result && integer(result.homeGoals, 0, 99) && integer(result.awayGoals, 0, 99);
 }
 
-export function completeFixture(career: Career, result: MatchResult): Career {
+function applyPostMatchConditions(
+  career: Career,
+  fixture: CareerFixture,
+  won: boolean,
+  meta?: MatchCompletionMeta,
+): Career {
+  const players = clubPlayers(career.clubId);
+  const playerName = (id: string) => players.find((entry) => entry.id === id)?.name ?? id;
+  const events: CareerEventLog[] = [];
+  const conditions: Record<string, PlayerCondition> = {};
+
+  // 1. Tick down existing bans & statuses for ALL 3 players (rested players recover too).
+  for (const player of players) {
+    const prev = playerCondition(career, player.id);
+    conditions[player.id] = {
+      yellowCards: prev.yellowCards,
+      suspendedMatches: Math.max(0, prev.suspendedMatches - 1),
+      statuses: prev.statuses
+        .map((entry) => ({ ...entry, matchesLeft: entry.matchesLeft - 1 }))
+        .filter((entry) => entry.matchesLeft > 0),
+    };
+  }
+
+  // 2. Apply cards collected by the active player in this match.
+  const active = conditions[career.playerId]!;
+  const yellows = Math.max(0, Math.min(2, Math.floor(meta?.yellowCards ?? 0)));
+  const reds = Math.max(0, Math.min(1, Math.floor(meta?.redCards ?? 0)));
+  if (reds > 0) {
+    active.suspendedMatches += 2;
+    events.push({
+      id: `${fixture.id}-red`,
+      title: `Roja directa para ${playerName(career.playerId)}`,
+      description: "Sancionado 2 partidos por tarjeta roja directa.",
+      tone: "bad",
+      playerId: career.playerId,
+    });
+  } else if (yellows >= 2) {
+    active.suspendedMatches += 1;
+    events.push({
+      id: `${fixture.id}-double-yellow`,
+      title: `Doble amarilla para ${playerName(career.playerId)}`,
+      description: "Expulsado por 2 amarillas en el mismo partido: 1 partido de sanción.",
+      tone: "bad",
+      playerId: career.playerId,
+    });
+  } else if (yellows === 1) {
+    active.yellowCards += 1;
+    if (active.yellowCards >= 5) {
+      active.yellowCards = 0;
+      active.suspendedMatches += 1;
+      events.push({
+        id: `${fixture.id}-five-yellows`,
+        title: `Ciclo de 5 amarillas: ${playerName(career.playerId)}`,
+        description: "Cumple ciclo de amonestaciones: 1 partido de sanción y contador a cero.",
+        tone: "bad",
+        playerId: career.playerId,
+      });
+    } else {
+      events.push({
+        id: `${fixture.id}-yellow`,
+        title: `Amarilla para ${playerName(career.playerId)}`,
+        description: `Acumula ${active.yellowCards}/5 amarillas (a la 5.ª cumple sanción).`,
+        tone: "neutral",
+        playerId: career.playerId,
+      });
+    }
+  }
+
+  // 3. Decrement existing team bonus.
+  let teamBonus: TeamBonus | null = career.teamBonus && career.teamBonus.matchesLeft > 1
+    ? { ...career.teamBonus, matchesLeft: career.teamBonus.matchesLeft - 1 }
+    : null;
+  let next: Career = career;
+
+  // 4. Deterministic post-match locker-room event (only if season continues).
+  if (next.stage !== "complete") {
+    const roll = (hash(`${career.id}/${fixture.id}/event`) % 1000) / 1000;
+    const pick = hash(`${career.id}/${fixture.id}/pick`);
+    const available = players.filter((entry) => conditions[entry.id]!.suspendedMatches === 0);
+    const setStatus = (targetId: string, statusId: PlayerStatusId, matchesLeft: number) => {
+      const cond = conditions[targetId]!;
+      const rest = cond.statuses.filter((entry) => entry.id !== statusId);
+      cond.statuses = [...rest, { id: statusId, matchesLeft }];
+    };
+
+    if (roll < 0.34 && available.length > 0) {
+      const bucket = pick % 10;
+      if (bucket <= 1) {
+        // Lesión / bota vendada (al jugador que acaba de jugar)
+        const target = career.playerId;
+        setStatus(target, "injured", 2);
+        events.push({
+          id: `${fixture.id}-injured`,
+          title: `¡Lesión de ${playerName(target)}!`,
+          description: "Mal apoyo al final: sale con la bota vendada 2 partidos (no puede chutar).",
+          tone: "bad",
+          playerId: target,
+        });
+      } else if (bucket <= 3) {
+        // Noche de fiesta / resaca (controles invertidos)
+        const target = available[pick % available.length]!.id;
+        setStatus(target, "hangover", 1);
+        events.push({
+          id: `${fixture.id}-hangover`,
+          title: `¡${playerName(target)} salió de fiesta!`,
+          description: "Llega con resaca: controles izquierda/derecha al revés durante 1 partido.",
+          tone: "bad",
+          playerId: target,
+        });
+      } else if (bucket === 4) {
+        // Gripe / resfriado
+        const target = available[(pick >>> 3) % available.length]!.id;
+        setStatus(target, "flu", 1);
+        events.push({
+          id: `${fixture.id}-flu`,
+          title: `Gripe en el vestuario: ${playerName(target)}`,
+          description: "Juega 1 partido con menos velocidad y salto.",
+          tone: "bad",
+          playerId: target,
+        });
+      } else if (bucket <= 6 || (won && bucket === 7)) {
+        // En racha / motivado
+        const target = career.playerId;
+        setStatus(target, "hot_streak", 2);
+        events.push({
+          id: `${fixture.id}-streak`,
+          title: `¡${playerName(target)} está en racha!`,
+          description: "Confianza por las nubes: +1 temporal a Arrancada y Disparo durante 2 partidos.",
+          tone: "good",
+          playerId: target,
+        });
+      } else if (bucket === 7) {
+        // Portada en prensa (cabeza gigante gratis)
+        const target = career.playerId;
+        setStatus(target, "ego_big_head", 1);
+        events.push({
+          id: `${fixture.id}-ego`,
+          title: `Portada para ${playerName(target)}`,
+          description: "Se le sube a la cabeza: juega el próximo partido con cabeza gigante gratis.",
+          tone: "good",
+          playerId: target,
+        });
+      } else if (bucket === 8) {
+        // Charla del míster (+25% monedas si ganas)
+        teamBonus = { id: "manager_talk", matchesLeft: 1 };
+        events.push({
+          id: `${fixture.id}-talk`,
+          title: "Charla épica del míster",
+          description: "Vestuario enchufado: +25% monedas extra si ganas el próximo partido.",
+          tone: "good",
+        });
+      } else {
+        // Prima o multa de vestuario
+        if (won || (pick & 1) === 0) {
+          next = credit(next, 35);
+          events.push({
+            id: `${fixture.id}-bonus`,
+            title: `Prima del presidente para ${playerName(career.playerId)}`,
+            description: "El vestuario celebra el esfuerzo: +35 monedas extra.",
+            tone: "good",
+            playerId: career.playerId,
+          });
+        } else {
+          const fine = Math.min(20, next.coins);
+          if (fine > 0) next = credit(next, -fine);
+          events.push({
+            id: `${fixture.id}-fine`,
+            title: `Multa de vestuario a ${playerName(career.playerId)}`,
+            description: fine > 0 ? `Llegó tarde al entreno: -${fine} monedas.` : "Llegó tarde al entreno, pero no tenía monedas para pagar la multa.",
+            tone: "bad",
+            playerId: career.playerId,
+          });
+        }
+      }
+    }
+  }
+
+  // 5. Safety valve: never leave all 3 players suspended simultaneously.
+  if (players.every((entry) => conditions[entry.id]!.suspendedMatches > 0)) {
+    const shortest = [...players].sort((a, b) => conditions[a.id]!.suspendedMatches - conditions[b.id]!.suspendedMatches)[0]!;
+    conditions[shortest.id]!.suspendedMatches = 0;
+    events.push({
+      id: `${fixture.id}-pardon`,
+      title: `Indulto del Comité para ${shortest.name}`,
+      description: "Se levanta su sanción para que el equipo pueda alinear un titular.",
+      tone: "neutral",
+      playerId: shortest.id,
+    });
+  }
+
+  next = { ...next, conditions, teamBonus, lastEvents: events };
+  // Auto-switch away from a newly suspended player to the first available teammate.
+  if (conditions[next.playerId]!.suspendedMatches > 0) {
+    const replacement = players.find((entry) => conditions[entry.id]!.suspendedMatches === 0);
+    if (replacement) next = selectCareerPlayer(next, replacement.id);
+  }
+  return next;
+}
+
+export function completeFixture(career: Career, result: MatchResult, meta?: MatchCompletionMeta): Career {
   const fixture = getNextFixture(career);
   if (!fixture || !validScore(result)) return career;
   const difference = fixture.aggregateLead + result.homeGoals - result.awayGoals;
   if (fixture.requiresWinner && difference === 0 && !fixture.tieBreakSide) return career;
   const ownGoals = fixture.homeId === career.clubId ? result.homeGoals : result.awayGoals;
   const otherGoals = fixture.homeId === career.clubId ? result.awayGoals : result.homeGoals;
-  const reward = (ownGoals > otherGoals ? 80 : ownGoals === otherGoals ? 45 : 25) + ownGoals * 3;
+  const won = ownGoals > otherGoals;
+  const baseReward = (won ? 80 : ownGoals === otherGoals ? 45 : 25) + ownGoals * 3;
+  const reward = won && career.teamBonus?.id === "manager_talk" ? Math.round(baseReward * 1.25) : baseReward;
   let next: Career = {
     ...credit(career, reward),
     lastReward: reward,
     results: [...career.results, { fixtureId: fixture.id, homeGoals: result.homeGoals, awayGoals: result.awayGoals }],
   };
+  const finalize = (updated: Career) => applyPostMatchConditions(updated, fixture, won, meta);
   const regularEnd = divisionTotalRounds(career);
   const division = careerDivision(career);
   const comp = fixtureCompetition(fixture);
@@ -798,16 +1054,16 @@ export function completeFixture(career: Career, result: MatchResult): Career {
       );
       if (userInFinal) {
         const bonus = 100;
-        return { ...credit(next, bonus), lastReward: reward + bonus };
+        return finalize({ ...credit(next, bonus), lastReward: reward + bonus });
       }
       next = simulateStage(next, career.round, "supercopa-final");
       next = settleSupercopaFinalMeta(next);
-      return { ...next, round: career.round + 1 };
+      return finalize({ ...next, round: career.round + 1 });
     }
     next = settleSupercopaFinalMeta(next);
     const wonSupercopa = next.supercopaWinner === career.clubId;
     const bonus = wonSupercopa ? 250 : 0;
-    return { ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus };
+    return finalize({ ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus });
   }
 
   if (comp === "copa") {
@@ -816,15 +1072,15 @@ export function completeFixture(career: Career, result: MatchResult): Career {
       next = settleCopaFinalMeta(next);
       const wonCopa = next.copaWinner === career.clubId;
       const bonus = wonCopa ? 350 : 0;
-      return { ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus };
+      return finalize({ ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus });
     }
-    return { ...next, round: career.round + 1 };
+    return finalize({ ...next, round: career.round + 1 });
   }
 
   if (isEuropeanCompetition(comp)) {
     next = settleEuropeanRound(next, fixture.stage);
     const bonus = fixture.stage === "europe-final" && next.europeanWinner === career.clubId ? EUROPEAN_COMPETITIONS[comp].bonus : 0;
-    return { ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus };
+    return finalize({ ...credit(next, bonus), round: career.round + 1, lastReward: reward + bonus });
   }
 
   if (comp === "league") {
@@ -835,7 +1091,7 @@ export function completeFixture(career: Career, result: MatchResult): Career {
       const userInSupercopa = next.fixtures.some(
         (entry) => entry.stage === "supercopa-sf" && (entry.homeId === career.clubId || entry.awayId === career.clubId),
       );
-      if (userInSupercopa) return next;
+      if (userInSupercopa) return finalize(next);
       next = simulateStage(next, career.round, "supercopa-sf");
       next = addSupercopaFinal(next, career.round);
       next = simulateStage(next, career.round, "supercopa-final");
@@ -848,7 +1104,7 @@ export function completeFixture(career: Career, result: MatchResult): Career {
       const userInCopa = next.fixtures.some(
         (entry) => entry.stage === copaStage && (entry.homeId === career.clubId || entry.awayId === career.clubId),
       );
-      if (userInCopa) return next;
+      if (userInCopa) return finalize(next);
       next = simulateStage(next, career.round, copaStage);
       if (copaStage === "copa-final") next = settleCopaFinalMeta(next);
     }
@@ -856,40 +1112,40 @@ export function completeFixture(career: Career, result: MatchResult): Career {
     const europeRound = europe ? scheduleEuropeanRound(next, europe) : undefined;
     if (europeRound) {
       next = europeRound.career;
-      if (getNextFixture(next)) return next;
+      if (getNextFixture(next)) return finalize(next);
       next = settleEuropeanRound(next, europeRound.stage);
     }
-    if (career.round < regularEnd) return { ...next, round: career.round + 1 };
+    if (career.round < regularEnd) return finalize({ ...next, round: career.round + 1 });
     const position = positionOf(next, career.clubId);
     if (division === "primera") {
       const champion = position === 1;
       const relegated = position >= 18;
       const bonus = champion ? 300 : 0;
-      return { ...credit(next, bonus), round: regularEnd, stage: "complete", champion, relegated, promoted: false, finishReason: champion ? "champion" : relegated ? "relegation" : "league", lastReward: reward + bonus };
+      return finalize({ ...credit(next, bonus), round: regularEnd, stage: "complete", champion, relegated, promoted: false, finishReason: champion ? "champion" : relegated ? "relegation" : "league", lastReward: reward + bonus });
     }
     next = addSemifinals(next);
     const playoff = division === "segunda" ? position >= 3 && position <= 6 : position >= 2 && position <= 5;
-    if (playoff) return { ...next, round: regularEnd + 1, stage: "playoff" };
+    if (playoff) return finalize({ ...next, round: regularEnd + 1, stage: "playoff" });
     next = finishCpuPlayoffs(next);
     const promoted = division === "segunda" ? position <= 2 : position === 1;
     const relegated = division === "segunda" && position >= 19;
     const bonus = promoted ? 300 : 0;
-    return { ...credit(next, bonus), round: regularEnd + 4, stage: "complete", promoted, relegated, finishReason: promoted ? "direct" : relegated ? "relegation" : "league", lastReward: reward + bonus };
+    return finalize({ ...credit(next, bonus), round: regularEnd + 4, stage: "complete", promoted, relegated, finishReason: promoted ? "direct" : relegated ? "relegation" : "league", lastReward: reward + bonus });
   }
 
   // Playoff fixtures
   next = simulateRound(next, career.round);
-  if (career.round === regularEnd + 1 || career.round === regularEnd + 3) return { ...next, round: career.round + 1 };
+  if (career.round === regularEnd + 1 || career.round === regularEnd + 3) return finalize({ ...next, round: career.round + 1 });
   if (career.round === regularEnd + 2) {
     const winner = tieWinner(next, fixture.tieId!);
     next = addFinals(next);
-    if (winner === career.clubId) return { ...next, round: regularEnd + 3 };
+    if (winner === career.clubId) return finalize({ ...next, round: regularEnd + 3 });
     next = simulateRound(simulateRound(next, regularEnd + 3), regularEnd + 4);
-    return { ...next, round: regularEnd + 4, stage: "complete", finishReason: "eliminated" };
+    return finalize({ ...next, round: regularEnd + 4, stage: "complete", finishReason: "eliminated" });
   }
   const promoted = tieWinner(next, fixture.tieId!) === career.clubId;
   const bonus = promoted ? 300 : 0;
-  return { ...credit(next, bonus), round: regularEnd + 4, stage: "complete", promoted, finishReason: promoted ? "playoff" : "eliminated", lastReward: reward + bonus };
+  return finalize({ ...credit(next, bonus), round: regularEnd + 4, stage: "complete", promoted, finishReason: promoted ? "playoff" : "eliminated", lastReward: reward + bonus });
 }
 
 function record(value: unknown): value is Record<string, unknown> { return Boolean(value) && typeof value === "object" && !Array.isArray(value); }
@@ -954,6 +1210,45 @@ function parseProgress(raw: unknown): PlayerProgress | null {
   };
 }
 
+function parseCondition(raw: unknown): PlayerCondition | null {
+  if (!record(raw) || !integer(raw.yellowCards, 0, 4) || !integer(raw.suspendedMatches, 0, 10) || !Array.isArray(raw.statuses) || raw.statuses.length > 8) return null;
+  const statuses: ActivePlayerStatus[] = [];
+  for (const entry of raw.statuses) {
+    if (!record(entry) || !PLAYER_STATUS_IDS.includes(entry.id as PlayerStatusId) || !integer(entry.matchesLeft, 1, 10)) return null;
+    statuses.push({ id: entry.id as PlayerStatusId, matchesLeft: entry.matchesLeft });
+  }
+  return { yellowCards: raw.yellowCards, suspendedMatches: raw.suspendedMatches, statuses };
+}
+
+function parseConditions(raw: unknown, ids: string[]): Record<string, PlayerCondition> | undefined | null {
+  if (raw === undefined) return undefined;
+  if (!record(raw)) return null;
+  const parsed: Record<string, PlayerCondition> = {};
+  for (const id of ids) {
+    const entry = raw[id] === undefined ? emptyCondition() : parseCondition(raw[id]);
+    if (!entry) return null;
+    parsed[id] = entry;
+  }
+  return parsed;
+}
+
+function parseTeamBonus(raw: unknown): TeamBonus | null | undefined {
+  if (raw === undefined) return undefined;
+  if (raw === null) return null;
+  if (!record(raw) || raw.id !== "manager_talk" || !integer(raw.matchesLeft, 1, 5)) return undefined;
+  return { id: "manager_talk", matchesLeft: raw.matchesLeft };
+}
+
+function parseEventLogs(raw: unknown): CareerEventLog[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const logs: CareerEventLog[] = [];
+  for (const entry of raw.slice(0, 12)) {
+    if (!record(entry) || typeof entry.id !== "string" || typeof entry.title !== "string" || typeof entry.description !== "string" || !["good", "bad", "neutral"].includes(String(entry.tone))) continue;
+    logs.push({ id: entry.id, title: entry.title, description: entry.description, tone: entry.tone as CareerEventLog["tone"], ...(typeof entry.playerId === "string" ? { playerId: entry.playerId } : {}) });
+  }
+  return logs;
+}
+
 /** Treat persisted data as untrusted. Replay fixtures and compare the canonical schedule and CPU results. */
 export function parseCareer(raw: string | null): Career | null {
   if (!raw || raw.length > 500000) return null;
@@ -1004,6 +1299,7 @@ export function parseCareer(raw: string | null): Career | null {
     }
     let canonical = { ...createCareer(club.id, value.playerId, { carry, season, history, leagueMembers, division, supercopaQualifiers, europeanCompetition, europeanFullDraw, europeanFormat }), id: value.id };
     let totalRewards = 0;
+    let playedMatches = 0;
     for (let played = 0; played < maxRound + 8 + europeanDates; played++) {
       const fixture = getNextFixture(canonical);
       const result = fixture ? results.get(fixture.id) : undefined;
@@ -1012,6 +1308,7 @@ export function parseCareer(raw: string | null): Career | null {
       if (progressed === canonical) return null;
       canonical = progressed;
       totalRewards += canonical.lastReward;
+      playedMatches += 1;
     }
     if ((value.relegated !== undefined && canonical.relegated !== value.relegated) || (value.champion !== undefined && canonical.champion !== value.champion) || canonical.results.length !== results.size || canonical.round !== value.round || canonical.stage !== value.stage || canonical.promoted !== value.promoted || canonical.finishReason !== value.finishReason || canonical.lastReward !== value.lastReward || canonical.fixtures.length !== value.fixtures.length) return null;
     if (canonical.europeanWinner !== value.europeanWinner) return null;
@@ -1024,20 +1321,21 @@ export function parseCareer(raw: string | null): Career | null {
       if (!record(saved) || Object.keys(fixture).some((key) => saved[key] !== fixture[key as keyof CareerFixture]) || Object.keys(saved).length !== Object.keys(fixture).length) return null;
     }
     const levels: CareerUpgrades = { speed: savedUpgrades.speed as number, backtrack: (savedUpgrades.backtrack as number | undefined) ?? 0, jump: savedUpgrades.jump as number, power: savedUpgrades.power as number };
-    // Coins of one player = carried purse + rewards (canonical replay) − what that player spent.
-    const consistent = (id: string, entry: PlayerProgress, legacyJump = false) => {
+    const spentOf = (id: string, entry: PlayerProgress, legacyJump = false): number | null => {
       const start = carry.players[id]!;
-      if (UPGRADE_IDS.some((key) => entry.upgrades[key] < start.upgrades[key]) || ITEM_IDS.some((item) => entry.items[item] > MAX_ITEM_STOCK || entry.items[item] > start.items[item] + entry.itemsBought[item])) return false;
+      if (UPGRADE_IDS.some((key) => entry.upgrades[key] < start.upgrades[key]) || ITEM_IDS.some((item) => entry.items[item] > MAX_ITEM_STOCK || entry.items[item] > start.items[item] + entry.itemsBought[item])) return null;
       let spent = 0;
       for (const key of UPGRADE_IDS) for (let level = start.upgrades[key]; level < entry.upgrades[key]; level++) spent += upgradeCost(level, legacyJump ? "speed" : key);
       for (const item of ITEM_IDS) spent += entry.itemsBought[item] * ITEM_PRICES[item];
-      // Purchases are persisted as totals, without their timing. Below the cap
-      // the balance is exact. At the cap, a purchase before a reward can save
-      // coins that an unspent replay discards; bound both possible orderings.
-      const earnings = start.coins + totalRewards;
-      const minimum = Math.max(0, Math.min(100000, earnings) - spent);
-      const maximum = Math.min(100000, earnings - spent);
-      return entry.coins >= minimum && entry.coins <= maximum;
+      return spent;
+    };
+    const eventBonusCap = playedMatches * 35;
+    const consistent = (id: string, entry: PlayerProgress, legacyJump = false) => {
+      const spent = spentOf(id, entry, legacyJump);
+      if (spent === null) return false;
+      const start = carry.players[id]!;
+      const maxEarnings = start.coins + totalRewards + eventBonusCap;
+      return entry.coins >= 0 && entry.coins <= Math.min(100000, maxEarnings - spent);
     };
     const selected: PlayerProgress = { coins: value.coins, upgrades: levels, items, itemsBought };
     const ids = club.players.map((player) => player.id);
@@ -1045,11 +1343,15 @@ export function parseCareer(raw: string | null): Career | null {
     if (value.progress !== undefined) {
       if (!record(value.progress) || Object.keys(value.progress).length !== ids.length) return null;
       progress = {};
+      let totalNetGain = 0;
       for (const id of ids) {
         const entry = parseProgress((value.progress as Record<string, unknown>)[id]);
         if (!entry || !consistent(id, entry)) return null;
+        const spent = spentOf(id, entry)!;
+        totalNetGain += Math.max(0, entry.coins + spent - carry.players[id]!.coins);
         progress[id] = entry;
       }
+      if (totalNetGain > totalRewards + eventBonusCap) return null;
       if (JSON.stringify(progress[value.playerId]) !== JSON.stringify(selected)) return null;
     } else {
       // Shared-wallet save: every head inherits the team's wallet and levels; stock stays with the selected one.
@@ -1057,6 +1359,10 @@ export function parseCareer(raw: string | null): Career | null {
       if (!consistent(value.playerId, selected) && !(legacySave && consistent(value.playerId, selected, true))) return null;
       progress = Object.fromEntries(ids.map((id) => [id, id === value.playerId ? selected : { coins: selected.coins, upgrades: { ...levels }, items: { ...EMPTY_ITEMS }, itemsBought: { ...itemsBought } }]));
     }
+    const conditions = parseConditions(value.conditions, ids);
+    if (conditions === null) return null;
+    const teamBonus = parseTeamBonus(value.teamBonus);
+    const lastEvents = parseEventLogs(value.lastEvents);
     const pendingEuropeanDraw = europeanCompetition && canonical.stage !== "complete"
       && !canonical.fixtures.some((fixture) => isEuropeanCompetition(fixture.competition));
     const canAdoptLeague = pendingEuropeanDraw && canonical.round <= europeanLeagueDates(europeanCompetition)[0];
@@ -1064,6 +1370,9 @@ export function parseCareer(raw: string | null): Career | null {
       ...canonical,
       ...(canAdoptLeague ? { europeanFormat: "league" as const } : pendingEuropeanDraw ? { europeanFullDraw: true as const } : {}),
       coins: value.coins, upgrades: levels, items, itemsBought, progress,
+      ...(conditions !== undefined ? { conditions } : {}),
+      ...(teamBonus !== undefined ? { teamBonus } : {}),
+      ...(lastEvents !== undefined ? { lastEvents } : {}),
     };
   } catch { return null; }
 }
