@@ -6,6 +6,7 @@ import type { MatchArt, MatchEvent, MatchInput, MatchOptions, MatchParticipant, 
 const RUNTIME_ROOT = "/vendor/ruffle/0.8.0/";
 const DEFAULT_SWF = "/juegos/football-heads/original/rai-football.swf";
 const RELEASE = "0.8.0";
+const POST_CONTACT_GAP_MS = 600;
 const EMPTY_INPUT: MatchInput = { left: false, right: false, jump: false, kick: false, power: false, big: false };
 
 interface RuffleLoadOptions {
@@ -168,6 +169,7 @@ export class OriginalFootballEngine {
   private disposed = false;
   private finished = false;
   private failed = false;
+  private lastPostContact = -Infinity;
   private paused = false;
   private soundEnabled = true;
   private musicEnabled = false;
@@ -348,7 +350,7 @@ export class OriginalFootballEngine {
       this.options.onFinish(result);
     } else if (event === "event") {
       const matchEvent = this.matchEvent(data);
-      if (matchEvent) this.options.onEvent?.(matchEvent);
+      if (matchEvent && !this.isRepeatedPost(matchEvent)) this.options.onEvent?.(matchEvent);
     }
   }
 
@@ -418,6 +420,15 @@ export class OriginalFootballEngine {
   }
 
   private publish(snapshot: MatchSnapshot): void { this.snapshot = snapshot; this.options.onUpdate(snapshot); }
+
+  /** The SWF reports every physics contact, so a ball rolling on the woodwork would count many times. */
+  private isRepeatedPost(event: MatchEvent): boolean {
+    if (event.type !== "post") return false;
+    const now = performance.now();
+    const repeated = now - this.lastPostContact < POST_CONTACT_GAP_MS;
+    this.lastPostContact = now; // Each contact extends the window while the ball stays on the post.
+    return repeated;
+  }
 
   private matchEvent(data: Record<string, unknown>): MatchEvent | null {
     const side = data.side === "home" || data.side === "away" ? data.side : null;
