@@ -237,7 +237,7 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
                   {career.lastEvents.map((event) => (
                     <li key={event.id} className={event.tone === "good" ? styles.eventGood : event.tone === "bad" ? styles.eventBad : styles.eventNeutral}>
                       <strong>{event.title}</strong>
-                      <span>{event.description}</span>
+                      <span>{event.consequence ?? event.description}</span>
                     </li>
                   ))}
                 </ul>

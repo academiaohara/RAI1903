@@ -192,6 +192,10 @@ export interface CareerEventLog {
   description: string;
   tone: "good" | "bad" | "neutral";
   playerId?: string;
+  /** Newspaper section label (e.g. "PARTE MÉDICO", "COMITÉ", "VESTUARIO"). */
+  section?: string;
+  /** Short gameplay consequence summary shown prominently in the post-match news. */
+  consequence?: string;
 }
 export interface MatchCompletionMeta {
   yellowCards?: number;
@@ -858,18 +862,22 @@ function applyPostMatchConditions(
     events.push({
       id: `${fixture.id}-red`,
       title: `Roja directa para ${playerName(career.playerId)}`,
-      description: "Sancionado 2 partidos por tarjeta roja directa.",
+      description: "El árbitro no dudó tras la acción y lo mandó a la ducha antes de tiempo.",
       tone: "bad",
       playerId: career.playerId,
+      section: "COMITÉ DE COMPETICIÓN",
+      consequence: "Sancionado 2 partidos · No puede jugar hasta cumplir castigo",
     });
   } else if (yellows >= 2) {
     active.suspendedMatches += 1;
     events.push({
       id: `${fixture.id}-double-yellow`,
       title: `Doble amarilla para ${playerName(career.playerId)}`,
-      description: "Expulsado por 2 amarillas en el mismo partido: 1 partido de sanción.",
+      description: "Vio dos amonestaciones en el mismo encuentro y acabó expulsado.",
       tone: "bad",
       playerId: career.playerId,
+      section: "COMITÉ DE COMPETICIÓN",
+      consequence: "Sancionado 1 partido · Deberás alinear a otro compañero",
     });
   } else if (yellows === 1) {
     active.yellowCards += 1;
@@ -879,17 +887,21 @@ function applyPostMatchConditions(
       events.push({
         id: `${fixture.id}-five-yellows`,
         title: `Ciclo de 5 amarillas: ${playerName(career.playerId)}`,
-        description: "Cumple ciclo de amonestaciones: 1 partido de sanción y contador a cero.",
+        description: "Alcanza la quinta amonestación de la temporada y cumple ciclo federativo.",
         tone: "bad",
         playerId: career.playerId,
+        section: "COMITÉ DE COMPETICIÓN",
+        consequence: "Sancionado 1 partido · Contador de amarillas reiniciado a 0/5",
       });
     } else {
       events.push({
         id: `${fixture.id}-yellow`,
         title: `Amarilla para ${playerName(career.playerId)}`,
-        description: `Acumula ${active.yellowCards}/5 amarillas (a la 5.ª cumple sanción).`,
+        description: "El colegiado anotó su nombre en el acta tras una entrada a destiempo.",
         tone: "neutral",
         playerId: career.playerId,
+        section: "ACTA ARBITRAL",
+        consequence: `Acumula ${active.yellowCards}/5 amarillas (a la 5.ª, 1 partido de sanción)`,
       });
     }
   }
@@ -920,9 +932,11 @@ function applyPostMatchConditions(
         events.push({
           id: `${fixture.id}-injured`,
           title: `¡Lesión de ${playerName(target)}!`,
-          description: "Mal apoyo al final: sale con la bota vendada 2 partidos (no puede chutar).",
+          description: "Un mal apoyo en los últimos minutos le obliga a jugar con el pie vendado.",
           tone: "bad",
           playerId: target,
+          section: "PARTE MÉDICO",
+          consequence: "Bota vendada (2 partidos) · No podrá chutar con el pie",
         });
       } else if (bucket <= 3) {
         // Noche de fiesta / resaca (controles invertidos)
@@ -931,9 +945,11 @@ function applyPostMatchConditions(
         events.push({
           id: `${fixture.id}-hangover`,
           title: `¡${playerName(target)} salió de fiesta!`,
-          description: "Llega con resaca: controles izquierda/derecha al revés durante 1 partido.",
+          description: "Lo cazaron de madrugada celebrando y llega al próximo partido con una resaca monumental.",
           tone: "bad",
           playerId: target,
+          section: "VIDA NOCTURNA",
+          consequence: "Resaca (1 partido) · Controles izquierda y derecha al revés",
         });
       } else if (bucket === 4) {
         // Gripe / resfriado
@@ -942,9 +958,11 @@ function applyPostMatchConditions(
         events.push({
           id: `${fixture.id}-flu`,
           title: `Gripe en el vestuario: ${playerName(target)}`,
-          description: "Juega 1 partido con menos velocidad y salto.",
+          description: "Ha pasado la noche con fiebre y entra en la convocatoria muy justo de fuerzas.",
           tone: "bad",
           playerId: target,
+          section: "PARTE MÉDICO",
+          consequence: "Gripe (1 partido) · Menos velocidad y salto en el campo",
         });
       } else if (bucket <= 6 || (won && bucket === 7)) {
         // En racha / motivado
@@ -953,9 +971,11 @@ function applyPostMatchConditions(
         events.push({
           id: `${fixture.id}-streak`,
           title: `¡${playerName(target)} está en racha!`,
-          description: "Confianza por las nubes: +1 temporal a Arrancada y Disparo durante 2 partidos.",
+          description: "La afición corea su nombre y sale del vestuario con la confianza por las nubes.",
           tone: "good",
           playerId: target,
+          section: "PROTAGONISTA",
+          consequence: "En racha (2 partidos) · +1 temporal a Arrancada y Disparo",
         });
       } else if (bucket === 7) {
         // Portada en prensa (cabeza gigante gratis)
@@ -964,9 +984,11 @@ function applyPostMatchConditions(
         events.push({
           id: `${fixture.id}-ego`,
           title: `Portada para ${playerName(target)}`,
-          description: "Se le sube a la cabeza: juega el próximo partido con cabeza gigante gratis.",
+          description: "Los titulares elogian su partidazo y se le ha subido un poco el ego a la cabeza.",
           tone: "good",
           playerId: target,
+          section: "PRENSA DEPORTIVA",
+          consequence: "Cabeza XL (1 partido) · Empieza con cabeza gigante gratis",
         });
       } else if (bucket === 8) {
         // Charla del míster (+25% monedas si ganas)
@@ -974,8 +996,10 @@ function applyPostMatchConditions(
         events.push({
           id: `${fixture.id}-talk`,
           title: "Charla épica del míster",
-          description: "Vestuario enchufado: +25% monedas extra si ganas el próximo partido.",
+          description: "El entrenador dio una arenga memorable en el vestuario y el equipo está enchufadísimo.",
           tone: "good",
+          section: "VESTUARIO",
+          consequence: "Prima de motivación (próximo partido) · +25% monedas si ganas",
         });
       } else {
         // Prima o multa de vestuario
@@ -984,9 +1008,11 @@ function applyPostMatchConditions(
           events.push({
             id: `${fixture.id}-bonus`,
             title: `Prima del presidente para ${playerName(career.playerId)}`,
-            description: "El vestuario celebra el esfuerzo: +35 monedas extra.",
+            description: "El palco aplaudió su entrega sobre el césped y autorizó una gratificación inmediata.",
             tone: "good",
             playerId: career.playerId,
+            section: "TESORERÍA",
+            consequence: "+35 monedas extra ingresadas en su cuenta",
           });
         } else {
           const fine = Math.min(20, next.coins);
@@ -994,9 +1020,11 @@ function applyPostMatchConditions(
           events.push({
             id: `${fixture.id}-fine`,
             title: `Multa de vestuario a ${playerName(career.playerId)}`,
-            description: fine > 0 ? `Llegó tarde al entreno: -${fine} monedas.` : "Llegó tarde al entreno, pero no tenía monedas para pagar la multa.",
+            description: "Llegó tarde al entrenamiento de recuperación y el club aplicó el régimen interno.",
             tone: "bad",
             playerId: career.playerId,
+            section: "RÉGIMEN INTERNO",
+            consequence: fine > 0 ? `-${fine} monedas descontadas de su cuenta` : "Aviso sin cobro (no tenía monedas en cuenta)",
           });
         }
       }
@@ -1010,9 +1038,11 @@ function applyPostMatchConditions(
     events.push({
       id: `${fixture.id}-pardon`,
       title: `Indulto del Comité para ${shortest.name}`,
-      description: "Se levanta su sanción para que el equipo pueda alinear un titular.",
+      description: "Al quedarse el club sin jugadores disponibles, el Comité concede la cautelar de urgencia.",
       tone: "neutral",
       playerId: shortest.id,
+      section: "ÚLTIMA HORA",
+      consequence: "Sanción levantada · Ya puede jugar como titular",
     });
   }
 
@@ -1244,7 +1274,15 @@ function parseEventLogs(raw: unknown): CareerEventLog[] | undefined {
   const logs: CareerEventLog[] = [];
   for (const entry of raw.slice(0, 12)) {
     if (!record(entry) || typeof entry.id !== "string" || typeof entry.title !== "string" || typeof entry.description !== "string" || !["good", "bad", "neutral"].includes(String(entry.tone))) continue;
-    logs.push({ id: entry.id, title: entry.title, description: entry.description, tone: entry.tone as CareerEventLog["tone"], ...(typeof entry.playerId === "string" ? { playerId: entry.playerId } : {}) });
+    logs.push({
+      id: entry.id,
+      title: entry.title,
+      description: entry.description,
+      tone: entry.tone as CareerEventLog["tone"],
+      ...(typeof entry.playerId === "string" ? { playerId: entry.playerId } : {}),
+      ...(typeof entry.section === "string" ? { section: entry.section } : {}),
+      ...(typeof entry.consequence === "string" ? { consequence: entry.consequence } : {}),
+    });
   }
   return logs;
 }

@@ -24,6 +24,7 @@ import { DivisionBadge } from "./DivisionBadge";
 import { LaLigaScoreboard, laLigaClock } from "./LaLigaScoreboard";
 import { MainMenu, type MenuTarget } from "./MainMenu";
 import { MatchResultPanel } from "./MatchResultPanel";
+import { PostMatchNewsPanel } from "./PostMatchNewsPanel";
 import { SeasonHub } from "./SeasonHub";
 import { StadiumBackdrop } from "./StadiumBackdrop";
 import { TeamSelector } from "./TeamSelector";
@@ -234,6 +235,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   const [runtimeStatus, setRuntimeStatus] = useState<"loading" | "ready" | "error">("loading");
   const [runtimeError, setRuntimeError] = useState("");
   const [result, setResult] = useState<(MatchResult & { reward: number; events?: CareerEventLog[] }) | null>(null);
+  const [postMatchStep, setPostMatchStep] = useState<"result" | "news">("result");
   const [quitPrompt, setQuitPrompt] = useState(false);
   const quitPromptRef = useRef(false);
   const [toast, setToast] = useState("");
@@ -379,6 +381,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       const redCards = matchEventsRef.current.filter((event) => event.type === "card" && event.card === "red" && event.side === session.options.controlledSide).length;
       const next = consumeItems(completeFixture(before, score, { yellowCards, redCards }), { bigHead: usedBig, smallGoal: own.items?.smallGoal ? 1 : 0 });
       commit(next);
+      setPostMatchStep("result");
       setResult({ ...score, reward: next.lastReward, events: next.lastEvents });
     };
     const engine = new OriginalFootballEngine(canvasRef.current, {
@@ -488,6 +491,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     audio().unlock();
     setBigLeft(items.bigHead);
     setFieldReveal(true);
+    setPostMatchStep("result");
     setResult(null);
     quitPromptRef.current = false;
     setQuitPrompt(false);
@@ -513,6 +517,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     audio().unlock();
     setBigLeft(0);
     setFieldReveal(true);
+    setPostMatchStep("result");
     setResult(null);
     quitPromptRef.current = false;
     setQuitPrompt(false);
@@ -566,7 +571,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     setToast(`${DIVISIONS[careerDivision(next)].name} · Temporada ${next.season}: mejoras a cero; conservas monedas y consumibles`);
   }
 
-  function returnToMenu() { setTab(session?.kind === "career" ? "locker" : "friendly"); setMatchStats(null); setFieldReveal(false); setSession(null); setResult(null); setQuitPrompt(false); quitPromptRef.current = false; }
+  function returnToMenu() { setTab(session?.kind === "career" ? "locker" : "friendly"); setMatchStats(null); setFieldReveal(false); setSession(null); setPostMatchStep("result"); setResult(null); setQuitPrompt(false); quitPromptRef.current = false; }
   function openSetup() {
     if (previewDivision) {
       const next = createDivisionPreview(previewDivision);
@@ -644,7 +649,36 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             </div>}
             {achievementToast[0] && <div className={styles.achievementToast} role="status"><Medal size={18} /><div><small>¡LOGRO CONSEGUIDO!</small><strong>{achievementName(achievementToast[0])}</strong></div></div>}
             {!fieldReveal && ((runtimeStatus === "ready" && snapshot.paused) || result || quitPrompt) && <div className={styles.matchOverlay}>
-              {result ? <MatchResultPanel home={session.options.home.club} away={session.options.away.club} result={result} kind={session.kind} division={session.division} competitionLabel={session.kind === "career" && session.fixture.stage !== "regular" ? fixtureLabel(session.fixture, divisionTotalRounds(career)) : undefined} aggregateLead={session.kind === "career" && isEuropeanCompetition(fixtureCompetition(session.fixture)) && session.fixture.leg === 2 ? session.fixture.aggregateLead : undefined} controlledSide={session.options.controlledSide} mode={session.options.mode} reward={result.reward} events={result.events} stats={matchStats?.stats} posts={matchStats?.posts} onReplay={replay} onReturn={returnToMenu} /> : <div className={styles.overlayCard}>
+              {result ? (
+                session.kind === "career" && postMatchStep === "news" && result.events && result.events.length > 0 ? (
+                  <PostMatchNewsPanel
+                    club={club}
+                    editionLabel={fixtureLabel(session.fixture, divisionTotalRounds(career))}
+                    events={result.events}
+                    onBackToResult={() => setPostMatchStep("result")}
+                    onContinue={returnToMenu}
+                  />
+                ) : (
+                  <MatchResultPanel
+                    home={session.options.home.club}
+                    away={session.options.away.club}
+                    result={result}
+                    kind={session.kind}
+                    division={session.division}
+                    competitionLabel={session.kind === "career" && session.fixture.stage !== "regular" ? fixtureLabel(session.fixture, divisionTotalRounds(career)) : undefined}
+                    aggregateLead={session.kind === "career" && isEuropeanCompetition(fixtureCompetition(session.fixture)) && session.fixture.leg === 2 ? session.fixture.aggregateLead : undefined}
+                    controlledSide={session.options.controlledSide}
+                    mode={session.options.mode}
+                    reward={result.reward}
+                    newsCount={session.kind === "career" ? (result.events?.length ?? 0) : 0}
+                    stats={matchStats?.stats}
+                    posts={matchStats?.posts}
+                    onReplay={replay}
+                    onViewNews={session.kind === "career" && result.events && result.events.length > 0 ? () => setPostMatchStep("news") : undefined}
+                    onReturn={returnToMenu}
+                  />
+                )
+              ) : <div className={styles.overlayCard}>
                 {quitPrompt ? <><h2>¿Volver al vestuario?</h2><p>Este partido empezará desde cero. Tu progreso anterior está guardado.</p><button className={styles.primary} onClick={() => { quitPromptRef.current = false; setQuitPrompt(false); engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Seguir jugando <Play size={18} /></button><button className={styles.textButton} onClick={returnToMenu}>Abandonar este partido</button></>
                   : <><Pause size={32} /><h2>Tiempo muerto</h2><p>El balón te espera.</p><button className={styles.primary} onClick={() => { engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Reanudar <Play size={18} /></button></>}
               </div>}
