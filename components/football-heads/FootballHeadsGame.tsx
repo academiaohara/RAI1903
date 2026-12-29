@@ -629,6 +629,8 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               {session.options.rules === "extended" && !fieldReveal && runtimeStatus === "ready" && <SuperMeter session={session} snapshot={snapshot} side="away" />}
             </div>
             {!fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !result && snapshot.phase === "var" && <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{snapshot.announcement}</div>}
+            {/* Playing at home mirrors the field, and Ruffle does not draw the SWF's device-font goal text when flipped. */}
+            {session.options.mode !== "versus" && session.options.controlledSide === "home" && !snapshot.paused && !result && snapshot.announcement.includes("¡Goooooool!") && <div className={styles.goalLabel} role="status">¡Goooooool!</div>}
             </div>
             {fieldReveal && <FieldDraw key={`${session.options.seed}-${session.options.arena}`} arena={session.options.arena} onPlay={() => setFieldReveal(false)} onBack={returnToMenu} />}
             {!fieldReveal && !quitPrompt && !result && runtimeStatus !== "ready" && <div className={styles.matchOverlay} role="status">
