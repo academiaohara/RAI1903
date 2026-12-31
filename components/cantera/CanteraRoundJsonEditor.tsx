@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { MatchJsonPasteSection } from "@/components/match-center/MatchJsonPasteSection";
+import { JornadaResultsAssistant } from "@/components/jornadas/JornadaResultsAssistant";
 import { useInlineEditing } from "@/components/inline-editing/InlineEditingProvider";
 import type { CanteraCmsScope } from "@/lib/cantera/cantera-cms";
 import { canteraMatchResultOverrideKey } from "@/lib/fixture-inline-keys";
@@ -103,16 +104,25 @@ export function CanteraRoundJsonEditor({
   };
 
   return (
-    <MatchJsonPasteSection<JornadaRoundJsonPayload>
-      title={`Editar jornada JSON · ${roundLabel}`}
-      hint="Edita los partidos de la jornada actual (fecha, hora, equipos, estado y goles). Los cambios se guardan como edición en línea."
-      applyLabel="Aplicar a la jornada"
-      placeholder={PLACEHOLDER}
-      parse={parseJornadaRoundJson}
-      onImport={handleImport}
-      serialize={(data) => JSON.stringify(data, null, 2)}
+    <JornadaResultsAssistant
+      key={JSON.stringify([scope, currentData.grupo, roundNumber, fixtures.map((fixture) => fixture.id)])}
       currentData={currentData}
-      defaultOpen
-    />
+      roundLabel={roundLabel}
+      onResult={(id, score) => {
+        mergeSaveValue(canteraMatchResultOverrideKey(scope, id), score);
+      }}
+    >
+      <MatchJsonPasteSection<JornadaRoundJsonPayload>
+        title={`Editar jornada JSON · ${roundLabel}`}
+        hint="Edita los partidos de la jornada actual (fecha, hora, equipos, estado y goles). Los cambios se guardan como edición en línea."
+        applyLabel="Aplicar a la jornada"
+        placeholder={PLACEHOLDER}
+        parse={parseJornadaRoundJson}
+        onImport={handleImport}
+        serialize={(data) => JSON.stringify(data, null, 2)}
+        currentData={currentData}
+        defaultOpen
+      />
+    </JornadaResultsAssistant>
   );
 }

@@ -24,7 +24,7 @@ import {
 } from "react";
 import { useSeasonOptional } from "@/components/season/SeasonProvider";
 import { DEFAULT_COMPETITION_SEASON_ID } from "@/data/mock";
-import { isEditorSession } from "@/lib/auth/editor";
+import { isEditorEmail, isEditorSession } from "@/lib/auth/editor";
 import {
   clearInlineOverrides,
   deleteInlineOverride,
@@ -82,6 +82,7 @@ type InlineOverrides = Record<string, unknown>;
 
 type InlineEditingContextValue = {
   canEdit: boolean;
+  isSiteEditor: boolean;
   editMode: boolean;
   ready: boolean;
   localOnly: boolean;
@@ -150,6 +151,7 @@ export function InlineEditingProvider({
   const configured = isSupabaseConfigured();
   const [ready, setReady] = useState(configured);
   const [canEdit, setCanEdit] = useState(!configured);
+  const [isSiteEditor, setIsSiteEditor] = useState(!configured && process.env.NODE_ENV === "development");
   const [editMode, setEditModeState] = useState(false);
   const [overrides, setOverrides] = useState<InlineOverrides>(() =>
     configured ? initialOverrides : readLegacyOverrides(),
@@ -324,6 +326,7 @@ export function InlineEditingProvider({
 
     const syncUser = async (user: User | null) => {
       userIdRef.current = user?.id ?? null;
+      setIsSiteEditor(isEditorEmail(user?.email));
       const allowed = await canCurrentUserEdit(user);
       setCanEdit(allowed);
       if (!allowed) setEditModeState(false);
@@ -438,6 +441,7 @@ export function InlineEditingProvider({
   const value = useMemo<InlineEditingContextValue>(
     () => ({
       canEdit,
+      isSiteEditor,
       editMode: canEdit && editMode,
       ready,
       localOnly: !configured,
@@ -455,6 +459,7 @@ export function InlineEditingProvider({
     }),
     [
       canEdit,
+      isSiteEditor,
       clearAll,
       clearValue,
       configured,

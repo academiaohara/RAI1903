@@ -1,6 +1,8 @@
 "use client";
 
 import { MatchJsonPasteSection } from "@/components/match-center/MatchJsonPasteSection";
+import { JornadaResultsAssistant } from "@/components/jornadas/JornadaResultsAssistant";
+import { matchResultOverrideKey, readMatchResultOverride } from "@/lib/fixture-inline-keys";
 import { useInlineEditing } from "@/components/inline-editing/InlineEditingProvider";
 import {
   applyJornadaRoundJson,
@@ -70,15 +72,26 @@ export function JornadaRoundJsonEditor({
   };
 
   return (
-    <MatchJsonPasteSection<JornadaRoundJsonPayload>
-      title={`Editar jornada JSON · ${roundLabel}`}
-      hint="Edita los partidos de la jornada actual. Incluye goleadores con lado local/visitante y jugador (dorsal o pp). Los cambios se guardan como edición en línea."
-      applyLabel="Aplicar a la jornada"
-      placeholder={PLACEHOLDER}
-      parse={parseJornadaRoundJson}
-      onImport={handleImport}
-      serialize={(data) => JSON.stringify(data, null, 2)}
+    <JornadaResultsAssistant
+      key={JSON.stringify([gender, currentData.grupo, roundNumber, fixtures.map((fixture) => fixture.id)])}
       currentData={currentData}
-    />
+      roundLabel={roundLabel}
+      onResult={(id, score) => {
+        // Conserva también las ediciones antiguas guardadas sin prefijo de género.
+        const previous = readMatchResultOverride<Partial<JornadaFixture>>(getOverride, gender, id);
+        mergeSaveValue(matchResultOverrideKey(gender, id), { ...previous, ...score });
+      }}
+    >
+      <MatchJsonPasteSection<JornadaRoundJsonPayload>
+        title={`Editar jornada JSON · ${roundLabel}`}
+        hint="Edita los partidos de la jornada actual. Incluye goleadores con lado local/visitante y jugador (dorsal o pp). Los cambios se guardan como edición en línea."
+        applyLabel="Aplicar a la jornada"
+        placeholder={PLACEHOLDER}
+        parse={parseJornadaRoundJson}
+        onImport={handleImport}
+        serialize={(data) => JSON.stringify(data, null, 2)}
+        currentData={currentData}
+      />
+    </JornadaResultsAssistant>
   );
 }
