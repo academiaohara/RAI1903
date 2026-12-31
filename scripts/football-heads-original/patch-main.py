@@ -58,7 +58,13 @@ def transform(source: str) -> str:
     def end(name, code):
         edit(name, lambda body: body.rstrip() + "\n" + code + "\n      ")
 
-    edit("frame1", lambda body: re.sub(r"\s*MochiAd\.showPreGameAd\(\{.*?\}\);", "\n         gotoAndStop(3);", body, flags=re.S))
+    # Ruffle may start frame 1 before it has decoded frames 3 and 23. An early
+    # goto can replay frame 1 in a tight loop or strand the next transition.
+    startup = """
+         stop();
+         if(framesLoaded >= totalFrames) gotoAndStop(3);
+         else loaderInfo.addEventListener(Event.COMPLETE,onFrame);"""
+    edit("frame1", lambda body: re.sub(r"\s*MochiAd\.showPreGameAd\(\{.*?\}\);", startup, body, flags=re.S))
     end("frame3", '         frameName = "bridge";\n         raiBoot();')
     edit("frame23", lambda body: '\n         try\n         {' + body.rstrip() + '\n         raiGameFrameReady();\n         }\n         catch(raiFrameError:Error)\n         {\n            raiEmit("error",{message:"No se pudo iniciar el campo original (fotograma " + currentFrame + "): " + raiFrameError.message});\n         }\n      ')
     edit("startLevel", lambda body: body.replace('gotoAndStop("game");', 'if(raiConfig != null) gotoAndStop(23);\n         else gotoAndStop("game");'))
@@ -68,7 +74,18 @@ def transform(source: str) -> str:
     begin("pointComp", "         var raiPointGeneration:int = raiRoundGeneration;\n")
     edit("pointComp", lambda body: body.replace('goalWords.goalText.text = String("Goal to " + pointName + " !");', 'raiWriteGoalLabel("¡Goooooool!");'))
     edit("pointComp", lambda body: body.replace("               inGoal = false;", "               if(raiConfig != null && (raiFinished || raiPointGeneration != raiRoundGeneration)) return;\n               inGoal = false;"))
-    begin("onFrame", "         if(raiDisposed || raiFinished) return;\n         if(raiPendingStart) { raiBeginPendingMatch(); return; }\n         if(raiConfig != null && !raiGameReady) return;\n         if(raiConfig != null) raiFlushPendingProps();\n         if(raiUserPaused) { pauseGame = true; return; }\n")
+    begin("onFrame", """         if(raiDisposed || raiFinished) return;
+         if(currentFrame == 1)
+         {
+            loaderInfo.removeEventListener(Event.COMPLETE,onFrame);
+            gotoAndStop(3);
+            return;
+         }
+         if(raiPendingStart) { raiBeginPendingMatch(); return; }
+         if(raiConfig != null && !raiGameReady) return;
+         if(raiConfig != null) raiFlushPendingProps();
+         if(raiUserPaused) { pauseGame = true; return; }
+""")
     end("onFrame", "         if(raiConfig != null) raiUpdate();")
     edit("onFrame", lambda body: body.replace("onFrame_game();", "if(raiConfig != null && raiExtrasFrame()) { raiUpdate(); return; }\n            onFrame_game();"))
     edit("onFrame_game", lambda body: body.replace("m_world.Step(m_timeStep,m_iterations,m_iterations);", "if(raiConfig != null) raiExtrasPhysicsReady();\n            m_world.Step(m_timeStep,m_iterations,m_iterations);", 1))

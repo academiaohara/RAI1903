@@ -4,7 +4,7 @@ import { originalArenaLayout } from "./original-arenas";
 import type { MatchArt, MatchEvent, MatchInput, MatchOptions, MatchParticipant, MatchResult, MatchSnapshot, PlayerStatusId, Side } from "./types";
 
 const RUNTIME_ROOT = "/vendor/ruffle/0.8.0/";
-const DEFAULT_SWF = "/juegos/football-heads/original/rai-football.swf";
+const DEFAULT_SWF = "/juegos/football-heads/original/rai-football.swf?v=a0c735f0";
 const RELEASE = "0.8.0";
 const POST_CONTACT_GAP_MS = 600;
 const EMPTY_INPUT: MatchInput = { left: false, right: false, jump: false, kick: false, power: false, big: false };
@@ -268,18 +268,12 @@ export class OriginalFootballEngine {
     if (this.mirror) player.style.transform = "scaleX(-1)";
     Object.defineProperty(window, this.callbackName, { configurable: true, value: (event: unknown, payload: unknown) => this.receive(event, payload) });
     this.container.appendChild(player);
-    this.api = player.ruffle(1);
-    const bridgeReady = new Promise<void>((resolve, reject) => {
-      this.bridgeResolve = resolve;
-      this.bridgeReject = reject;
-      this.bridgeTimeout = window.setTimeout(() => reject(new Error("El juego original no ha iniciado el enlace con la temporada.")), this.runtimeOptions.bootTimeoutMs ?? 45_000);
-    });
-    // Observe the handshake immediately, including when the SWF fetch fails first.
-    void bridgeReady.catch(() => {});
+    const api = player.ruffle(1);
+    this.api = api;
     const url = new URL(this.runtimeOptions.swfUrl ?? DEFAULT_SWF, window.location.href);
     if (url.origin !== window.location.origin) throw new Error("El juego original debe cargarse desde este sitio.");
     const origin = window.location.origin;
-    await this.api.load({
+    const config: RuffleLoadOptions = {
       url: url.href,
       parameters: { raiCallback: this.callbackName, raiBridgeVersion: "1" },
       publicPath: RUNTIME_ROOT,
@@ -295,18 +289,28 @@ export class OriginalFootballEngine {
       compatibilityRules: false, polyfills: false, contextMenu: "off", menu: false,
       showSwfDownload: false, splashScreen: false, scale: "showAll", forceScale: true,
       letterbox: "on", frameRate: null,
+    };
+    // Ruffle can resolve load() before the SWF arrives, or leave it pending.
+    // Only the native pitch acknowledgement makes the match playable.
+    await new Promise<void>((resolve, reject) => {
+      this.bridgeResolve = resolve;
+      this.bridgeReject = reject;
+      this.armBootTimeout(this.runtimeOptions.bootTimeoutMs ?? 45_000);
+      void api.load(config).catch(reject);
     });
-    // With the movie loaded the handshake takes a couple of seconds. If the SWF stalls
-    // (Ruffle aborts its script) fail sooner, so the match can be booted again.
-    if (this.bridgeResolve && !this.disposed) {
-      const reject = this.bridgeReject;
-      if (this.bridgeTimeout !== null) window.clearTimeout(this.bridgeTimeout);
-      this.bridgeTimeout = window.setTimeout(() => reject?.(new Error("El juego original no ha iniciado el enlace con la temporada.")), LOADED_BOOT_TIMEOUT_MS);
-    }
-    await bridgeReady;
-    if (!this.disposed) {
-      this.runtimeOptions.onReady?.();
-    }
+    if (this.disposed || this.failed) return;
+    // ExternalInterface calls must wait until Ruffle releases its callback lock.
+    this.syncAudio();
+    if (this.paused) { api.callExternalInterface("raiPause", true); api.suspend(); }
+    else for (const side of ["home", "away"] as const) this.setInput({}, side);
+    this.runtimeOptions.onReady?.();
+  }
+
+  private armBootTimeout(ms: number): void {
+    if (this.bridgeTimeout !== null) window.clearTimeout(this.bridgeTimeout);
+    this.bridgeTimeout = window.setTimeout(() => {
+      this.bridgeReject?.(new Error("El juego original no ha iniciado el enlace con la temporada."));
+    }, ms);
   }
 
   private receive(event: unknown, payload: unknown): void {
@@ -314,6 +318,7 @@ export class OriginalFootballEngine {
     if (event === "ready") {
       if (this.started || this.bridgeQueued || !this.api) return;
       this.bridgeQueued = true;
+      if (this.runtimeOptions.bootTimeoutMs === undefined) this.armBootTimeout(LOADED_BOOT_TIMEOUT_MS);
       // Let the AS3 ExternalInterface.call stack return before invoking AS3 again.
       queueMicrotask(() => this.startBridge());
       return;
@@ -324,9 +329,6 @@ export class OriginalFootballEngine {
     if (event === "started") {
       if (this.gameReady || data.bridgeVersion !== 1 || data.frame !== 23 || data.width !== 800 || data.height !== 480 || finite(data.timeLeft, 0) <= 0) return;
       this.gameReady = true;
-      this.syncAudio();
-      if (this.paused) { this.api?.callExternalInterface("raiPause", true); this.api?.suspend(); }
-      else for (const side of ["home", "away"] as const) this.setInput({}, side);
       if (this.bridgeTimeout !== null) window.clearTimeout(this.bridgeTimeout);
       this.bridgeResolve?.();
       this.bridgeResolve = null;
@@ -351,8 +353,11 @@ export class OriginalFootballEngine {
     } else if (event === "finish" && !this.finished) {
       if (!validScore(data.homeGoals) || !validScore(data.awayGoals)) return;
       this.finished = true;
-      this.clearInput();
-      this.api?.suspend();
+      queueMicrotask(() => {
+        if (this.disposed) return;
+        this.clearInput();
+        this.api?.suspend();
+      });
       const result: MatchResult = { homeGoals: score(data.homeGoals), awayGoals: score(data.awayGoals) };
       this.publish({ ...this.snapshot, ...result, phase: "finished", timeLeft: 0, announcement: "FINAL DEL PARTIDO" });
       this.options.onFinish(result);
@@ -464,7 +469,7 @@ export class OriginalFootballEngine {
     const error = value instanceof Error ? value : new Error(String(value));
     if (this.bridgeTimeout !== null) window.clearTimeout(this.bridgeTimeout);
     this.bridgeReject?.(error);
-    this.api?.suspend();
+    queueMicrotask(() => this.api?.suspend());
     this.publish({ ...this.snapshot, paused: true, announcement: error.message });
     this.runtimeOptions.onError?.(error);
   }

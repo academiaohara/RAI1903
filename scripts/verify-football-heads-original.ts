@@ -45,11 +45,14 @@ class FakeApi {
   }
   resolveLoad(): void { this.loadResolve?.(); }
   callExternalInterface(name: string, ...args: unknown[]): void {
-    if (name === "raiStart") assert.equal(this.insideCallback, false, "Startup must wait until the AS3 ready callback returns");
+    assert.equal(this.insideCallback, false, "Calling Ruffle from its own callback locks the player");
     this.calls.push({ name, args });
     if (name === "raiStart" && environment.autoStarted) queueMicrotask(() => this.emit("started", { bridgeVersion: 1, frame: 23, width: 800, height: 480, timeLeft: (args[0] as OriginalMatchDto).duration }));
   }
-  suspend(): void { this.calls.push({ name: "suspend", args: [] }); }
+  suspend(): void {
+    assert.equal(this.insideCallback, false, "Suspension must wait until the current Ruffle callback returns");
+    this.calls.push({ name: "suspend", args: [] });
+  }
   resume(): void { this.calls.push({ name: "resume", args: [] }); }
   requestFullscreen(): void { this.calls.push({ name: "fullscreen", args: [] }); }
   emit(event: string, payload: unknown): void {
@@ -229,6 +232,34 @@ async function verifyBridgeTimeout(): Promise<void> {
   retry.engine.dispose();
 }
 
+async function verifyPendingPlayerLoad(): Promise<void> {
+  environment.deferLoad = true;
+  environment.emitReady = false;
+  const hanging = fixture({}, { bootTimeoutMs: 10 });
+  await flush();
+  const stalled = environment.players.at(-1)!;
+  for (const callback of [...timers.values()]) callback();
+  await flush();
+  assert.equal(hanging.errors.length, 1, "A pending Ruffle load must not prevent a timed-out match from retrying");
+  await assert.rejects(hanging.engine.ready, /enlace/);
+  stalled.api.resolveLoad();
+  stalled.api.emit("ready", {});
+  await flush();
+  assert.equal(hanging.readyCount(), 0);
+  hanging.engine.dispose();
+
+  environment.emitReady = true;
+  const live = fixture();
+  await flush();
+  await flush();
+  assert.equal(live.readyCount(), 1, "An acknowledged match can play even if load() has not returned yet");
+  environment.players.at(-1)!.api.resolveLoad();
+  await flush();
+  assert.equal(timers.size, 0, "Finishing load after startup cannot arm another timeout");
+  live.engine.dispose();
+  environment.deferLoad = false;
+}
+
 async function verifyNativeGameAcknowledgement(): Promise<void> {
   environment.autoStarted = false;
   const match = fixture();
@@ -295,6 +326,8 @@ async function verifyProtocolMappingAndResults(): Promise<void> {
   player.api.emit("finish", { homeGoals: 2, awayGoals: 7 });
   player.api.emit("finish", { homeGoals: 3, awayGoals: 8 });
   assert.deepEqual(match.results, [{ homeGoals: 2, awayGoals: 7 }], "A valid finish is delivered exactly once");
+  await flush();
+  assert.equal(player.api.calls.filter(call => call.name === "suspend").length, 1);
   match.engine.dispose();
   const versus = fixture({ mode: "versus", controlledSide: "home" });
   await versus.engine.ready;
@@ -314,6 +347,7 @@ async function main(): Promise<void> {
     await verifyRuntimeRetryAndQueuedState();
     await verifyPauseAndDisposal();
     await verifyBridgeTimeout();
+    await verifyPendingPlayerLoad();
     await verifyNativeGameAcknowledgement();
     await verifyProtocolMappingAndResults();
     assert.equal(timers.size, 0, "All loading timers are cleaned up");

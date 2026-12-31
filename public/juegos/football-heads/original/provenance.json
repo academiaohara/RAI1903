@@ -1,7 +1,7 @@
 {
   "source": "User-supplied 3992.swf",
   "sourceSha256": "219ee4496843d45e7cf624a9187f3bda8c3e465fd1db4cb49cd6f24a1a0ec48d",
-  "outputSha256": "5f376bdf5606768aa2ab553d81d60c4eef64eece81cbbb3022178e6948364863",
+  "outputSha256": "a0c735f03173c06445157b0bbea516746a32098db09610ed0275ba1b04450de2",
   "stage": {
     "fps": 30,
     "width": 800,
@@ -10,6 +10,6 @@
   "compiler": "JPEXS FFDec 26.5.0",
   "runtime": "Ruffle 0.8.0",
   "bridgeVersion": 1,
-  "buildBaselineSha256": "6a2e09022c87a9a800d328a50ba9192d242c9ca2f4d87ecf50ff7ecfcb9558e6",
-  "buildNote": "Golden-goal pickup guard and native golden ball tint. Replaced only spawnPU and raiApplyRound on the validated build. The native timeline and Box2D passed conservation checks."
+  "buildBaselineSha256": "e01319156a58860d54bc33a3548cae3d5b90ed0ad57fa06131c491f58842fb69",
+  "buildNote": "Only frame1, onFrame and raiFlushPendingProps changed. Wait for the full timeline before entering the match and for the pitch clips before spawning obstacles. Native timeline assets and Box2D passed conservation checks."
 }

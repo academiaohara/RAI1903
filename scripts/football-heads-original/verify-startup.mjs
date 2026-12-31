@@ -15,6 +15,21 @@ function bodyOf(name) {
 }
 
 const events = [];
+const clips = [{}, null];
+let spawns = 0;
+const pitch = {
+  raiPropsPending: true, frameName: 'game',
+  blueprints: { numChildren: clips.length, getChildAt: i => clips[i], spawnProps() { spawns++; } },
+};
+const flushProps = () => vm.runInNewContext(`(function() { ${bodyOf('raiFlushPendingProps')} })()`, pitch);
+flushProps();
+assert.equal(pitch.raiPropsPending, true, 'An unfinished pitch must be retried on the next frame');
+assert.equal(spawns, 0, 'No obstacles may spawn before all clips exist');
+clips[1] = {};
+flushProps();
+flushProps();
+assert.equal(spawns, 1, 'A complete pitch must spawn obstacles only once');
+
 const context = {
   config: { home: { shortName: 'AVI', levels: {} }, away: { shortName: 'LUG', levels: {} }, duration: 60, controlledSide: 'home', arenaLevel: 7 },
   raiConfig: null, raiDisposed: false, raiFinished: false, raiPeriod: '', raiDuration: 0, raiExtraDuration: 0,

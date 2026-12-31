@@ -144,8 +144,13 @@
       private function raiFlushPendingProps() : void
       {
          if(!raiPropsPending || frameName != "game" || blueprints == null) return;
+         // initLevel already selected the pitch. Ruffle can report its child
+         // count one tick before the actual clips exist. Spawn them together.
+         for(var i:int = 0; i < blueprints.numChildren; ++i)
+         {
+            if(!blueprints.getChildAt(i)) return;
+         }
          raiPropsPending = false;
-         blueprints.gotoAndStop(PITCH_levelNum + 1);
          blueprints.spawnProps();
       }
 
