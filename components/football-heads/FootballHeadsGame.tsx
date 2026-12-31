@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import NextImage from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUp, Check, Coins, Flame, Gamepad2, Maximize2, Medal, Music, Pause, Play, RotateCcw, Shield, Smartphone, Target, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Coins, Flame, Gamepad2, Maximize2, Medal, Music, Pause, Play, RotateCcw, Shield, Smartphone, Target, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
 import { ACHIEVEMENTS, EMPTY_ACHIEVEMENTS, achievementName, careerAchievements, loadAchievements, matchAchievements, saveAchievements, unlock, type AchievementId, type AchievementState } from "@/lib/football-heads/achievements";
 import { FOOTBALL_HEADS_ART, headArtFor } from "@/lib/football-heads/art-manifest";
 import { ORIGINAL_ARENA_LAYOUTS as ARENA_LAYOUTS, originalArenaLayout as arenaLayout, randomOriginalArena as randomArena } from "@/lib/football-heads/original-arenas";
@@ -15,7 +15,7 @@ import { cupTheme } from "@/lib/football-heads/competition-theme";
 import { createDivisionPreview, type PreviewDivision } from "@/lib/football-heads/division-preview";
 import { EUROPEAN_CLUBS, EUROPEAN_COMPETITIONS, isEuropeanCompetition } from "@/lib/football-heads/europe";
 import { OriginalFootballEngine } from "@/lib/football-heads/original-runtime";
-import { HeldMatchInputs } from "@/lib/football-heads/input";
+import { HeldMatchInputs, joystickAxis } from "@/lib/football-heads/input";
 import { DEMO_SEASON, HEAD_CLUBS, ALL_HEAD_CLUBS, ITEM_LABELS, UPGRADE_LABELS, buyItem, buyUpgrade, completeFixture, consumeItems, createCareer, getNextFixture, getStandings, isPlayerSuspended, nextSeason, parseCareer, playerCondition, selectCareerPlayer, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, getCareerClubs, isCupFixture, type Career, type CareerEventLog, type CareerFixture } from "@/lib/football-heads/season";
 import type { ArenaId, EffectId, HeadClub, ItemId, MatchArt, MatchEvent, MatchInput, MatchOptions, MatchResult, MatchSnapshot, RuleSet, Side, UpgradeId } from "@/lib/football-heads/types";
 import { AchievementsPanel } from "./AchievementsPanel";
@@ -44,12 +44,27 @@ const fullscreenAvailable = () => document.fullscreenEnabled === true;
 const fullscreenActive = () => document.fullscreenElement !== null;
 const serverFullscreen = () => false;
 
-function KickBallIcon({ size = 24 }: { size?: number }) {
+function ShotIcon() {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="13.5" cy="12" r="7.5" />
-      <polygon points="13.5,8.5 16.5,10.7 15.4,14.2 11.6,14.2 10.5,10.7" fill="currentColor" stroke="none" />
-      <path d="M2.5 9.5h3.5M1.5 12.5h4M3 15.5h3" />
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" shapeRendering="crispEdges">
+      <path fill="#ffb332" d="M3 9h15v3H3zM0 15h15v3H0zM4 21h13v3H4z" />
+      <path fill="#fff5bf" d="M6 9h11v2H6zM2 15h12v2H2zM7 21h9v2H7z" />
+      <path fill="#10182a" d="M16 5h8v1h3v2h2v3h2v10h-2v3h-2v2h-3v1h-8v-1h-3v-2h-2v-3H9V11h2V8h2V6h3z" />
+      <path fill="#f9fcff" d="M16 7h8v1h2v2h2v3h1v6h-1v3h-2v2h-2v1h-8v-1h-2v-2h-2v-3h-1v-6h1v-3h2V8h2z" />
+      <path fill="#aac4de" d="M26 10h2v3h1v6h-1v3h-2v2h-2v1h-8v-1h-2v-2h7v-1h3v-2h2z" />
+      <path fill="#10182a" d="M18 6h5v3h-5zM10 12h3v1h1v4h-4zm16 1h1v-1h3v5h-4zM13 21h2v-1h3v4h-4zm9-1h3v1h2l-1 3h-4z" />
+      <path fill="#10182a" d="M19 12h2v1h2v1h1v2h-1v3h-6v-3h-1v-2h1v-1h2z" />
+    </svg>
+  );
+}
+
+function JumpIcon() {
+  return (
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" shapeRendering="crispEdges">
+      <path fill="#0c162b" d="M14 2h4v3h3v3h3v3h3v3h3v5H21v6H11v-6H2v-5h3v-3h3V8h3V5h3z" />
+      <path fill="#76d4ff" d="M14 5h4v3h3v3h3v3h3v3h-8v6h-6v-6H5v-3h3v-3h3V8h3z" />
+      <path fill="#fff" d="M14 5h4v3h3v3h3v3h-6v7h-5v-7H8v-3h3V8h3z" />
+      <path fill="#76d4ff" d="M7 21h3v5H7zm15 0h3v5h-3zm-9 5h6v3h-6z" />
     </svg>
   );
 }
@@ -66,75 +81,58 @@ interface TouchControlsProps {
   onRelease: (source: string) => void;
 }
 
-function TouchMovePad({ side, playerLabel, canInput, onHold, onRelease }: { side: Side; playerLabel?: string; canInput: () => boolean; onHold: TouchControlsProps["onHold"]; onRelease: TouchControlsProps["onRelease"] }) {
-  const pointersRef = useRef<Map<number, "left" | "right">>(new Map());
-  const [active, setActive] = useState<{ left: boolean; right: boolean }>({ left: false, right: false });
+function TouchJoystick({ side, playerLabel, canInput, onHold, onRelease }: Pick<TouchControlsProps, "canInput" | "onHold" | "onRelease"> & { side: Side; playerLabel?: string }) {
+  const pointer = useRef<number | null>(null);
+  const direction = useRef<"left" | "right" | null>(null);
+  const [offset, setOffset] = useState(0);
+  const source = `joystick:${side}`;
 
-  const syncVisual = useCallback(() => {
-    let left = false;
-    let right = false;
-    for (const dir of pointersRef.current.values()) {
-      if (dir === "left") left = true;
-      else right = true;
-    }
-    setActive((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
-  }, []);
+  useEffect(() => () => {
+    if (pointer.current !== null) onRelease(source);
+  }, [source, onRelease]);
 
-  useEffect(() => {
-    const pointers = pointersRef.current;
-    return () => {
-      for (const pointerId of pointers.keys()) onRelease(`pad:${side}:${pointerId}`);
-      pointers.clear();
-    };
-  }, [onRelease, side]);
-
-  const directionFor = (event: PointerEvent<HTMLDivElement>): "left" | "right" => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return event.clientX < rect.left + rect.width / 2 ? "left" : "right";
+  const release = (id: number) => {
+    if (pointer.current !== id) return;
+    pointer.current = null;
+    direction.current = null;
+    setOffset(0);
+    onRelease(source);
   };
 
-  const releasePointer = (pointerId: number) => {
-    if (!pointersRef.current.delete(pointerId)) return;
-    onRelease(`pad:${side}:${pointerId}`);
-    syncVisual();
+  const slide = (event: PointerEvent<HTMLDivElement>) => {
+    if (pointer.current !== event.pointerId) return;
+    if (!canInput()) { release(event.pointerId); return; }
+    const { left, width } = event.currentTarget.getBoundingClientRect();
+    const axis = joystickAxis(event.clientX - left - width / 2, width);
+    setOffset(axis);
+    const next = axis === 0 ? null : axis < 0 ? "left" : "right";
+    if (direction.current === next) return;
+    direction.current = next;
+    if (next) onHold(source, side, next);
+    else onRelease(source);
   };
 
   return (
     <div
-      className={styles.touchMovePad}
+      className={styles.touchJoystick}
       role="group"
+      aria-roledescription="joystick"
       aria-label={playerLabel ? `${playerLabel}: mover izquierda o derecha` : "Mover izquierda o derecha"}
+      data-direction={offset < 0 ? "left" : offset > 0 ? "right" : "center"}
       onContextMenu={(event) => event.preventDefault()}
       onPointerDown={(event) => {
-        if (event.button !== 0 || !canInput()) return;
+        if (event.button !== 0 || pointer.current !== null || !canInput()) return;
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
-        const dir = directionFor(event);
-        pointersRef.current.set(event.pointerId, dir);
-        onHold(`pad:${side}:${event.pointerId}`, side, dir);
-        syncVisual();
+        pointer.current = event.pointerId;
+        slide(event);
       }}
-      onPointerMove={(event) => {
-        const previous = pointersRef.current.get(event.pointerId);
-        if (!previous) return;
-        if (!canInput()) { releasePointer(event.pointerId); return; }
-        const next = directionFor(event);
-        if (next === previous) return;
-        pointersRef.current.set(event.pointerId, next);
-        onHold(`pad:${side}:${event.pointerId}`, side, next);
-        syncVisual();
-      }}
-      onPointerUp={(event) => releasePointer(event.pointerId)}
-      onPointerCancel={(event) => releasePointer(event.pointerId)}
-      onLostPointerCapture={(event) => releasePointer(event.pointerId)}
+      onPointerMove={slide}
+      onPointerUp={(event) => release(event.pointerId)}
+      onPointerCancel={(event) => release(event.pointerId)}
+      onLostPointerCapture={(event) => release(event.pointerId)}
     >
-      <span className={styles.touchPadHalf} data-dir="left" data-pressed={active.left}>
-        <ArrowLeft aria-hidden="true" size={26} />
-      </span>
-      <span className={styles.touchPadDivider} aria-hidden="true" />
-      <span className={styles.touchPadHalf} data-dir="right" data-pressed={active.right}>
-        <ArrowRight aria-hidden="true" size={26} />
-      </span>
+      <span className={styles.stickThumb} aria-hidden="true" style={{ transform: `translateX(${offset * 44}%)` }} />
     </div>
   );
 }
@@ -143,7 +141,6 @@ function TouchActionButton({
   side,
   input,
   label,
-  shortLabel,
   playerLabel,
   badge,
   ready = false,
@@ -156,7 +153,6 @@ function TouchActionButton({
   side: Side;
   input: keyof MatchInput;
   label: string;
-  shortLabel: string;
   playerLabel?: string;
   badge?: string;
   ready?: boolean;
@@ -204,7 +200,6 @@ function TouchActionButton({
       onLostPointerCapture={release}
     >
       {icon}
-      <span>{shortLabel}</span>
       {badge && <em className={styles.touchBadge}>{badge}</em>}
     </button>
   );
@@ -222,12 +217,12 @@ function TouchMatchControls({ mode, controlledSide, rules, bigLeft, homePower, a
           return (
             <div key={side} className={styles.touchVersus} role="group" aria-label={`Jugador ${index + 1}`}>
               <span className={styles.touchPlayerTag} aria-hidden="true">{tag}</span>
-              <TouchMovePad side={side} playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} />
+              <TouchJoystick side={side} playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} />
               <div className={styles.touchVersusActions}>
-                <TouchActionButton side={side} input="jump" label="Saltar" shortLabel="Saltar" playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<ArrowUp aria-hidden="true" size={22} />} />
-                <TouchActionButton side={side} input="kick" label="Chutar" shortLabel="Chutar" playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<KickBallIcon size={22} />} />
+                <TouchActionButton side={side} input="jump" label="Saltar" playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<JumpIcon />} />
+                <TouchActionButton side={side} input="kick" label="Chutar" playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<ShotIcon />} />
                 {rules === "extended" && (
-                  <TouchActionButton side={side} input="power" label="Supertiro" shortLabel="Súper" playerLabel={tag} badge={ready ? "!" : `${percent}%`} ready={ready} dimmed={!ready} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Zap aria-hidden="true" size={18} />} />
+                  <TouchActionButton side={side} input="power" label="Supertiro" playerLabel={tag} badge={ready ? "!" : `${percent}%`} ready={ready} dimmed={!ready} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Zap aria-hidden="true" size={18} />} />
                 )}
               </div>
             </div>
@@ -240,27 +235,22 @@ function TouchMatchControls({ mode, controlledSide, rules, bigLeft, homePower, a
   const charge = controlledSide === "home" ? homePower : awayPower;
   const percent = Math.min(100, Math.floor(Math.max(0, charge) * 100));
   const superReady = charge >= 1;
-  const hasExtras = bigLeft > 0 || rules === "extended";
 
   return (
     <div className={styles.touchControls} aria-label="Controles táctiles" role="group">
       <div className={styles.touchLeftCluster}>
-        <TouchMovePad side={controlledSide} canInput={canInput} onHold={onHold} onRelease={onRelease} />
+        {bigLeft > 0 && (
+          <TouchActionButton side={controlledSide} input="big" label={`Cabezón (${bigLeft})`} badge={`×${bigLeft}`} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Flame aria-hidden="true" size={18} />} />
+        )}
+        <TouchJoystick side={controlledSide} canInput={canInput} onHold={onHold} onRelease={onRelease} />
       </div>
       <div className={styles.touchRightCluster}>
-        {hasExtras && (
-          <div className={styles.touchExtrasRow}>
-            {bigLeft > 0 && (
-              <TouchActionButton side={controlledSide} input="big" label={`Cabezón (${bigLeft})`} shortLabel="Cabezón" badge={`×${bigLeft}`} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Flame aria-hidden="true" size={18} />} />
-            )}
-            {rules === "extended" && (
-              <TouchActionButton side={controlledSide} input="power" label="Supertiro" shortLabel="Súper" badge={superReady ? "LISTO" : `${percent}%`} ready={superReady} dimmed={!superReady} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Zap aria-hidden="true" size={18} />} />
-            )}
-          </div>
+        {rules === "extended" && (
+          <TouchActionButton side={controlledSide} input="power" label="Supertiro" badge={superReady ? "!" : `${percent}%`} ready={superReady} dimmed={!superReady} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Zap aria-hidden="true" size={18} />} />
         )}
         <div className={styles.touchMainRow}>
-          <TouchActionButton side={controlledSide} input="jump" label="Saltar" shortLabel="Saltar" canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<ArrowUp aria-hidden="true" size={26} />} />
-          <TouchActionButton side={controlledSide} input="kick" label="Chutar" shortLabel="Chutar" canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<KickBallIcon size={26} />} />
+          <TouchActionButton side={controlledSide} input="jump" label="Saltar" canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<JumpIcon />} />
+          <TouchActionButton side={controlledSide} input="kick" label="Chutar" canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<ShotIcon />} />
         </div>
       </div>
     </div>
@@ -1086,13 +1076,13 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               </div>
             </div>
             <div className={styles.helpGrid}>
-              <article data-help-group="controls"><Gamepad2 /><h3>Domina el campo</h3><p>En móvil, desliza el pulgar izquierdo en el pad para correr y usa los botones de la derecha para saltar y chutar (y pausa arriba). Con teclado: flechas, espacio y P.</p></article>
+              <article data-help-group="controls"><Gamepad2 /><h3>Domina el campo</h3><p>Desliza el joystick para correr y suéltalo para parar. A la derecha, pulsa la flecha para saltar y el balón para chutar. Con teclado usa las flechas, espacio y P.</p></article>
               <article data-help-group="season"><Zap /><h3>Los 18 objetos originales</h3><p>Golpéalos con el balón para activarlos. El último en tocar recibe el efecto: verde ventaja, rojo penalización y amarillo cambia el partido para ambos.</p></article>
               <article data-help-group="controls"><Target /><h3>Un campo diferente</h3><p>La ruleta sortea el escenario antes de cada partido. Cabezas, botas, postes y obstáculos desvían el balón: calcula tu salto y busca el rebote.</p></article>
               <article data-help-group="controls"><Users /><h3>Amistoso y 2 jugadores</h3><p>Juega contra la CPU o un amigo en el mismo dispositivo (cada uno con sus botones táctiles en móvil, o A D W Espacio / flechas en teclado). No cuenta para liga.</p></article>
               <article data-help-group="season"><Coins /><h3>Entrena, rota y vigila tarjetas</h3><p>Solo gana monedas quien juega. Cada jugador tiene cartera, mejoras, tarjetas y estados: 5 amarillas, 2 en un partido o 1 roja acarrean sanción.</p></article>
               <article data-help-group="season"><Trophy /><h3>Liga, Copa, Supercopa y Playoff</h3><p>Sube desde Primera Federación (2 grupos) a Segunda (22 clubes) y lucha por Primera, Copa del Rey a partido único, Supercopa y competiciones europeas.</p></article>
-              <article data-help-group="controls"><Flame /><h3>Cómo usar el supertiro</h3><p>En Arcade ampliado llena la barra tocando el balón. Cuando marque LISTO, acércalo delante y pulsa Súper (o C/Shift) para lanzar tu tiro especial.</p></article>
+              <article data-help-group="controls"><Flame /><h3>Cómo usar el supertiro</h3><p>En Arcade ampliado llena la barra tocando el balón. Cuando marque LISTO, acércalo delante y pulsa el rayo (o C/Shift) para lanzar tu tiro especial.</p></article>
               <article data-help-group="season"><Shield /><h3>Tu campeonato</h3><p>La carrera se juega a 60 s en clásico con dificultad automática según división y rival. En eliminatorias hay prórroga y gol de oro si se mantiene el empate.</p></article>
             </div>
             <div className={styles.objectLegend}>

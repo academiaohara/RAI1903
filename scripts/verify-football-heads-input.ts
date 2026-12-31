@@ -1,7 +1,26 @@
 import assert from "node:assert/strict";
-import { HeldMatchInputs } from "@/lib/football-heads/input";
+import { HeldMatchInputs, joystickAxis } from "@/lib/football-heads/input";
+
+for (const size of [60, 76, 90]) {
+  assert.equal(joystickAxis(0, size), 0);
+  assert.equal(joystickAxis(-4, size), 0, "Resting a thumb should not send movement");
+  assert.ok(joystickAxis(10, size) > 0);
+  assert.ok(joystickAxis(-10, size) < 0);
+  assert.equal(joystickAxis(size, size), 1);
+  assert.equal(joystickAxis(-size, size), -1);
+}
+assert.equal(joystickAxis(2, 0), 0);
 
 const held = new HeldMatchInputs();
+held.hold("joystick:home", "home", "left");
+held.hold("touch:2", "home", "kick");
+held.hold("joystick:home", "home", "right");
+assert.equal(held.snapshot("home").left, false, "Reversing the stick releases the previous direction");
+assert.equal(held.snapshot("home").right, true);
+held.release("joystick:home");
+assert.equal(held.snapshot("home").right, false);
+assert.equal(held.snapshot("home").kick, true, "Returning to neutral must preserve a simultaneous shot");
+held.clear();
 held.hold("key:KeyB", "home", "big");
 assert.equal(held.snapshot("home").big, true, "B must publish the held consumable action");
 held.release("key:KeyB");

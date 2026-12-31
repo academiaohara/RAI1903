@@ -1,5 +1,11 @@
 import type { MatchInput, Side } from "./types";
 
+/** Horizontal thumb travel, with a neutral centre and a hard stop at the rim. */
+export function joystickAxis(distance: number, diameter: number): number {
+  if (diameter <= 0 || Math.abs(distance) <= diameter * 0.09) return 0;
+  return Math.max(-1, Math.min(1, distance / (diameter * 0.23)));
+}
+
 /** Sources stay separate until the UI publishes a complete input to the engine. */
 export class HeldMatchInputs {
   private readonly sources = new Map<string, { side: Side; input: keyof MatchInput }>();
