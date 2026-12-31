@@ -44,7 +44,7 @@ export function MainMenu({ club, player, opponent, seasonLine, season, achieveme
           <button type="button" className={styles.button} onClick={() => onSelect("trophies")}><Trophy size={20} /><span><strong>Vitrina de trofeos</strong></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("help")}><BookOpen size={20} /><span><strong>Cómo se juega</strong><small>Controles y objetos</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("achievements")}><Medal size={20} /><span><strong>Logros</strong><small>{achievements.done} de {achievements.total}</small></span></button>
-          <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>Contra la CPU o en el mismo teclado</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>Contra la CPU o un amigo</small></span></button>
         </nav>
         <p className={styles.keys}><kbd>←</kbd><kbd>→</kbd> moverse · <kbd>↑</kbd> saltar · <kbd>Espacio</kbd> chutar · <kbd>B</kbd> cabezón · <kbd>P</kbd> pausa</p>
       </div>

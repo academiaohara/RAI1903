@@ -667,7 +667,7 @@ export function InlineEditingToolbar() {
           }}
         />
       )}
-      <div className="fixed bottom-0 left-0 right-0 z-[80] flex flex-col items-stretch gap-2 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:bottom-4 sm:left-auto sm:right-4 sm:w-auto sm:max-w-[calc(100vw-2rem)] sm:items-end sm:px-0 sm:pb-0 sm:pt-0">
+      <div data-inline-editor-toolbar className="fixed bottom-0 left-0 right-0 z-[80] flex flex-col items-stretch gap-2 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:bottom-4 sm:left-auto sm:right-4 sm:w-auto sm:max-w-[calc(100vw-2rem)] sm:items-end sm:px-0 sm:pb-0 sm:pt-0">
         {editMode && !toolbarCollapsed && (
           <div
             className={`rounded-2xl border bg-white/95 p-2.5 text-xs font-bold shadow-xl backdrop-blur sm:max-w-xs ${

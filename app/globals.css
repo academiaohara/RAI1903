@@ -1615,6 +1615,29 @@ a {
   background-size: 40px 40px;
 }
 
+@media (pointer: coarse) and (max-width: 1000px) {
+  body:has([data-rai-heads-page]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .athletic-shell:has([data-rai-heads-page]) > header,
+  body:has([data-rai-heads-page]) [data-inline-editor-toolbar],
+  .athletic-shell > main:has([data-rai-heads-page]) > :not([data-rai-heads-page], :has([data-rai-heads-page])),
+  .athletic-shell > main :has(> [data-rai-heads-page]) > :not([data-rai-heads-page]) {
+    display: none;
+  }
+  .athletic-shell > main:has([data-rai-heads-page]) {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  [data-rai-heads-page] {
+    width: 100%;
+    height: 100dvh;
+    background: #101114;
+  }
+}
+
 .card-shine {
   position: relative;
   overflow: hidden;

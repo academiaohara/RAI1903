@@ -30,6 +30,18 @@
 .keys{margin:4px 0 0;padding:7px 12px;border:1px solid #83878e63;border-radius:6px;background:#090a0ce6;font-size:10px;color:#c7cbd2;text-align:center;line-height:2}
 .keys kbd{display:inline-block;min-width:18px;padding:1px 6px;margin:0 1px;border:1px solid #969ba3;border-radius:4px;background:linear-gradient(#34363b,#151619);color:#fff;font:900 10px Arial,Helvetica,sans-serif;box-shadow:0 2px 0 #030405}
 
+@media (pointer: coarse) and (max-width: 1000px) and (orientation: landscape) {
+  .menu .center { width: min(650px, 100%); }
+  .menu .logo { width: min(330px, 65%); }
+  .menu .logo > img { max-height: min(88px, 22dvh); }
+  .menu .buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu .button { min-height: 44px; padding: 5px 9px; gap: 7px; }
+  .menu .button strong { font-size: clamp(12px, 2.2vw, 16px); }
+  .menu .button small { font-size: 9px; }
+  .menu .primary { grid-column: span 2; }
+  .menu .keys { display: none; }
+}
+
 /* Small broadcast tags replace the brightly coloured arcade stickers. */
 .sticker{position:absolute;z-index:3;pointer-events:none;display:grid;place-items:center;width:150px;min-height:52px;padding:11px 14px;border:2px solid #969ba3;border-bottom:4px solid var(--red);border-radius:6px;text-align:center;font-size:12px;font-weight:950;line-height:1.2;letter-spacing:.5px;color:#fff;background:linear-gradient(#292a2e,#08090a);box-shadow:0 5px 15px #0006;text-transform:uppercase}
 .stickerLeft{left:3%;top:142px}

@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import NextImage from "next/image";
-import { ArrowLeft, ArrowRight, Check, Coins, Flame, Gamepad2, Maximize2, Medal, Music, Pause, Play, RotateCcw, Shield, Target, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Check, Coins, Flame, Gamepad2, Maximize2, Medal, Music, Pause, Play, RotateCcw, Shield, Smartphone, Target, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
 import { ACHIEVEMENTS, EMPTY_ACHIEVEMENTS, achievementName, careerAchievements, loadAchievements, matchAchievements, saveAchievements, unlock, type AchievementId, type AchievementState } from "@/lib/football-heads/achievements";
 import { FOOTBALL_HEADS_ART, headArtFor } from "@/lib/football-heads/art-manifest";
 import { ORIGINAL_ARENA_LAYOUTS as ARENA_LAYOUTS, originalArenaLayout as arenaLayout, randomOriginalArena as randomArena } from "@/lib/football-heads/original-arenas";
@@ -33,6 +33,23 @@ import styles from "./football-heads.module.css";
 
 const SAVE_KEY = `rai-football-heads-demo-${DEMO_SEASON}-v1`;
 const SETTINGS_KEY = "rai-football-heads-settings-v1";
+const MOBILE_GAME = "(pointer: coarse) and (max-width: 1000px)";
+const ROTATE_TO_PLAY = `${MOBILE_GAME} and (orientation: portrait)`;
+const watchFullscreen = (callback: () => void) => {
+  document.addEventListener("fullscreenchange", callback);
+  return () => document.removeEventListener("fullscreenchange", callback);
+};
+const fullscreenAvailable = () => document.fullscreenEnabled === true;
+const fullscreenActive = () => document.fullscreenElement !== null;
+const serverFullscreen = () => false;
+const TOUCH_ACTIONS = {
+  left: { label: "Izquierda", Icon: ArrowLeft },
+  right: { label: "Derecha", Icon: ArrowRight },
+  jump: { label: "Saltar", Icon: ArrowUp },
+  kick: { label: "Chutar", Icon: Target },
+  power: { label: "Supertiro", Icon: Zap },
+  big: { label: "Cabezón", Icon: Flame },
+} satisfies Record<keyof MatchInput, { label: string; Icon: typeof ArrowLeft }>;
 type Difficulty = "easy" | "normal" | "hard";
 const DIFFICULTIES: { id: Difficulty; name: string; skill: number }[] = [
   { id: "easy", name: "Fácil", skill: 0.25 },
@@ -243,6 +260,9 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   const canvasRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<OriginalFootballEngine | null>(null);
   const gameRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const canFullscreen = useSyncExternalStore(watchFullscreen, fullscreenAvailable, serverFullscreen);
+  const isFullscreen = useSyncExternalStore(watchFullscreen, fullscreenActive, serverFullscreen);
   const pausedRef = useRef(false);
   const heldInputsRef = useRef(new HeldMatchInputs());
   const syncInputRef = useRef<() => void>(() => {});
@@ -324,6 +344,27 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     });
   }, []);
 
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        const mobile = window.matchMedia(MOBILE_GAME).matches;
+        const target = mobile ? rootRef.current : gameRef.current;
+        if (!target?.requestFullscreen) return;
+        await target.requestFullscreen({ navigationUI: "hide" });
+        if (mobile && document.fullscreenElement === target) {
+          const orientation = window.screen.orientation as (ScreenOrientation & { lock?: (orientation: "landscape") => Promise<void> }) | undefined;
+          await orientation?.lock?.("landscape").catch(() => undefined);
+        }
+      }
+    } catch {
+      setToast("La pantalla completa no está disponible.");
+    } finally {
+      focusLiveCanvas();
+    }
+  }
+
   useEffect(() => {
     if (!achievementToast.length) return;
     const timeout = window.setTimeout(() => setAchievementToast((current) => current.slice(1)), 3200);
@@ -341,6 +382,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     const previous = setupReturnFocusRef.current;
     setupCardRef.current?.querySelector<HTMLElement>("[data-team-selector-focus]")?.focus();
     const trap = (event: KeyboardEvent) => {
+      if (window.matchMedia(ROTATE_TO_PLAY).matches) return;
       if (event.key === "Escape") { event.preventDefault(); setSetup(false); return; }
       if (event.key !== "Tab") return;
       const controls = setupCardRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), select, [href], [tabindex="0"]');
@@ -408,7 +450,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     engine.setMusicEnabled(!musicMutedRef.current);
     engineRef.current = engine;
     pausedRef.current = false;
-    gameRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (!window.matchMedia(MOBILE_GAME).matches) gameRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
     const keys = session.options.mode === "versus" ? VERSUS_KEYS : SOLO_KEYS;
     const syncInput = () => {
       if (session.options.mode === "versus") { engine.setInput(held.snapshot("home"), "home"); engine.setInput(held.snapshot("away"), "away"); }
@@ -428,17 +470,22 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     const keyup = (event: KeyboardEvent) => { if (keys[event.code]) { event.stopPropagation(); held.release(`key:${event.code}`); syncInput(); } };
     const blur = () => { held.clear(); syncInput(); engine.setPaused(true); };
     const visibility = () => { if (document.hidden) blur(); };
+    const portrait = window.matchMedia(ROTATE_TO_PLAY);
+    const pauseOnRotation = () => { if (portrait.matches && !finished) blur(); };
     // Capture before Ruffle's own listeners: the bridge sends the mapped keys once.
     window.addEventListener("keydown", keydown, true);
     window.addEventListener("keyup", keyup, true);
     window.addEventListener("blur", blur);
     document.addEventListener("visibilitychange", visibility);
+    portrait.addEventListener("change", pauseOnRotation);
+    pauseOnRotation();
     engine.focus();
     return () => {
       window.removeEventListener("keydown", keydown, true);
       window.removeEventListener("keyup", keyup, true);
       window.removeEventListener("blur", blur);
       document.removeEventListener("visibilitychange", visibility);
+      portrait.removeEventListener("change", pauseOnRotation);
       sound?.stopCrowd();
       sound?.stopMusic();
       held.clear();
@@ -596,8 +643,35 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     if (next !== career) { commit(next); setToast(`${ITEM_LABELS[id]} al vestuario`); }
   }
 
+  function touchControl(side: Side, input: keyof MatchInput, playerLabel?: string) {
+    const { label, Icon } = TOUCH_ACTIONS[input];
+    const release = (event: PointerEvent<HTMLButtonElement>) => {
+      heldInputsRef.current.release(`touch:${event.pointerId}`);
+      syncInputRef.current();
+    };
+    return (
+      <button key={input} type="button" className={styles.touchButton} aria-label={playerLabel ? `${playerLabel}: ${label}` : label}
+        onPointerDown={(event) => {
+          if (event.button !== 0 || pausedRef.current || quitPromptRef.current) return;
+          event.preventDefault();
+          event.currentTarget.setPointerCapture(event.pointerId);
+          heldInputsRef.current.hold(`touch:${event.pointerId}`, side, input);
+          syncInputRef.current();
+        }}
+        onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
+        <Icon aria-hidden="true" size={20} /><span>{label}</span>
+      </button>
+    );
+  }
+
+  const fullscreenLabel = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
+
   return (
-    <div data-division={displayTier} data-competition={displayCompetition} style={themeStyle} className={`${styles.root} ${styles.rootArcade} ${session ? styles.rootMatch : tab === "menu" ? styles.rootMenu : tab === "locker" ? styles.rootHub : ""}`}>
+    <div ref={rootRef} data-division={displayTier} data-competition={displayCompetition} style={themeStyle} className={`${styles.root} ${styles.rootArcade} ${session ? styles.rootMatch : tab === "menu" ? styles.rootMenu : tab === "locker" ? styles.rootHub : ""}`}>
+      {!session && <nav className={styles.mobileBar} aria-label="RAI Heads en móvil" inert={setup || undefined}>
+        <Link href="/juegos"><ArrowLeft size={17} /> Juegos</Link>
+        {canFullscreen && <button type="button" onClick={toggleFullscreen}><Maximize2 size={17} /> {fullscreenLabel}</button>}
+      </nav>}
       {!session && <StadiumBackdrop homeColor={club.colors[0]} awayColor={opponent?.colors[0]} />}
       {previewDivision && !session && <aside className={styles.previewBanner}>
         <div><strong>PRUEBA · {club.shortName} en {DIVISIONS[careerTier].name}</strong><span>Tu temporada guardada se conserva. Esta prueba se reinicia al recargar.</span></div>
@@ -623,7 +697,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             <button type="button" className={styles.iconButton} disabled={fieldReveal || runtimeStatus !== "ready" || quitPrompt || Boolean(result)} aria-label={snapshot.paused ? "Reanudar partido" : "Pausar partido"} onClick={() => { if (!fieldReveal && !quitPrompt && !result) { engineRef.current?.setPaused(!pausedRef.current); focusLiveCanvas(); } }}>{snapshot.paused ? <Play size={20} /> : <Pause size={20} />}</button>
             <button type="button" className={`${styles.iconButton} ${musicMuted ? styles.iconOff : ""}`} aria-label={musicMuted ? "Activar música" : "Silenciar música"} aria-pressed={!musicMuted} onClick={toggleMusic}><Music size={17} /></button>
             <button type="button" className={styles.iconButton} aria-label={muted ? "Activar sonido" : "Silenciar"} aria-pressed={muted} onClick={toggleMute}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
-            <button type="button" className={`${styles.iconButton} ${styles.fullscreen}`} aria-label="Pantalla completa" onClick={() => { const transition = document.fullscreenElement ? document.exitFullscreen() : gameRef.current?.requestFullscreen(); void transition?.catch(() => setToast("Este navegador no admite pantalla completa.")).finally(focusLiveCanvas); }}><Maximize2 size={18} /></button>
+            {canFullscreen && <button type="button" className={`${styles.iconButton} ${styles.fullscreen}`} aria-label={fullscreenLabel} onClick={toggleFullscreen}><Maximize2 size={18} /></button>}
           </div>
           <div className={styles.canvasWrap}>
             <div className={styles.pitchStage}>
@@ -684,6 +758,23 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               </div>}
             </div>}
           </div>
+          {!fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !quitPrompt && !result && (
+            <div className={styles.touchControls} aria-label="Controles táctiles" role="group">
+              {session.options.mode === "versus" ? (["home", "away"] as const).map((side, index) => (
+                <div key={side} className={styles.touchVersus} role="group" aria-label={`Jugador ${index + 1}`}>
+                  {(["left", "right", "jump", "kick"] as const).map((input) => touchControl(side, input, `J${index + 1}`))}
+                  {session.options.rules === "extended" && touchControl(side, "power", `J${index + 1}`)}
+                </div>
+              )) : <>
+                <div>{touchControl(session.options.controlledSide, "left")}{touchControl(session.options.controlledSide, "right")}</div>
+                <div>
+                  {bigLeft > 0 && touchControl(session.options.controlledSide, "big")}
+                  {session.options.rules === "extended" && touchControl(session.options.controlledSide, "power")}
+                  {touchControl(session.options.controlledSide, "jump")}{touchControl(session.options.controlledSide, "kick")}
+                </div>
+              </>}
+            </div>
+          )}
           <div className={styles.effects}><span>{snapshot.homeEffect || "Sin efecto activo"}</span><span>{snapshot.awayEffect || "Sin efecto activo"}</span></div>
           {session.options.mode === "versus"
             ? <p className={styles.matchHint}>J1: A D mover · W saltar · Espacio/S chutar{session.options.rules === "extended" && " · Shift izq./Q súper"}<span>J2: ← → mover · ↑ saltar · ↓/Enter chutar{session.options.rules === "extended" && " · Shift dcho./- súper"} · P pausa</span></p>
@@ -740,7 +831,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             <label>Reglas <select value={rules} onChange={(event) => chooseRules(event.target.value as RuleSet)}><option value="classic">Clásico</option><option value="extended">Arcade ampliado</option></select></label>
             {!friendly.versus && <label>CPU <select value={difficulty} onChange={(event) => chooseDifficulty(event.target.value as Difficulty)}>{DIFFICULTIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>}
           </div>
-          {friendly.versus && <p className={styles.provisional}>Mismo teclado: J1 juega con A D W y Espacio; J2 con las flechas, ↓ o Enter.{rules === "extended" && " Los superdisparos se activan con Shift izquierdo (J1) y derecho (J2)."} En móvil, el modo 2 jugadores no tiene botones táctiles.</p>}
+          {friendly.versus && <p className={styles.provisional}>En el teclado, J1 juega con A D W y Espacio. J2 usa las flechas, ↓ o Enter.{rules === "extended" && " Los superdisparos se activan con Shift izquierdo (J1) y derecho (J2)."} En móvil, cada jugador tiene sus propios botones táctiles.</p>}
           <button className={styles.playButton} onClick={startFriendly}><Play size={22} fill="currentColor" /> JUGAR AMISTOSO <ArrowRight size={22} /></button>
         </section>}
 
@@ -750,7 +841,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
         {tab === "help" && <section className={styles.helpPanel}>
           <span className={styles.eyebrow}>FÁCIL DE ENTENDER. DIFÍCIL DE SOLTAR.</span><h2>Un balón. Dos cabezas. Todo por ganar.</h2>
           <div className={styles.helpGrid}>
-            <article><Gamepad2 /><h3>Domina el campo</h3><p>Muévete con ← →, salta con ↑ y chuta con espacio. También puedes usar A D W y X. Necesitas un teclado para jugar. P o Escape pausa. El partido clásico dura 60 segundos de juego.</p></article>
+            <article><Gamepad2 /><h3>Domina el campo</h3><p>Muévete con ← →, salta con ↑ y chuta con espacio. También puedes usar A D W y X. En móvil, usa los botones táctiles del campo. P o Escape pausa. El partido clásico dura 60 segundos de juego.</p></article>
             <article><Zap /><h3>Los 18 objetos originales</h3><p>Golpéalos con el balón para activarlos. El último en tocar el balón recibe el efecto: verde es una ventaja, rojo una penalización y amarillo cambia el partido para ambos. Los efectos son temporales.</p></article>
             <article><Target /><h3>Un campo diferente</h3><p>La ruleta sortea el escenario antes de cada partido. Pulsa «¡A jugar!» cuando termine el sorteo. Las cabezas, botas, postes y obstáculos desvían el balón: calcula tu salto y busca el rebote.</p></article>
             <article><Users /><h3>Amistoso y 2 jugadores</h3><p>Elige dos clubes y juega contra la CPU o un amigo en el mismo teclado. J1 usa A D W y espacio; J2 las flechas y ↓ o Enter para chutar. Los amistosos no cuentan para la temporada.</p></article>
@@ -785,6 +876,12 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
         </div>
       </div>}
       {toast && <div className={styles.toast} role="status"><Check size={17} />{toast}</div>}
+      <section className={styles.rotateScreen} aria-labelledby="heads-rotate-title">
+        <Smartphone size={42} aria-hidden="true" />
+        <h1 id="heads-rotate-title">Gira el móvil para jugar</h1>
+        {canFullscreen && <button type="button" onClick={toggleFullscreen}><Maximize2 size={17} /> {fullscreenLabel}</button>}
+        {!session && <Link href="/juegos"><ArrowLeft size={17} /> Juegos</Link>}
+      </section>
     </div>
   );
 }
