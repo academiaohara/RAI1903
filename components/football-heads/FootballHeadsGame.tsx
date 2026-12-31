@@ -33,6 +33,7 @@ import styles from "./football-heads.module.css";
 
 const SAVE_KEY = `rai-football-heads-demo-${DEMO_SEASON}-v1`;
 const SETTINGS_KEY = "rai-football-heads-settings-v1";
+const MAX_BOOT_RETRIES = 2;
 const MOBILE_GAME = "(max-width: 767px), (max-width: 1024px) and (max-height: 540px)";
 const ROTATE_TO_PLAY = "(max-width: 767px) and (orientation: portrait)";
 const watchFullscreen = (callback: () => void) => {
@@ -474,6 +475,8 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   const [duration, setDuration] = useState(60);
   const [helpSection, setHelpSection] = useState<"controls" | "season" | "objects">("controls");
   const [selectedEffectId, setSelectedEffectId] = useState<EffectId | null>(null);
+  const [bootRetry, setBootRetry] = useState(0);
+  const bootRetriesRef = useRef(0);
   const canvasRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<OriginalFootballEngine | null>(null);
   const gameRef = useRef<HTMLDivElement>(null);
@@ -621,6 +624,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     const held = heldInputsRef.current;
     held.clear();
     let finished = false;
+    let booted = false;
     const finish = (score: MatchResult) => {
       if (finished) return;
       finished = true;
@@ -660,8 +664,12 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       },
       onFinish: finish,
     }, {
-      onReady: () => { setRuntimeStatus("ready"); focusLiveCanvas(); },
-      onError: (error) => { setRuntimeError(error.message); setRuntimeStatus("error"); },
+      onReady: () => { booted = true; setRuntimeStatus("ready"); focusLiveCanvas(); },
+      onError: (error) => {
+        // The original SWF sometimes stalls while booting: start it again before giving up.
+        if (!booted && bootRetriesRef.current < MAX_BOOT_RETRIES) { bootRetriesRef.current += 1; setBootRetry((value) => value + 1); return; }
+        setRuntimeError(error.message); setRuntimeStatus("error");
+      },
     });
     engine.setSoundEnabled(!mutedRef.current);
     engine.setMusicEnabled(!musicMutedRef.current);
@@ -710,7 +718,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       engine.destroy();
       engineRef.current = null;
     };
-  }, [session, fieldReveal, commit, award, focusLiveCanvas]);
+  }, [session, fieldReveal, bootRetry, commit, award, focusLiveCanvas]);
 
   const canTouchInput = useCallback(() => !pausedRef.current && !quitPromptRef.current, []);
   const handleTouchHold = useCallback((source: string, side: Side, input: keyof MatchInput) => {
@@ -770,7 +778,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     quitPromptRef.current = false;
     setQuitPrompt(false);
     setSnapshot({ ...initialSnapshot, timeLeft: 60 });
-    setRuntimeStatus("loading");
+    bootRetriesRef.current = 0; setRuntimeStatus("loading");
     setRuntimeError("");
     setSession({ kind: "career", division: careerTier, fixture: nextFixture, options: {
       mode: "cpu", difficulty: skill, cardsEnabled: true,
@@ -796,7 +804,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     quitPromptRef.current = false;
     setQuitPrompt(false);
     setSnapshot({ ...initialSnapshot, timeLeft: duration });
-    setRuntimeStatus("loading");
+    bootRetriesRef.current = 0; setRuntimeStatus("loading");
     setRuntimeError("");
     setSession({ kind: "friendly", division: tierOfClub(career, home), options: {
       home: { club: home, player: home.players[friendly.homePlayer] ?? home.players[0]!, levels: level(0) },

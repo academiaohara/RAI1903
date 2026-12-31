@@ -102,6 +102,7 @@ export interface OriginalMatchDto {
   art: Record<string, unknown>;
 }
 
+const LOADED_BOOT_TIMEOUT_MS = 12_000;
 let runtimePromise: Promise<RufflePublic> | null = null;
 let instanceSequence = 0;
 const ruffleWindow = () => window as Window & { RufflePlayer?: RufflePublic };
@@ -295,6 +296,13 @@ export class OriginalFootballEngine {
       showSwfDownload: false, splashScreen: false, scale: "showAll", forceScale: true,
       letterbox: "on", frameRate: null,
     });
+    // With the movie loaded the handshake takes a couple of seconds. If the SWF stalls
+    // (Ruffle aborts its script) fail sooner, so the match can be booted again.
+    if (this.bridgeResolve && !this.disposed) {
+      const reject = this.bridgeReject;
+      if (this.bridgeTimeout !== null) window.clearTimeout(this.bridgeTimeout);
+      this.bridgeTimeout = window.setTimeout(() => reject?.(new Error("El juego original no ha iniciado el enlace con la temporada.")), LOADED_BOOT_TIMEOUT_MS);
+    }
     await bridgeReady;
     if (!this.disposed) {
       this.runtimeOptions.onReady?.();
