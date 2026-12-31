@@ -281,3 +281,275 @@
 }
 .europeanMatchdays { list-style: none; padding: 0; margin: 8px 0 0; }
 .europeanMatchdays > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 6px 0; font-size: 11px; }
+
+.mobilePanels, .touchOnly, .splitStandings { display: none; }
+.tabBadge {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: #ffffff1f;
+  color: #ffffff;
+}
+.tabBadgeWarn {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ── Mobile Landscape Season Hub (ZERO scroll on Partido, Vestuario & 2-col Clasificación) ── */
+@media (max-width: 1024px) and (max-height: 540px) and (orientation: landscape) {
+  .keyOnly { display: none; }
+  .touchOnly { display: inline; }
+  .hub {
+    height: 100%;
+    min-height: 0;
+    padding: 5px 10px 6px;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .hub .header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+  }
+  .hub .menuButton {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 4px 10px;
+  }
+  .hub .heading {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .hub .heading > span {
+    font-size: 7.5px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hub .heading h1 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hub .headerExtras {
+    min-width: 0;
+    gap: 6px;
+    flex-shrink: 1;
+  }
+  .hub .detailActions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  .hub .detailActions::-webkit-scrollbar { display: none; }
+  .hub .detailActions button {
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 9.5px !important;
+    white-space: nowrap;
+  }
+  .hub .stage {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .hub .controls { display: none; }
+  .hub .columns {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    gap: 0;
+  }
+  .hub .columns .panel {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  .columns[data-panel="match"] .panel.matchPanel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 18px;
+    padding: 8px 16px;
+    min-height: 0;
+  }
+  .hub .nextMatch { min-height: 0; }
+  .hub .opponentCrest {
+    width: clamp(46px, 16dvh, 74px);
+    height: clamp(46px, 16dvh, 74px);
+    margin: 6px auto 4px;
+  }
+  .hub .nextMatch h2 { font-size: clamp(18px, 3vw, 25px); }
+  .hub .venue { margin-top: 4px; }
+  .hub .fixtureNames { padding-top: 6px; }
+  .hub .kickoff {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-height: 0;
+  }
+  .hub .eventFeed { margin-bottom: 4px; gap: 3px; }
+  .hub .eventFeed li { padding: 4px 7px; font-size: 8.5px; }
+  .hub .playButton { padding: 11px 14px; font-size: 15px !important; }
+  .hub .fieldHint { margin: 2px 0; }
+  .hub .settings { padding-top: 6px; gap: 2px; }
+  .hub .seasonEnd { grid-column: 1 / -1; gap: 8px; }
+  .hub .seasonEnd > svg { display: none; }
+
+  .columns[data-panel="player"] .panel.playerPanel {
+    display: grid;
+    grid-template-columns: minmax(185px, 0.82fr) minmax(0, 1.28fr);
+    grid-template-rows: auto 1fr auto auto;
+    align-items: center;
+    gap: 2px 14px;
+    padding: 6px 14px;
+    min-height: 0;
+  }
+  .hub .playerPanel .panelTitle { grid-column: 1; grid-row: 1; }
+  .hub .playerPicker {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    max-width: 240px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hub .arrowButton { width: 38px; height: 38px; }
+  .hub .playerPanel .portrait { height: clamp(68px, 23dvh, 108px); }
+  .hub .playerIdentity { grid-column: 1; grid-row: 3; }
+  .hub .playerIdentity h3 { font-size: 15px; margin: 0 0 2px; }
+  .hub .wallet { grid-column: 1; grid-row: 4; margin: 0; padding: 2px 0 0; }
+  .hub .wallet strong { font-size: 16px; }
+  .hub .abilities { grid-column: 2; grid-row: 1 / 4; margin: 0; padding: 0; border: 0; }
+  .hub .subheading { margin-bottom: 4px; }
+  .hub .consumables { grid-column: 2; grid-row: 4; margin: 2px 0 0; padding-top: 4px; gap: 1px; }
+  .hub .walletNote { display: none; }
+  .hub .ability {
+    grid-template-columns: 14px minmax(64px, 1fr) minmax(40px, 68px) 24px 54px;
+    min-height: clamp(24px, 7.2dvh, 30px);
+    gap: 6px;
+  }
+  .hub .ability > span { font-size: 10.5px; }
+  .hub .buy { height: clamp(22px, 6.4dvh, 27px); padding: 0 6px; font-size: 10px !important; }
+
+  /* ── Zero-scroll 2-column Clasificación (all 20/22 teams visible at once!) ── */
+  .columns[data-panel="table"] .panel.standingsPanel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .hub .tableHeading {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+  .hub .tableHeading h2 { font-size: 13px; }
+  .hub .groupSwitch button {
+    min-height: 24px;
+    padding: 2px 9px;
+    font-size: 9.5px !important;
+  }
+  .hub .tableWrap { display: none; }
+  .hub .splitStandings {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    overflow: hidden;
+  }
+  .hub .splitTable {
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+  }
+  .hub .splitTable thead th {
+    height: 16px;
+    padding: 0 3px 2px;
+    font-size: 7.5px;
+  }
+  .hub .splitTable thead th:first-child { width: 22px; }
+  .hub .splitTable thead th:nth-child(3) { width: 22px; }
+  .hub .splitTable thead th:nth-child(4) { width: 26px; }
+  .hub .splitTable thead th:last-child { width: 26px; }
+  .hub .splitTable tbody tr { height: auto; }
+  .hub .splitTable tbody th,
+  .hub .splitTable tbody td {
+    height: auto;
+    padding: 0 3px;
+    font-size: 9.5px;
+    line-height: 1.15;
+  }
+  .hub .splitTable tbody .position { font-size: 8.5px; }
+  .hub .splitTable tbody .points { font-size: 10px; }
+  .hub .splitTable .tableCrest { width: 13px; height: 13px; }
+  .hub .legend {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 8px;
+    gap: 4px 10px;
+  }
+  .hub .legend + .legend { display: none; }
+
+  .mobilePanels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    order: 3;
+    flex-shrink: 0;
+  }
+  .mobilePanels button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 4px 8px;
+    border: 1px solid #9b9fa74d;
+    border-radius: 8px;
+    background: linear-gradient(#26282c, #101114);
+    color: #d6dae2;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .mobilePanels button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: linear-gradient(var(--division-accent, #d90b1b), var(--division-dark, #8c0712));
+    color: #ffffff;
+    box-shadow: 0 2px 8px #0006;
+  }
+  :global([data-division="segunda"]) .mobilePanels button[aria-pressed="true"] {
+    color: #08031f;
+  }
+  :global([data-division="segunda"]) .mobilePanels button[aria-pressed="true"] .tabBadge {
+    background: #08031f24;
+    color: #08031f;
+  }
+  .detailDialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .detailHeader { padding: 10px 14px; }
+  .detailHeader h2 { font-size: 17px; }
+  .closeDetails { min-height: 32px; padding: 4px 10px; font-size: 10.5px !important; }
+  .detailContent { padding: 10px 14px; }
+}

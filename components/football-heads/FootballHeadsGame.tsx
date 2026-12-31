@@ -33,8 +33,8 @@ import styles from "./football-heads.module.css";
 
 const SAVE_KEY = `rai-football-heads-demo-${DEMO_SEASON}-v1`;
 const SETTINGS_KEY = "rai-football-heads-settings-v1";
-const MOBILE_GAME = "(pointer: coarse) and (max-width: 1000px)";
-const ROTATE_TO_PLAY = `${MOBILE_GAME} and (orientation: portrait)`;
+const MOBILE_GAME = "(max-width: 767px), (max-width: 1024px) and (max-height: 540px)";
+const ROTATE_TO_PLAY = "(max-width: 767px) and (orientation: portrait)";
 const watchFullscreen = (callback: () => void) => {
   document.addEventListener("fullscreenchange", callback);
   return () => document.removeEventListener("fullscreenchange", callback);
@@ -42,14 +42,229 @@ const watchFullscreen = (callback: () => void) => {
 const fullscreenAvailable = () => document.fullscreenEnabled === true;
 const fullscreenActive = () => document.fullscreenElement !== null;
 const serverFullscreen = () => false;
-const TOUCH_ACTIONS = {
-  left: { label: "Izquierda", Icon: ArrowLeft },
-  right: { label: "Derecha", Icon: ArrowRight },
-  jump: { label: "Saltar", Icon: ArrowUp },
-  kick: { label: "Chutar", Icon: Target },
-  power: { label: "Supertiro", Icon: Zap },
-  big: { label: "Cabezón", Icon: Flame },
-} satisfies Record<keyof MatchInput, { label: string; Icon: typeof ArrowLeft }>;
+
+function KickBallIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="13.5" cy="12" r="7.5" />
+      <polygon points="13.5,8.5 16.5,10.7 15.4,14.2 11.6,14.2 10.5,10.7" fill="currentColor" stroke="none" />
+      <path d="M2.5 9.5h3.5M1.5 12.5h4M3 15.5h3" />
+    </svg>
+  );
+}
+
+interface TouchControlsProps {
+  mode: "cpu" | "versus";
+  controlledSide: Side;
+  rules: RuleSet;
+  bigLeft: number;
+  homePower: number;
+  awayPower: number;
+  canInput: () => boolean;
+  onHold: (source: string, side: Side, input: keyof MatchInput) => void;
+  onRelease: (source: string) => void;
+}
+
+function TouchMovePad({ side, playerLabel, canInput, onHold, onRelease }: { side: Side; playerLabel?: string; canInput: () => boolean; onHold: TouchControlsProps["onHold"]; onRelease: TouchControlsProps["onRelease"] }) {
+  const pointersRef = useRef<Map<number, "left" | "right">>(new Map());
+  const [active, setActive] = useState<{ left: boolean; right: boolean }>({ left: false, right: false });
+
+  const syncVisual = useCallback(() => {
+    let left = false;
+    let right = false;
+    for (const dir of pointersRef.current.values()) {
+      if (dir === "left") left = true;
+      else right = true;
+    }
+    setActive((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  }, []);
+
+  useEffect(() => {
+    const pointers = pointersRef.current;
+    return () => {
+      for (const pointerId of pointers.keys()) onRelease(`pad:${side}:${pointerId}`);
+      pointers.clear();
+    };
+  }, [onRelease, side]);
+
+  const directionFor = (event: PointerEvent<HTMLDivElement>): "left" | "right" => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    return event.clientX < rect.left + rect.width / 2 ? "left" : "right";
+  };
+
+  const releasePointer = (pointerId: number) => {
+    if (!pointersRef.current.delete(pointerId)) return;
+    onRelease(`pad:${side}:${pointerId}`);
+    syncVisual();
+  };
+
+  return (
+    <div
+      className={styles.touchMovePad}
+      role="group"
+      aria-label={playerLabel ? `${playerLabel}: mover izquierda o derecha` : "Mover izquierda o derecha"}
+      onContextMenu={(event) => event.preventDefault()}
+      onPointerDown={(event) => {
+        if (event.button !== 0 || !canInput()) return;
+        event.preventDefault();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const dir = directionFor(event);
+        pointersRef.current.set(event.pointerId, dir);
+        onHold(`pad:${side}:${event.pointerId}`, side, dir);
+        syncVisual();
+      }}
+      onPointerMove={(event) => {
+        const previous = pointersRef.current.get(event.pointerId);
+        if (!previous) return;
+        if (!canInput()) { releasePointer(event.pointerId); return; }
+        const next = directionFor(event);
+        if (next === previous) return;
+        pointersRef.current.set(event.pointerId, next);
+        onHold(`pad:${side}:${event.pointerId}`, side, next);
+        syncVisual();
+      }}
+      onPointerUp={(event) => releasePointer(event.pointerId)}
+      onPointerCancel={(event) => releasePointer(event.pointerId)}
+      onLostPointerCapture={(event) => releasePointer(event.pointerId)}
+    >
+      <span className={styles.touchPadHalf} data-dir="left" data-pressed={active.left}>
+        <ArrowLeft aria-hidden="true" size={26} />
+      </span>
+      <span className={styles.touchPadDivider} aria-hidden="true" />
+      <span className={styles.touchPadHalf} data-dir="right" data-pressed={active.right}>
+        <ArrowRight aria-hidden="true" size={26} />
+      </span>
+    </div>
+  );
+}
+
+function TouchActionButton({
+  side,
+  input,
+  label,
+  shortLabel,
+  playerLabel,
+  badge,
+  ready = false,
+  dimmed = false,
+  canInput,
+  onHold,
+  onRelease,
+  icon,
+}: {
+  side: Side;
+  input: keyof MatchInput;
+  label: string;
+  shortLabel: string;
+  playerLabel?: string;
+  badge?: string;
+  ready?: boolean;
+  dimmed?: boolean;
+  canInput: () => boolean;
+  onHold: TouchControlsProps["onHold"];
+  onRelease: TouchControlsProps["onRelease"];
+  icon: React.ReactNode;
+}) {
+  const pointersRef = useRef<Set<number>>(new Set());
+  const [pressed, setPressed] = useState(false);
+
+  useEffect(() => {
+    const pointers = pointersRef.current;
+    return () => {
+      for (const pointerId of pointers) onRelease(`touch:${pointerId}`);
+      pointers.clear();
+    };
+  }, [onRelease]);
+
+  const release = (event: PointerEvent<HTMLButtonElement>) => {
+    if (!pointersRef.current.delete(event.pointerId)) return;
+    onRelease(`touch:${event.pointerId}`);
+    setPressed(pointersRef.current.size > 0);
+  };
+
+  return (
+    <button
+      type="button"
+      className={`${styles.touchButton} ${ready ? styles.touchReady : ""} ${dimmed ? styles.touchDimmed : ""}`}
+      data-input={input}
+      data-pressed={pressed}
+      aria-label={playerLabel ? `${playerLabel}: ${label}` : label}
+      onContextMenu={(event) => event.preventDefault()}
+      onPointerDown={(event) => {
+        if (event.button !== 0 || !canInput()) return;
+        event.preventDefault();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        pointersRef.current.add(event.pointerId);
+        onHold(`touch:${event.pointerId}`, side, input);
+        setPressed(true);
+      }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onLostPointerCapture={release}
+    >
+      {icon}
+      <span>{shortLabel}</span>
+      {badge && <em className={styles.touchBadge}>{badge}</em>}
+    </button>
+  );
+}
+
+function TouchMatchControls({ mode, controlledSide, rules, bigLeft, homePower, awayPower, canInput, onHold, onRelease }: TouchControlsProps) {
+  if (mode === "versus") {
+    return (
+      <div className={`${styles.touchControls} ${styles.touchControlsVersus}`} aria-label="Controles táctiles de dos jugadores" role="group">
+        {(["home", "away"] as const).map((side, index) => {
+          const charge = side === "home" ? homePower : awayPower;
+          const percent = Math.min(100, Math.floor(Math.max(0, charge) * 100));
+          const ready = charge >= 1;
+          const tag = `J${index + 1}`;
+          return (
+            <div key={side} className={styles.touchVersus} role="group" aria-label={`Jugador ${index + 1}`}>
+              <span className={styles.touchPlayerTag} aria-hidden="true">{tag}</span>
+              <TouchMovePad side={side} playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} />
+              <div className={styles.touchVersusActions}>
+                <TouchActionButton side={side} input="jump" label="Saltar" shortLabel="Saltar" playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<ArrowUp aria-hidden="true" size={22} />} />
+                <TouchActionButton side={side} input="kick" label="Chutar" shortLabel="Chutar" playerLabel={tag} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<KickBallIcon size={22} />} />
+                {rules === "extended" && (
+                  <TouchActionButton side={side} input="power" label="Supertiro" shortLabel="Súper" playerLabel={tag} badge={ready ? "!" : `${percent}%`} ready={ready} dimmed={!ready} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Zap aria-hidden="true" size={18} />} />
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  const charge = controlledSide === "home" ? homePower : awayPower;
+  const percent = Math.min(100, Math.floor(Math.max(0, charge) * 100));
+  const superReady = charge >= 1;
+  const hasExtras = bigLeft > 0 || rules === "extended";
+
+  return (
+    <div className={styles.touchControls} aria-label="Controles táctiles" role="group">
+      <div className={styles.touchLeftCluster}>
+        <TouchMovePad side={controlledSide} canInput={canInput} onHold={onHold} onRelease={onRelease} />
+      </div>
+      <div className={styles.touchRightCluster}>
+        {hasExtras && (
+          <div className={styles.touchExtrasRow}>
+            {bigLeft > 0 && (
+              <TouchActionButton side={controlledSide} input="big" label={`Cabezón (${bigLeft})`} shortLabel="Cabezón" badge={`×${bigLeft}`} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Flame aria-hidden="true" size={18} />} />
+            )}
+            {rules === "extended" && (
+              <TouchActionButton side={controlledSide} input="power" label="Supertiro" shortLabel="Súper" badge={superReady ? "LISTO" : `${percent}%`} ready={superReady} dimmed={!superReady} canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<Zap aria-hidden="true" size={18} />} />
+            )}
+          </div>
+        )}
+        <div className={styles.touchMainRow}>
+          <TouchActionButton side={controlledSide} input="jump" label="Saltar" shortLabel="Saltar" canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<ArrowUp aria-hidden="true" size={26} />} />
+          <TouchActionButton side={controlledSide} input="kick" label="Chutar" shortLabel="Chutar" canInput={canInput} onHold={onHold} onRelease={onRelease} icon={<KickBallIcon size={26} />} />
+        </div>
+      </div>
+    </div>
+  );
+}
 type Difficulty = "easy" | "normal" | "hard";
 const DIFFICULTIES: { id: Difficulty; name: string; skill: number }[] = [
   { id: "easy", name: "Fácil", skill: 0.25 },
@@ -219,7 +434,7 @@ function SuperMeter({ session, snapshot, side }: { session: Session; snapshot: M
   return <div className={`${styles.superMeter} ${side === "home" ? styles.superMeterHome : styles.superMeterAway} ${ready ? styles.superMeterReady : ""}`} role="meter" aria-label={`Supertiro de ${session.options[side].player.name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={ready ? `Carga completa. ${instruction}` : `${percent}% cargado`} title={`La barra se llena con los toques y con el tiempo. ${instruction}`}>
     <div><strong>{clubCode(session.options[side].club)}</strong><span>{ready ? "LISTO" : `${percent}%`}</span></div>
     <i aria-hidden="true"><b style={{ width: `${charge * 100}%` }} /></i>
-    <small>{human ? key : "CPU"}</small>
+    <small className={human ? styles.superMeterKey : undefined}>{human ? key : "CPU"}</small>
   </div>;
 }
 
@@ -257,6 +472,8 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   const quitPromptRef = useRef(false);
   const [toast, setToast] = useState("");
   const [duration, setDuration] = useState(60);
+  const [helpSection, setHelpSection] = useState<"controls" | "season" | "objects">("controls");
+  const [selectedEffectId, setSelectedEffectId] = useState<EffectId | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<OriginalFootballEngine | null>(null);
   const gameRef = useRef<HTMLDivElement>(null);
@@ -495,6 +712,16 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     };
   }, [session, fieldReveal, commit, award, focusLiveCanvas]);
 
+  const canTouchInput = useCallback(() => !pausedRef.current && !quitPromptRef.current, []);
+  const handleTouchHold = useCallback((source: string, side: Side, input: keyof MatchInput) => {
+    heldInputsRef.current.hold(source, side, input);
+    syncInputRef.current();
+  }, []);
+  const handleTouchRelease = useCallback((source: string) => {
+    heldInputsRef.current.release(source);
+    syncInputRef.current();
+  }, []);
+
   if (!career) return <div className={styles.loading}><Gamepad2 size={42} /><p>Preparando el vestuario…</p></div>;
 
   const club = clubById(career.clubId);
@@ -643,32 +870,17 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     if (next !== career) { commit(next); setToast(`${ITEM_LABELS[id]} al vestuario`); }
   }
 
-  function touchControl(side: Side, input: keyof MatchInput, playerLabel?: string) {
-    const { label, Icon } = TOUCH_ACTIONS[input];
-    const release = (event: PointerEvent<HTMLButtonElement>) => {
-      heldInputsRef.current.release(`touch:${event.pointerId}`);
-      syncInputRef.current();
-    };
-    return (
-      <button key={input} type="button" className={styles.touchButton} aria-label={playerLabel ? `${playerLabel}: ${label}` : label}
-        onPointerDown={(event) => {
-          if (event.button !== 0 || pausedRef.current || quitPromptRef.current) return;
-          event.preventDefault();
-          event.currentTarget.setPointerCapture(event.pointerId);
-          heldInputsRef.current.hold(`touch:${event.pointerId}`, side, input);
-          syncInputRef.current();
-        }}
-        onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
-        <Icon aria-hidden="true" size={20} /><span>{label}</span>
-      </button>
-    );
+  function requestExit() {
+    quitPromptRef.current = true;
+    engineRef.current?.setPaused(true);
+    setQuitPrompt(true);
   }
 
   const fullscreenLabel = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
 
   return (
     <div ref={rootRef} data-division={displayTier} data-competition={displayCompetition} style={themeStyle} className={`${styles.root} ${styles.rootArcade} ${session ? styles.rootMatch : tab === "menu" ? styles.rootMenu : tab === "locker" ? styles.rootHub : ""}`}>
-      {!session && <nav className={styles.mobileBar} aria-label="RAI Heads en móvil" inert={setup || undefined}>
+      {!session && <nav className={styles.mobileBar} data-home={tab === "menu"} aria-label="RAI Heads en móvil" inert={setup || undefined}>
         <Link href="/juegos"><ArrowLeft size={17} /> Juegos</Link>
         {canFullscreen && <button type="button" onClick={toggleFullscreen}><Maximize2 size={17} /> {fullscreenLabel}</button>}
       </nav>}
@@ -692,13 +904,18 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       {session ? (
         <div ref={gameRef} className={styles.matchScreen}>
           <div className={styles.matchBar}>
-            <button type="button" className={styles.iconButton} disabled={fieldReveal} aria-label="Volver al vestuario" onClick={() => { if (fieldReveal) return; if (result) returnToMenu(); else { quitPromptRef.current = true; engineRef.current?.setPaused(true); setQuitPrompt(true); } }}><ArrowLeft size={20} /></button>
+            <button type="button" className={styles.iconButton} disabled={fieldReveal} aria-label="Volver al vestuario" onClick={() => { if (fieldReveal) return; if (result) returnToMenu(); else requestExit(); }}><ArrowLeft size={20} /></button>
             <div className={styles.matchTeams}><strong>{session.options.home.club.shortName} <span>—</span> {session.options.away.club.shortName}</strong><small>{arenaLayout(session.options.arena).name} · {session.options.rules === "extended" ? "Arcade ampliado" : "Clásico"}{session.options.mode === "versus" ? " · J1 izquierda / J2 derecha" : ` · Tú: ${session.options[session.options.controlledSide].club.shortName}`}</small></div>
             <button type="button" className={styles.iconButton} disabled={fieldReveal || runtimeStatus !== "ready" || quitPrompt || Boolean(result)} aria-label={snapshot.paused ? "Reanudar partido" : "Pausar partido"} onClick={() => { if (!fieldReveal && !quitPrompt && !result) { engineRef.current?.setPaused(!pausedRef.current); focusLiveCanvas(); } }}>{snapshot.paused ? <Play size={20} /> : <Pause size={20} />}</button>
             <button type="button" className={`${styles.iconButton} ${musicMuted ? styles.iconOff : ""}`} aria-label={musicMuted ? "Activar música" : "Silenciar música"} aria-pressed={!musicMuted} onClick={toggleMusic}><Music size={17} /></button>
             <button type="button" className={styles.iconButton} aria-label={muted ? "Activar sonido" : "Silenciar"} aria-pressed={muted} onClick={toggleMute}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
             {canFullscreen && <button type="button" className={`${styles.iconButton} ${styles.fullscreen}`} aria-label={fullscreenLabel} onClick={toggleFullscreen}><Maximize2 size={18} /></button>}
           </div>
+          {!fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !quitPrompt && !result && (
+            <button type="button" className={styles.matchMenu} aria-label="Pausar partido" onClick={() => engineRef.current?.setPaused(true)}>
+              <Pause size={20} />
+            </button>
+          )}
           <div className={styles.canvasWrap}>
             <div className={styles.pitchStage}>
             <div ref={canvasRef} className={`${styles.canvas} ${styles.originalPitch}`} tabIndex={0} role="application" aria-label="Partido de fútbol. Flechas para moverte y saltar; espacio para disparar. P para pausar." />
@@ -711,7 +928,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             {/* Playing at home mirrors the field, and Ruffle does not draw the SWF's device-font goal text when flipped. */}
             {session.options.mode !== "versus" && session.options.controlledSide === "home" && !snapshot.paused && !result && snapshot.announcement.includes("¡Goooooool!") && <div className={styles.goalLabel} role="status">¡Goooooool!</div>}
             </div>
-            {fieldReveal && <FieldDraw key={`${session.options.seed}-${session.options.arena}`} arena={session.options.arena} onPlay={() => setFieldReveal(false)} onBack={returnToMenu} />}
+            {fieldReveal && <FieldDraw key={`${session.options.seed}-${session.options.arena}`} arena={session.options.arena} onPlay={() => { audio().unlock(); setFieldReveal(false); }} onBack={returnToMenu} />}
             {!fieldReveal && !quitPrompt && !result && runtimeStatus !== "ready" && <div className={styles.matchOverlay} role="status">
               <div className={styles.overlayCard}>
                 <Gamepad2 size={36} />
@@ -754,28 +971,32 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
                 )
               ) : <div className={styles.overlayCard}>
                 {quitPrompt ? <><h2>¿Volver al vestuario?</h2><p>Este partido empezará desde cero. Tu progreso anterior está guardado.</p><button className={styles.primary} onClick={() => { quitPromptRef.current = false; setQuitPrompt(false); engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Seguir jugando <Play size={18} /></button><button className={styles.textButton} onClick={returnToMenu}>Abandonar este partido</button></>
-                  : <><Pause size={32} /><h2>Tiempo muerto</h2><p>El balón te espera.</p><button className={styles.primary} onClick={() => { engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Reanudar <Play size={18} /></button></>}
+                  : <><Pause size={32} /><h2>Tiempo muerto</h2><div className={styles.pauseTools}>
+                    <button type="button" aria-label={musicMuted ? "Activar música" : "Silenciar música"} aria-pressed={!musicMuted} onClick={toggleMusic}><Music /></button>
+                    <button type="button" aria-label={muted ? "Activar sonido" : "Silenciar"} aria-pressed={!muted} onClick={toggleMute}>{muted ? <VolumeX /> : <Volume2 />}</button>
+                    {canFullscreen && <button type="button" aria-label={fullscreenLabel} onClick={toggleFullscreen}><Maximize2 /></button>}
+                    <button type="button" aria-label="Abandonar partido" onClick={requestExit}><ArrowLeft /></button>
+                  </div><button className={styles.primary} onClick={() => { engineRef.current?.setPaused(false); focusLiveCanvas(); }}>Reanudar <Play size={18} /></button></>}
               </div>}
             </div>}
           </div>
           {!fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !quitPrompt && !result && (
-            <div className={styles.touchControls} aria-label="Controles táctiles" role="group">
-              {session.options.mode === "versus" ? (["home", "away"] as const).map((side, index) => (
-                <div key={side} className={styles.touchVersus} role="group" aria-label={`Jugador ${index + 1}`}>
-                  {(["left", "right", "jump", "kick"] as const).map((input) => touchControl(side, input, `J${index + 1}`))}
-                  {session.options.rules === "extended" && touchControl(side, "power", `J${index + 1}`)}
-                </div>
-              )) : <>
-                <div>{touchControl(session.options.controlledSide, "left")}{touchControl(session.options.controlledSide, "right")}</div>
-                <div>
-                  {bigLeft > 0 && touchControl(session.options.controlledSide, "big")}
-                  {session.options.rules === "extended" && touchControl(session.options.controlledSide, "power")}
-                  {touchControl(session.options.controlledSide, "jump")}{touchControl(session.options.controlledSide, "kick")}
-                </div>
-              </>}
-            </div>
+            <TouchMatchControls
+              mode={session.options.mode ?? "cpu"}
+              controlledSide={session.options.controlledSide}
+              rules={session.options.rules ?? "classic"}
+              bigLeft={bigLeft}
+              homePower={snapshot.homePower ?? 0}
+              awayPower={snapshot.awayPower ?? 0}
+              canInput={canTouchInput}
+              onHold={handleTouchHold}
+              onRelease={handleTouchRelease}
+            />
           )}
-          <div className={styles.effects}><span>{snapshot.homeEffect || "Sin efecto activo"}</span><span>{snapshot.awayEffect || "Sin efecto activo"}</span></div>
+          <div className={styles.effects} data-active={Boolean(snapshot.homeEffect || snapshot.awayEffect)}>
+            <span data-empty={!snapshot.homeEffect}>{snapshot.homeEffect || "Sin efecto activo"}</span>
+            <span data-empty={!snapshot.awayEffect}>{snapshot.awayEffect || "Sin efecto activo"}</span>
+          </div>
           {session.options.mode === "versus"
             ? <p className={styles.matchHint}>J1: A D mover · W saltar · Espacio/S chutar{session.options.rules === "extended" && " · Shift izq./Q súper"}<span>J2: ← → mover · ↑ saltar · ↓/Enter chutar{session.options.rules === "extended" && " · Shift dcho./- súper"} · P pausa</span></p>
             : <p className={styles.matchHint}>← → mover · ↑ saltar · Espacio chutar · P pausa<span>{session.options.rules === "extended" ? "Súper: llena la barra → balón cerca y delante → C/Shift." : "Golpea los iconos con el balón."}{bigLeft > 0 && ` B: Cabezón (${bigLeft}).`}</span></p>}
@@ -794,8 +1015,9 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
           onSelect={openFromMenu}
         />}
         {tab !== "menu" && tab !== "locker" && <nav className={styles.tabs} aria-label="Navegación">
-          <button onClick={() => setTab(tab === "trophies" ? trophyReturn : "menu")}><ArrowLeft size={17} /> {tab === "trophies" && trophyReturn === "locker" ? "Vestuario" : "Inicio"}</button>
+          <button type="button" onClick={() => setTab(tab === "trophies" ? trophyReturn : "menu")}><ArrowLeft size={17} /> {tab === "trophies" && trophyReturn === "locker" ? "Vestuario" : "Inicio"}</button>
           <span className={styles.saveLabel}><Check size={13} /> {previewDivision ? "Prueba temporal" : storageWarning ? "Guardado no disponible" : "Guardado en este navegador"}</span>
+          {canFullscreen && <button type="button" className={styles.tabsFullscreen} aria-label={fullscreenLabel} onClick={toggleFullscreen}><Maximize2 size={16} /></button>}
         </nav>}
 
         {tab === "locker" && <SeasonHub
@@ -826,33 +1048,63 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               </div>;
             })}
           </div>
-          <div className={styles.friendlyOptions}>
-            <label>Duración <select value={duration} onChange={(event) => setDuration(Number(event.target.value))}><option value={30}>30 segundos</option><option value={60}>60 segundos</option><option value={90}>90 segundos</option></select></label>
-            <label>Reglas <select value={rules} onChange={(event) => chooseRules(event.target.value as RuleSet)}><option value="classic">Clásico</option><option value="extended">Arcade ampliado</option></select></label>
-            {!friendly.versus && <label>CPU <select value={difficulty} onChange={(event) => chooseDifficulty(event.target.value as Difficulty)}>{DIFFICULTIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>}
+          <div className={styles.friendlyFooter}>
+            <div className={styles.friendlyOptions}>
+              <label>Duración <select value={duration} onChange={(event) => setDuration(Number(event.target.value))}><option value={30}>30 s</option><option value={60}>60 s</option><option value={90}>90 s</option></select></label>
+              <label>Reglas <select value={rules} onChange={(event) => chooseRules(event.target.value as RuleSet)}><option value="classic">Clásico</option><option value="extended">Ampliado</option></select></label>
+              {!friendly.versus && <label>CPU <select value={difficulty} onChange={(event) => chooseDifficulty(event.target.value as Difficulty)}>{DIFFICULTIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>}
+            </div>
+            {friendly.versus && <p className={styles.provisional}>En el teclado, J1 juega con A D W y Espacio. J2 usa las flechas, ↓ o Enter.{rules === "extended" && " Los superdisparos se activan con Shift izquierdo (J1) y derecho (J2)."} En móvil, cada jugador tiene sus propios botones táctiles.</p>}
+            <button className={styles.playButton} onClick={startFriendly}><Play size={20} fill="currentColor" /> JUGAR AMISTOSO <ArrowRight size={20} /></button>
           </div>
-          {friendly.versus && <p className={styles.provisional}>En el teclado, J1 juega con A D W y Espacio. J2 usa las flechas, ↓ o Enter.{rules === "extended" && " Los superdisparos se activan con Shift izquierdo (J1) y derecho (J2)."} En móvil, cada jugador tiene sus propios botones táctiles.</p>}
-          <button className={styles.playButton} onClick={startFriendly}><Play size={22} fill="currentColor" /> JUGAR AMISTOSO <ArrowRight size={22} /></button>
         </section>}
 
         {tab === "achievements" && <AchievementsPanel state={achievements} />}
         {tab === "trophies" && <TrophyCabinet career={career} clubName={club.name} />}
 
-        {tab === "help" && <section className={styles.helpPanel}>
-          <span className={styles.eyebrow}>FÁCIL DE ENTENDER. DIFÍCIL DE SOLTAR.</span><h2>Un balón. Dos cabezas. Todo por ganar.</h2>
-          <div className={styles.helpGrid}>
-            <article><Gamepad2 /><h3>Domina el campo</h3><p>Muévete con ← →, salta con ↑ y chuta con espacio. También puedes usar A D W y X. En móvil, usa los botones táctiles del campo. P o Escape pausa. El partido clásico dura 60 segundos de juego.</p></article>
-            <article><Zap /><h3>Los 18 objetos originales</h3><p>Golpéalos con el balón para activarlos. El último en tocar el balón recibe el efecto: verde es una ventaja, rojo una penalización y amarillo cambia el partido para ambos. Los efectos son temporales.</p></article>
-            <article><Target /><h3>Un campo diferente</h3><p>La ruleta sortea el escenario antes de cada partido. Pulsa «¡A jugar!» cuando termine el sorteo. Las cabezas, botas, postes y obstáculos desvían el balón: calcula tu salto y busca el rebote.</p></article>
-            <article><Users /><h3>Amistoso y 2 jugadores</h3><p>Elige dos clubes y juega contra la CPU o un amigo en el mismo teclado. J1 usa A D W y espacio; J2 las flechas y ↓ o Enter para chutar. Los amistosos no cuentan para la temporada.</p></article>
-            <article><Coins /><h3>Entrena, rota y vigila las tarjetas</h3><p>Los tres jugadores empiezan con 0 monedas y solo gana monedas quien juega el partido. Cada uno tiene su cartera, mejoras, consumibles, tarjetas y estados: 5 amarillas, 2 en un mismo partido o 1 roja acarrean sanción. Además pueden surgir lesiones (bota vendada), resacas (controles invertidos) o rachas positivas que bajan jornada a jornada.</p></article>
-            <article><Trophy /><h3>Liga, Copa, Supercopa y Playoff</h3><p>Primera Federación tiene dos grupos de 20 y 38 jornadas; sus campeones y dos ganadores del playoff suben. Segunda tiene 22 clubes y 42 jornadas: suben dos directamente y uno por playoff. En Primera luchas por el título. Además, todos disputan la Copa del Rey a partido único (en casa del club de menor categoría) y los mejores de Liga y Copa juegan la Supercopa de España a mitad de temporada.</p></article>
-            <article><Flame /><h3>Cómo usar el supertiro</h3><p>Activa Arcade ampliado. Llena la barra tocando el balón o recogiendo supercarga; también sube poco a poco con el tiempo. Cuando marque LISTO, acerca el balón y déjalo delante de tu cabeza. Pulsa C o Shift: tu jugador lanzará un cañonazo, una bola de fuego o una vaselina según su estilo. En dos jugadores: J1 usa Q/Shift izquierdo; J2 usa −/Shift derecho. El tiro consume toda la barra.</p></article>
-            <article><Shield /><h3>Tu campeonato</h3><p>La carrera siempre se juega a 60 segundos, en modo clásico y con dificultad automática según división y rival. Los ajustes de duración, CPU y arcade están disponibles en Amistoso. En playoff hay prórroga y ventaja por puesto; con el mismo puesto, decide el gol de oro.</p></article>
-          </div>
-          <div className={styles.objectLegend}><h3>Objetos · {rules === "classic" ? "Clásico" : "Arcade ampliado"} ({effectsForRules(rules).length})</h3><div className={styles.legendGrid}>{effectsForRules(rules).map((effect) => <article key={effect.id}><ObjectLegendBadge key={FOOTBALL_HEADS_ART.pickups[effect.id] ?? "fallback"} src={FOOTBALL_HEADS_ART.pickups[effect.id]} color={effect.color} icon={effect.icon} /><div><strong>{effect.label.replaceAll("¡", "").replaceAll("!", "")}{effect.extended && <small> EXTRA</small>}</strong><p>{effect.description}</p></div></article>)}</div></div>
-          <div className={styles.researchNote}>Adaptación de <a href="https://www.miniplay.com/game/sports-heads-football-championship" target="_blank" rel="noreferrer">Sports Heads: Football Championship, de Mousebreaker ↗</a> a las tres divisiones.</div>
-        </section>}
+        {tab === "help" && (() => {
+          const activeEffects = effectsForRules(rules);
+          const selectedEffect = activeEffects.find((entry) => entry.id === selectedEffectId) ?? activeEffects[0]!;
+          return <section className={styles.helpPanel} data-help-tab={helpSection}>
+            <div className={styles.helpHeader}>
+              <div>
+                <span className={styles.eyebrow}>FÁCIL DE ENTENDER. DIFÍCIL DE SOLTAR.</span>
+                <h2>Un balón. Dos cabezas. Todo por ganar.</h2>
+              </div>
+              <div className={styles.helpMobileTabs} role="tablist" aria-label="Secciones de ayuda">
+                <button type="button" role="tab" aria-selected={helpSection === "controls"} onClick={() => setHelpSection("controls")}>Controles</button>
+                <button type="button" role="tab" aria-selected={helpSection === "season"} onClick={() => setHelpSection("season")}>Temporada</button>
+                <button type="button" role="tab" aria-selected={helpSection === "objects"} onClick={() => setHelpSection("objects")}>Objetos ({activeEffects.length})</button>
+              </div>
+            </div>
+            <div className={styles.helpGrid}>
+              <article data-help-group="controls"><Gamepad2 /><h3>Domina el campo</h3><p>En móvil, desliza el pulgar izquierdo en el pad para correr y usa los botones de la derecha para saltar y chutar (y pausa arriba). Con teclado: flechas, espacio y P.</p></article>
+              <article data-help-group="season"><Zap /><h3>Los 18 objetos originales</h3><p>Golpéalos con el balón para activarlos. El último en tocar recibe el efecto: verde ventaja, rojo penalización y amarillo cambia el partido para ambos.</p></article>
+              <article data-help-group="controls"><Target /><h3>Un campo diferente</h3><p>La ruleta sortea el escenario antes de cada partido. Cabezas, botas, postes y obstáculos desvían el balón: calcula tu salto y busca el rebote.</p></article>
+              <article data-help-group="controls"><Users /><h3>Amistoso y 2 jugadores</h3><p>Juega contra la CPU o un amigo en el mismo dispositivo (cada uno con sus botones táctiles en móvil, o A D W Espacio / flechas en teclado). No cuenta para liga.</p></article>
+              <article data-help-group="season"><Coins /><h3>Entrena, rota y vigila tarjetas</h3><p>Solo gana monedas quien juega. Cada jugador tiene cartera, mejoras, tarjetas y estados: 5 amarillas, 2 en un partido o 1 roja acarrean sanción.</p></article>
+              <article data-help-group="season"><Trophy /><h3>Liga, Copa, Supercopa y Playoff</h3><p>Sube desde Primera Federación (2 grupos) a Segunda (22 clubes) y lucha por Primera, Copa del Rey a partido único, Supercopa y competiciones europeas.</p></article>
+              <article data-help-group="controls"><Flame /><h3>Cómo usar el supertiro</h3><p>En Arcade ampliado llena la barra tocando el balón. Cuando marque LISTO, acércalo delante y pulsa Súper (o C/Shift) para lanzar tu tiro especial.</p></article>
+              <article data-help-group="season"><Shield /><h3>Tu campeonato</h3><p>La carrera se juega a 60 s en clásico con dificultad automática según división y rival. En eliminatorias hay prórroga y gol de oro si se mantiene el empate.</p></article>
+            </div>
+            <div className={styles.objectLegend}>
+              <h3>Objetos · {rules === "classic" ? "Clásico" : "Arcade ampliado"} ({activeEffects.length})</h3>
+              <div className={styles.legendGrid} data-extended={rules === "extended"}>
+                {activeEffects.map((effect) => (
+                  <article key={effect.id} data-selected={selectedEffect.id === effect.id} onClick={() => setSelectedEffectId(effect.id)}>
+                    <ObjectLegendBadge key={FOOTBALL_HEADS_ART.pickups[effect.id] ?? "fallback"} src={FOOTBALL_HEADS_ART.pickups[effect.id]} color={effect.color} icon={effect.icon} />
+                    <div><strong>{effect.label.replaceAll("¡", "").replaceAll("!", "")}{effect.extended && <small> EXTRA</small>}</strong><p>{effect.description}</p></div>
+                  </article>
+                ))}
+              </div>
+              <div className={styles.objectDetailBar} aria-live="polite">
+                <ObjectLegendBadge key={`detail-${selectedEffect.id}`} src={FOOTBALL_HEADS_ART.pickups[selectedEffect.id]} color={selectedEffect.color} icon={selectedEffect.icon} />
+                <div><strong>{selectedEffect.label.replaceAll("¡", "").replaceAll("!", "")}</strong><p>{selectedEffect.description}</p></div>
+              </div>
+            </div>
+            <div className={styles.researchNote}>Adaptación de <a href="https://www.miniplay.com/game/sports-heads-football-championship" target="_blank" rel="noreferrer">Sports Heads: Football Championship, de Mousebreaker ↗</a> a las tres divisiones.</div>
+          </section>;
+        })()}
 
         {tab !== "menu" && tab !== "locker" && <footer className={styles.footer}><span><span className={styles.liveDot} /> DEMO JUGABLE · ARTE PROVISIONAL</span><span>82 clubes · 3 divisiones · de Federación a Primera</span></footer>}
       </>}
@@ -877,10 +1129,12 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       </div>}
       {toast && <div className={styles.toast} role="status"><Check size={17} />{toast}</div>}
       <section className={styles.rotateScreen} aria-labelledby="heads-rotate-title">
-        <Smartphone size={42} aria-hidden="true" />
-        <h1 id="heads-rotate-title">Gira el móvil para jugar</h1>
-        {canFullscreen && <button type="button" onClick={toggleFullscreen}><Maximize2 size={17} /> {fullscreenLabel}</button>}
-        {!session && <Link href="/juegos"><ArrowLeft size={17} /> Juegos</Link>}
+        <NextImage src="/juegos/football-heads/rai-heads-logo.svg" alt="RAI HEADS" width={230} height={76} unoptimized className={styles.rotateLogo} />
+        <div className={styles.rotateIconWrap} aria-hidden="true"><Smartphone size={44} /></div>
+        <h1 id="heads-rotate-title">Gira el móvil en horizontal</h1>
+        <p>RAI Heads se juega en pantalla apaisada.</p>
+        {canFullscreen && <button type="button" className={styles.primary} onClick={toggleFullscreen}><Maximize2 size={17} /> Pantalla completa horizontal</button>}
+        {!session && <Link href="/juegos" className={styles.rotateBack}><ArrowLeft size={16} /> Volver a Juegos</Link>}
       </section>
     </div>
   );

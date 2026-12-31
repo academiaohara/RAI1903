@@ -34,8 +34,11 @@
 .header > strong { margin-left: auto; padding: 3px 7px; border-left: 2px solid var(--red); font-size: 9.5px; letter-spacing: 1px; flex-shrink: 0; }
 
 .content {
+  flex: 1;
   padding: 12px 18px 10px;
   min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .contentSplit {
@@ -254,3 +257,22 @@
 :global([data-division="segunda"]) .actions .primary { background: var(--red); color: #08031f; }
 :global([data-division="primera"]) .actions .primary { background: var(--division-dark); color: #fff; }
 :global([data-division="segunda"]) .actions .secondary, :global([data-division="primera"]) .actions .secondary { background: #fff; color: #08031f; }
+
+@media (max-width: 767px), (max-width: 1024px) and (max-height: 540px) {
+  .panel { width: min(96%, 720px); max-height: 100%; }
+  .actions { padding: 8px 12px; }
+  .actions button { min-height: 42px; font-size: 12px; }
+}
+
+@media (max-width: 1024px) and (max-height: 540px) and (orientation: landscape) {
+  .header { min-height: 28px; padding: 4px 12px; }
+  .content { padding: 8px 14px; }
+  .contentSplit { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 12px; }
+  .outcome { margin-bottom: 4px; }
+  .outcome h2 { font-size: 19px; }
+  .crest { height: 34px; width: 38px; }
+  .crest > img, .crest > svg { width: 32px; height: 32px; }
+  .score { min-width: 90px; padding: 5px 8px; }
+  .score > strong { font-size: 24px; }
+  .reward { margin-top: 5px; padding: 4px 8px; }
+}

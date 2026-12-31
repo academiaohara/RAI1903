@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Coins, Crosshair, Goal, MapPin, Plus, ScanFace, Shield, Trophy, X } from "lucide-react";
+import { BarChart3, Gamepad2, ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Coins, Crosshair, Goal, MapPin, Plus, ScanFace, Shield, Trophy, X } from "lucide-react";
 import { ALL_HEAD_CLUBS, COPA_STAGES, COPA_STAGE_LABELS, DEMO_SEASON, ITEM_HINTS, ITEM_IDS, ITEM_LABELS, ITEM_PRICES, MAX_ITEM_STOCK, MAX_UPGRADE_LEVEL, PLAYER_STATUS_META, SUPERCOPA_STAGE_LABELS, UPGRADE_HINTS, UPGRADE_LABELS, careerDivision, careerGroup, divisionTotalRounds, fixtureCompetition, fixtureLabel, isCupFixture, nextEuropeanCompetition, playerCondition, upgradeCost, type Career, type CareerFixture, type StandingRow, type SupercopaStage } from "@/lib/football-heads/season";
 import { cupTheme } from "@/lib/football-heads/competition-theme";
 import { DIVISIONS, type DivisionId } from "@/lib/football-heads/divisions";
@@ -102,6 +102,9 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
   const cupName = isEuropeanDetails ? europeanCompetition?.name ?? "Europa" : "Copa del Rey";
   const cupRounds = isEuropeanDetails ? leagueFormat ? EUROPEAN_KNOCKOUT : EUROPEAN_ROUNDS : COPA_STAGES.map((stage) => ({ stage, label: COPA_STAGE_LABELS[stage] }));
 
+  const [mobilePanel, setMobilePanel] = useState<"match" | "player" | "table">("match");
+  const ownStandingRow = standings.find((row) => row.clubId === club.id);
+
   function changePlayer(direction: -1 | 1) {
     if (!club.players.length) return;
     const next = club.players[(selectedIndex + direction + club.players.length) % club.players.length];
@@ -132,7 +135,20 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
         </div>
       </header>
 
-      <div className={styles.columns}>
+      <nav className={styles.mobilePanels} aria-label="Secciones de temporada">
+        <button type="button" aria-pressed={mobilePanel === "match"} onClick={() => setMobilePanel("match")}><Gamepad2 size={17} /><span>Partido</span></button>
+        <button type="button" aria-pressed={mobilePanel === "player"} onClick={() => setMobilePanel("player")}>
+          <ScanFace size={17} />
+          <span>Vestuario</span>
+          {suspended ? <em className={`${styles.tabBadge} ${styles.tabBadgeWarn}`} aria-label="Jugador sancionado">!</em> : <em className={styles.tabBadge}>{career.coins}</em>}
+        </button>
+        <button type="button" aria-pressed={mobilePanel === "table"} onClick={() => setMobilePanel("table")}>
+          <BarChart3 size={17} />
+          <span>Clasificación</span>
+          {ownStandingRow && ownStandingRow.played > 0 && <em className={styles.tabBadge}>{ownStandingRow.position}º</em>}
+        </button>
+      </nav>
+      <div className={styles.columns} data-panel={mobilePanel}>
         <section className={`${styles.panel} ${styles.playerPanel}`} aria-labelledby="season-player-title">
           <div className={styles.panelTitle}><h2 id="season-player-title">Tu jugador</h2><span>{selectedIndex + 1} / {club.players.length}</span></div>
           <div className={styles.playerPicker} tabIndex={0} role="group" aria-label="Seleccionar jugador" aria-describedby="season-player-help" onKeyDown={(event) => {
@@ -192,7 +208,7 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
               const full = stock >= MAX_ITEM_STOCK;
               return <div className={styles.ability} key={id}>
                 <Icon size={14} aria-hidden="true" /><span title={ITEM_HINTS[id]}>{ITEM_LABELS[id]}</span>
-                <em className={styles.stock}>{id === "bigHead" ? "tecla B" : "1 partido"}</em>
+                <em className={styles.stock}>{id === "bigHead" ? <><span className={styles.keyOnly}>tecla B</span><span className={styles.touchOnly}>en partido</span></> : "1 partido"}</em>
                 <strong>×{stock}</strong>
                 <button type="button" className={styles.buy} disabled={complete || full || career.coins < ITEM_PRICES[id]} onClick={() => onItem(id)} title={ITEM_HINTS[id]}
                   aria-label={full ? `${ITEM_LABELS[id]}: máximo de ${MAX_ITEM_STOCK}` : `Comprar ${ITEM_LABELS[id]} para ${player.name} por ${ITEM_PRICES[id]} monedas`}>
@@ -273,6 +289,24 @@ export function SeasonHub({ career, club, player, opponent, opponentPlayer, next
                 </tr>;
               })}</tbody>
             </table>
+          </div>
+          <div className={styles.splitStandings}>
+            {([standings.slice(0, Math.ceil(standings.length / 2)), standings.slice(Math.ceil(standings.length / 2))] as const).map((halfRows, halfIndex) => (
+              <table key={halfIndex} className={`${styles.table} ${styles.splitTable}`}>
+                <thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
+                <tbody>{halfRows.map((row) => {
+                  const team = CLUBS_BY_ID.get(row.clubId);
+                  const own = row.clubId === club.id;
+                  const rival = row.clubId === opponent?.id;
+                  const zone = grouped ? row.position === 1 ? styles.promotion : row.position <= 5 ? styles.playoff : "" : division === "segunda" ? row.position <= 2 ? styles.promotion : row.position <= 6 ? styles.playoff : row.position >= 19 ? styles.relegation : "" : row.position === 1 ? styles.promotion : row.position >= 18 ? styles.relegation : "";
+                  return <tr key={row.clubId} className={own ? styles.ownRow : rival ? styles.opponentRow : undefined}>
+                    <td className={`${styles.position} ${zone}`}>{row.position}</td>
+                    <th scope="row"><span className={styles.teamName}>{team && <Crest club={team} className={styles.tableCrest} />}<span>{team?.shortName ?? row.clubId}</span>{own && <small>TÚ</small>}</span></th>
+                    <td>{row.played}</td><td>{row.goalDifference > 0 ? "+" : ""}{row.goalDifference}</td><td className={styles.points}>{row.points}</td>
+                  </tr>;
+                })}</tbody>
+              </table>
+            ))}
           </div>
           <div className={styles.legend}><span><i className={styles.promotion} /> {division === "primera" ? "Campeón" : "Ascenso"}</span>{division !== "primera" && <span><i className={styles.playoff} /> Playoff</span>}{!grouped && <span><i className={styles.relegation} /> Descenso</span>}{grouped && <span>Sin descenso</span>}</div>
           {division === "primera" && <p className={styles.legend}>Los cuatro primeros van a Champions. El mejor de los restantes y el campeón de Copa van a Europa League. La siguiente plaza de liga va a Conference. Si el campeón de Copa ya está en Champions, su plaza pasa a la liga.</p>}

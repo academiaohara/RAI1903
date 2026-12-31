@@ -35,16 +35,23 @@ export function MainMenu({ club, player, opponent, seasonLine, season, achieveme
       <div className={styles.center}>
         <p className={styles.kicker}>{(competitionName ?? DIVISIONS[division].name).toUpperCase()} · {seasonLabel} · TEMPORADA {season}</p>
         <h1 className={styles.logo}><Image src="/juegos/football-heads/rai-heads-logo.svg" alt="RAI HEADS" width={760} height={252} unoptimized loading="eager" /></h1>
+        <div className={styles.mobileMatchup} aria-hidden="true">
+          <div className={styles.mobileHead}><HeadPortrait club={club} player={player} /><span>{player.name.split(" ")[0]}</span></div>
+          {opponent && <>
+            <b className={styles.mobileVs}>VS</b>
+            <div className={`${styles.mobileHead} ${styles.mobileHeadAway}`}><HeadPortrait club={opponent.club} player={opponent.player} /><span>{opponent.player.name.split(" ")[0]}</span></div>
+          </>}
+        </div>
 
         <nav className={styles.buttons} aria-label="Menú principal">
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => onSelect("season")}>
             <Gamepad2 size={22} /><span><strong>Continuar temporada</strong><small>{seasonLine}</small></span><ArrowRight size={20} />
           </button>
-          <button type="button" className={styles.button} onClick={() => onSelect("new-season")}><RotateCcw size={20} /><span><strong>Nueva temporada</strong><small>Elige el escudo que defiendes</small></span></button>
-          <button type="button" className={styles.button} onClick={() => onSelect("trophies")}><Trophy size={20} /><span><strong>Vitrina de trofeos</strong></span></button>
-          <button type="button" className={styles.button} onClick={() => onSelect("help")}><BookOpen size={20} /><span><strong>Cómo se juega</strong><small>Controles y objetos</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>CPU o 2 jugadores</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("new-season")}><RotateCcw size={20} /><span><strong>Nueva temporada</strong><small>Elige escudo</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("trophies")}><Trophy size={20} /><span><strong>Vitrina</strong><small>Tus trofeos</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("achievements")}><Medal size={20} /><span><strong>Logros</strong><small>{achievements.done} de {achievements.total}</small></span></button>
-          <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>Contra la CPU o un amigo</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("help")}><BookOpen size={20} /><span><strong>Cómo se juega</strong><small>Controles y objetos</small></span></button>
         </nav>
         <p className={styles.keys}><kbd>←</kbd><kbd>→</kbd> moverse · <kbd>↑</kbd> saltar · <kbd>Espacio</kbd> chutar · <kbd>B</kbd> cabezón · <kbd>P</kbd> pausa</p>
       </div>
