@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import Link from "next/link";
 import NextImage from "next/image";
-import { ArrowLeft, ArrowRight, Check, Coins, Flame, Gamepad2, Maximize2, Medal, Music, Pause, Play, RotateCcw, Shield, Smartphone, Target, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Coins, Flame, Gamepad2, Maximize2, Medal, Music, Pause, Play, RotateCcw, Shield, Smartphone, Swords, Target, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
 import { ACHIEVEMENTS, EMPTY_ACHIEVEMENTS, achievementName, careerAchievements, loadAchievements, matchAchievements, saveAchievements, unlock, type AchievementId, type AchievementState } from "@/lib/football-heads/achievements";
 import { FOOTBALL_HEADS_ART, headArtFor } from "@/lib/football-heads/art-manifest";
 import { ORIGINAL_ARENA_LAYOUTS as ARENA_LAYOUTS, originalArenaLayout as arenaLayout, randomOriginalArena as randomArena } from "@/lib/football-heads/original-arenas";
@@ -36,6 +36,13 @@ const SETTINGS_KEY = "rai-football-heads-settings-v1";
 const MAX_BOOT_RETRIES = 2;
 const MOBILE_GAME = "(max-width: 767px), (max-width: 1024px) and (max-height: 540px)";
 const ROTATE_TO_PLAY = "(max-width: 767px) and (orientation: portrait)";
+const watchMobileGame = (callback: () => void) => {
+  const media = window.matchMedia(MOBILE_GAME);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+};
+const isMobileGame = () => window.matchMedia(MOBILE_GAME).matches;
+const serverMobileGame = () => false;
 const watchFullscreen = (callback: () => void) => {
   document.addEventListener("fullscreenchange", callback);
   return () => document.removeEventListener("fullscreenchange", callback);
@@ -473,6 +480,9 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   const rootRef = useRef<HTMLDivElement>(null);
   const canFullscreen = useSyncExternalStore(watchFullscreen, fullscreenAvailable, serverFullscreen);
   const isFullscreen = useSyncExternalStore(watchFullscreen, fullscreenActive, serverFullscreen);
+  const mobile = useSyncExternalStore(watchMobileGame, isMobileGame, serverMobileGame);
+  const versus = !mobile && friendly.versus;
+  const localMatchOnMobile = mobile && session?.options.mode === "versus" && !result;
   const pausedRef = useRef(false);
   const heldInputsRef = useRef(new HeldMatchInputs());
   const syncInputRef = useRef<() => void>(() => {});
@@ -559,7 +569,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       if (document.fullscreenElement) {
         await document.exitFullscreen();
       } else {
-        const mobile = window.matchMedia(MOBILE_GAME).matches;
+        const mobile = isMobileGame();
         const target = mobile ? rootRef.current : gameRef.current;
         if (!target?.requestFullscreen) return;
         await target.requestFullscreen({ navigationUI: "hide" });
@@ -665,7 +675,8 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     engine.setMusicEnabled(!musicMutedRef.current);
     engineRef.current = engine;
     pausedRef.current = false;
-    if (!window.matchMedia(MOBILE_GAME).matches) gameRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (!isMobileGame()) gameRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    const pauseLayout = window.matchMedia(session.options.mode === "versus" ? MOBILE_GAME : ROTATE_TO_PLAY);
     const keys = session.options.mode === "versus" ? VERSUS_KEYS : SOLO_KEYS;
     const syncInput = () => {
       if (session.options.mode === "versus") { engine.setInput(held.snapshot("home"), "home"); engine.setInput(held.snapshot("away"), "away"); }
@@ -674,7 +685,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     syncInputRef.current = syncInput;
     const keydown = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLElement && /INPUT|SELECT|TEXTAREA/.test(event.target.tagName)) return;
-      if (quitPromptRef.current || finished) return;
+      if (pauseLayout.matches || quitPromptRef.current || finished) return;
       if (event.code === "Escape" || event.code === "KeyP") { event.stopPropagation(); if (!event.repeat) { event.preventDefault(); engine.setPaused(!pausedRef.current); focusLiveCanvas(); } return; }
       if (pausedRef.current || (event.target instanceof HTMLElement && event.target.closest("button, a, [role=button]"))) return;
       const binding = keys[event.code];
@@ -685,22 +696,21 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     const keyup = (event: KeyboardEvent) => { if (keys[event.code]) { event.stopPropagation(); held.release(`key:${event.code}`); syncInput(); } };
     const blur = () => { held.clear(); syncInput(); engine.setPaused(true); };
     const visibility = () => { if (document.hidden) blur(); };
-    const portrait = window.matchMedia(ROTATE_TO_PLAY);
-    const pauseOnRotation = () => { if (portrait.matches && !finished) blur(); };
+    const pauseOnResize = () => { if (pauseLayout.matches && !finished) blur(); };
     // Capture before Ruffle's own listeners: the bridge sends the mapped keys once.
     window.addEventListener("keydown", keydown, true);
     window.addEventListener("keyup", keyup, true);
     window.addEventListener("blur", blur);
     document.addEventListener("visibilitychange", visibility);
-    portrait.addEventListener("change", pauseOnRotation);
-    pauseOnRotation();
+    pauseLayout.addEventListener("change", pauseOnResize);
+    pauseOnResize();
     engine.focus();
     return () => {
       window.removeEventListener("keydown", keydown, true);
       window.removeEventListener("keyup", keyup, true);
       window.removeEventListener("blur", blur);
       document.removeEventListener("visibilitychange", visibility);
-      portrait.removeEventListener("change", pauseOnRotation);
+      pauseLayout.removeEventListener("change", pauseOnResize);
       sound?.stopCrowd();
       sound?.stopMusic();
       held.clear();
@@ -799,7 +809,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
     setSession({ kind: "friendly", division: tierOfClub(career, home), options: {
       home: { club: home, player: home.players[friendly.homePlayer] ?? home.players[0]!, levels: level(0) },
       away: { club: away, player: away.players[friendly.awayPlayer] ?? away.players[0]!, levels: level(0) },
-      controlledSide: "home", arena: randomArena(seed), duration, rules, hideScoreboard: true, mode: friendly.versus ? "versus" : "cpu",
+      controlledSide: "home", arena: randomArena(seed), duration, rules, hideScoreboard: true, mode: versus ? "versus" : "cpu",
       difficulty: DIFFICULTIES.find((entry) => entry.id === difficulty)!.skill,
       seed,
     } });
@@ -875,6 +885,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
   }
 
   const fullscreenLabel = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
+  const showMatchControls = !localMatchOnMobile && !fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !quitPrompt && !result;
 
   return (
     <div ref={rootRef} data-division={displayTier} data-competition={displayCompetition} style={themeStyle} className={`${styles.root} ${styles.rootArcade} ${session ? styles.rootMatch : tab === "menu" ? styles.rootMenu : tab === "locker" ? styles.rootHub : ""}`}>
@@ -909,7 +920,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             <button type="button" className={styles.iconButton} aria-label={muted ? "Activar sonido" : "Silenciar"} aria-pressed={muted} onClick={toggleMute}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
             {canFullscreen && <button type="button" className={`${styles.iconButton} ${styles.fullscreen}`} aria-label={fullscreenLabel} onClick={toggleFullscreen}><Maximize2 size={18} /></button>}
           </div>
-          {!fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !quitPrompt && !result && (
+          {showMatchControls && (
             <button type="button" className={styles.matchMenu} aria-label="Pausar partido" onClick={() => engineRef.current?.setPaused(true)}>
               <Pause size={20} />
             </button>
@@ -926,8 +937,16 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             {/* Playing at home mirrors the field, and Ruffle does not draw the SWF's device-font goal text when flipped. */}
             {session.options.mode !== "versus" && session.options.controlledSide === "home" && !snapshot.paused && !result && snapshot.announcement.includes("¡Goooooool!") && <div className={styles.goalLabel} role="status">¡Goooooool!</div>}
             </div>
-            {fieldReveal && <FieldDraw key={`${session.options.seed}-${session.options.arena}`} arena={session.options.arena} onPlay={() => { audio().unlock(); setFieldReveal(false); }} onBack={returnToMenu} />}
-            {!fieldReveal && !quitPrompt && !result && runtimeStatus !== "ready" && <div className={styles.matchOverlay} role="status">
+            {localMatchOnMobile ? (
+              <div className={styles.matchOverlay}>
+                <div className={styles.overlayCard}>
+                  <h2>Partido en pausa</h2>
+                  <p>Amplía la ventana para continuar este partido.</p>
+                  <button className={styles.primary} onClick={returnToMenu}>Volver a Amistoso</button>
+                </div>
+              </div>
+            ) : fieldReveal && <FieldDraw key={`${session.options.seed}-${session.options.arena}`} arena={session.options.arena} onPlay={() => { audio().unlock(); setFieldReveal(false); }} onBack={returnToMenu} />}
+            {!localMatchOnMobile && !fieldReveal && !quitPrompt && !result && runtimeStatus !== "ready" && <div className={styles.matchOverlay} role="status">
               <div className={styles.overlayCard}>
                 <Gamepad2 size={36} />
                 <h2>{runtimeStatus === "error" ? "No se pudo cargar" : "Preparando el partido…"}</h2>
@@ -937,7 +956,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               </div>
             </div>}
             {achievementToast[0] && <div className={styles.achievementToast} role="status"><Medal size={18} /><div><small>¡LOGRO CONSEGUIDO!</small><strong>{achievementName(achievementToast[0])}</strong></div></div>}
-            {!fieldReveal && ((runtimeStatus === "ready" && snapshot.paused) || result || quitPrompt) && <div className={styles.matchOverlay}>
+            {!localMatchOnMobile && !fieldReveal && ((runtimeStatus === "ready" && snapshot.paused) || result || quitPrompt) && <div className={styles.matchOverlay}>
               {result ? (
                 session.kind === "career" && postMatchStep === "news" && result.events && result.events.length > 0 ? (
                   <PostMatchNewsPanel
@@ -978,7 +997,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               </div>}
             </div>}
           </div>
-          {!fieldReveal && runtimeStatus === "ready" && !snapshot.paused && !quitPrompt && !result && (
+          {showMatchControls && (
             <TouchMatchControls
               mode={session.options.mode ?? "cpu"}
               controlledSide={session.options.controlledSide}
@@ -1002,6 +1021,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
       ) : <>
         {tab === "menu" && <MainMenu
           club={club} player={player}
+          allowLocalMultiplayer={!mobile}
           opponent={opponent && opponentPlayer ? { club: opponent, player: opponentPlayer } : null}
           seasonLine={career.stage === "complete" ? (career.champion ? "¡Campeón de Primera! Sigue defendiendo el título" : career.promoted ? "¡Ascenso conseguido! Empieza la siguiente" : career.relegated ? "Una nueva temporada para volver a subir" : "Mira tu palmarés y vuelve a intentarlo") : `${stageLabel}${opponent ? ` · vs ${opponent.shortName}` : ""}`}
           division={careerTier}
@@ -1029,10 +1049,10 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
 
         {tab === "friendly" && <section className={styles.friendlyPanel}>
           <div className={styles.panelHeading}><div><span className={styles.eyebrow}>PARTIDO RÁPIDO · NO CUENTA PARA LA TEMPORADA</span><h2>Amistoso</h2></div>
-            <div className={styles.groupSwitch} role="group" aria-label="Rival">
-              <button className={!friendly.versus ? styles.selectedArena : ""} aria-pressed={!friendly.versus} onClick={() => setFriendly({ ...friendly, versus: false })}><Gamepad2 size={14} /> 1 vs CPU</button>
-              <button className={friendly.versus ? styles.selectedArena : ""} aria-pressed={friendly.versus} onClick={() => setFriendly({ ...friendly, versus: true })}><Users size={14} /> 2 jugadores en local</button>
-            </div>
+            {!mobile && <div className={styles.groupSwitch} role="group" aria-label="Rival">
+              <button className={!versus ? styles.selectedArena : ""} aria-pressed={!versus} onClick={() => setFriendly({ ...friendly, versus: false })}><Gamepad2 size={14} /> 1 vs CPU</button>
+              <button className={versus ? styles.selectedArena : ""} aria-pressed={versus} onClick={() => setFriendly({ ...friendly, versus: true })}><Users size={14} /> 2 jugadores en local</button>
+            </div>}
           </div>
           <div className={styles.friendlySides}>
             {(["home", "away"] as const).map((side) => {
@@ -1040,7 +1060,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               const chosen = side === "home" ? friendly.homePlayer : friendly.awayPlayer;
               const sideClub = clubById(clubId);
               return <div key={side} className={styles.friendlySide}>
-                <span className={styles.sideTag}>{side === "home" ? (friendly.versus ? "JUGADOR 1 · IZQUIERDA" : "TÚ · IZQUIERDA") : (friendly.versus ? "JUGADOR 2 · DERECHA" : "CPU · DERECHA")}</span>
+                <span className={styles.sideTag}>{side === "home" ? (versus ? "JUGADOR 1 · IZQUIERDA" : "TÚ · IZQUIERDA") : (versus ? "JUGADOR 2 · DERECHA" : "CPU · DERECHA")}</span>
                 <TeamSelector compact label={side === "home" ? "Equipo del jugador 1" : "Equipo rival"} value={clubId} leagues={buildClubSelectionLeagues(career)} onChange={(nextId) => setFriendly((current) => ({ ...current, ...(side === "home" ? { homeClubId: nextId, homePlayer: 0 } : { awayClubId: nextId, awayPlayer: 0 }) }))} />
                 <div className={styles.players}>{sideClub.players.map((entry, index) => <button key={entry.id} className={index === chosen ? styles.selectedPlayer : ""} aria-pressed={index === chosen} onClick={() => setFriendly({ ...friendly, ...(side === "home" ? { homePlayer: index } : { awayPlayer: index }) })}><HeadPortrait club={sideClub} player={entry} /><strong>{entry.name}</strong><small>{entry.style === "agile" ? `Ágil${rules === "extended" ? " · Vaselina" : ""}` : entry.style === "power" ? `Potente${rules === "extended" ? " · Cañonazo" : ""}` : `Equilibrado${rules === "extended" ? " · Fuego" : ""}`}</small>{index === chosen && <span className={styles.playerCheck}><Check size={11} /></span>}</button>)}</div>
               </div>;
@@ -1050,9 +1070,9 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
             <div className={styles.friendlyOptions}>
               <label>Duración <select value={duration} onChange={(event) => setDuration(Number(event.target.value))}><option value={30}>30 s</option><option value={60}>60 s</option><option value={90}>90 s</option></select></label>
               <label>Reglas <select value={rules} onChange={(event) => chooseRules(event.target.value as RuleSet)}><option value="classic">Clásico</option><option value="extended">Ampliado</option></select></label>
-              {!friendly.versus && <label>CPU <select value={difficulty} onChange={(event) => chooseDifficulty(event.target.value as Difficulty)}>{DIFFICULTIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>}
+              {!versus && <label>CPU <select value={difficulty} onChange={(event) => chooseDifficulty(event.target.value as Difficulty)}>{DIFFICULTIES.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>}
             </div>
-            {friendly.versus && <p className={styles.provisional}>En el teclado, J1 juega con A D W y Espacio. J2 usa las flechas, ↓ o Enter.{rules === "extended" && " Los superdisparos se activan con Shift izquierdo (J1) y derecho (J2)."} En móvil, cada jugador tiene sus propios botones táctiles.</p>}
+            {versus && <p className={styles.provisional}>En el teclado, J1 juega con A D W y Espacio. J2 usa las flechas, ↓ o Enter.{rules === "extended" && " Los superdisparos se activan con Shift izquierdo (J1) y derecho (J2)."}</p>}
             <button className={styles.playButton} onClick={startFriendly}><Play size={20} fill="currentColor" /> JUGAR AMISTOSO <ArrowRight size={20} /></button>
           </div>
         </section>}
@@ -1079,7 +1099,7 @@ export function FootballHeadsGame({ previewDivision }: { previewDivision?: Previ
               <article data-help-group="controls"><Gamepad2 /><h3>Domina el campo</h3><p>Desliza el joystick para correr y suéltalo para parar. A la derecha, pulsa la flecha para saltar y el balón para chutar. Con teclado usa las flechas, espacio y P.</p></article>
               <article data-help-group="season"><Zap /><h3>Los 18 objetos originales</h3><p>Golpéalos con el balón para activarlos. El último en tocar recibe el efecto: verde ventaja, rojo penalización y amarillo cambia el partido para ambos.</p></article>
               <article data-help-group="controls"><Target /><h3>Un campo diferente</h3><p>La ruleta sortea el escenario antes de cada partido. Cabezas, botas, postes y obstáculos desvían el balón: calcula tu salto y busca el rebote.</p></article>
-              <article data-help-group="controls"><Users /><h3>Amistoso y 2 jugadores</h3><p>Juega contra la CPU o un amigo en el mismo dispositivo (cada uno con sus botones táctiles en móvil, o A D W Espacio / flechas en teclado). No cuenta para liga.</p></article>
+              <article data-help-group="controls"><Swords /><h3>Amistoso</h3><p>{mobile ? "Elige los equipos, la dificultad de la CPU y la duración del partido." : "Juega contra la CPU o contra un amigo en el mismo dispositivo."} El resultado no cuenta para la liga.</p></article>
               <article data-help-group="season"><Coins /><h3>Entrena, rota y vigila tarjetas</h3><p>Solo gana monedas quien juega. Cada jugador tiene cartera, mejoras, tarjetas y estados: 5 amarillas, 2 en un partido o 1 roja acarrean sanción.</p></article>
               <article data-help-group="season"><Trophy /><h3>Liga, Copa, Supercopa y Playoff</h3><p>Sube desde Primera Federación (2 grupos) a Segunda (22 clubes) y lucha por Primera, Copa del Rey a partido único, Supercopa y competiciones europeas.</p></article>
               <article data-help-group="controls"><Flame /><h3>Cómo usar el supertiro</h3><p>En Arcade ampliado llena la barra tocando el balón. Cuando marque LISTO, acércalo delante y pulsa el rayo (o C/Shift) para lanzar tu tiro especial.</p></article>

@@ -18,13 +18,14 @@ interface MainMenuProps {
   position: string;
   achievements: { done: number; total: number };
   seasonComplete: boolean;
+  allowLocalMultiplayer: boolean;
   division?: DivisionId;
   competitionName?: string;
   onSelect: (target: MenuTarget) => void;
 }
 
 /** Title content sits over the shared stadium supplied once by the game frame. */
-export function MainMenu({ club, player, opponent, seasonLine, season, achievements, onSelect, division = "primera-rfef", competitionName }: MainMenuProps) {
+export function MainMenu({ club, player, opponent, seasonLine, season, achievements, onSelect, allowLocalMultiplayer, division = "primera-rfef", competitionName }: MainMenuProps) {
   const startYear = Number(DEMO_SEASON.split("-")[0]) + season - 1;
   const seasonLabel = `${startYear}/${String((startYear + 1) % 100).padStart(2, "0")}`;
   return (
@@ -47,7 +48,7 @@ export function MainMenu({ club, player, opponent, seasonLine, season, achieveme
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => onSelect("season")}>
             <Gamepad2 size={22} /><span><strong>Continuar temporada</strong><small>{seasonLine}</small></span><ArrowRight size={20} />
           </button>
-          <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>CPU o 2 jugadores</small></span></button>
+          <button type="button" className={styles.button} onClick={() => onSelect("friendly")}><Swords size={20} /><span><strong>Amistoso</strong><small>{allowLocalMultiplayer ? "CPU o 2 jugadores" : "Contra la CPU"}</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("new-season")}><RotateCcw size={20} /><span><strong>Nueva temporada</strong><small>Elige escudo</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("trophies")}><Trophy size={20} /><span><strong>Vitrina</strong><small>Tus trofeos</small></span></button>
           <button type="button" className={styles.button} onClick={() => onSelect("achievements")}><Medal size={20} /><span><strong>Logros</strong><small>{achievements.done} de {achievements.total}</small></span></button>

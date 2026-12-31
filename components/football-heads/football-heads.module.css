@@ -694,14 +694,14 @@
     align-items: flex-end;
     pointer-events: none;
   }
-  .touchLeftCluster, .touchRightCluster, .touchVersus {
+  .touchLeftCluster, .touchRightCluster {
     width: var(--rail);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--control-gap);
   }
-  .touchMainRow, .touchVersusActions {
+  .touchMainRow {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -734,21 +734,6 @@
     font-size: 8px;
     padding: 1px 3px;
   }
-  .touchControlsVersus {
-    --action-size: clamp(44px, 14dvh, 62px);
-    --control-gap: clamp(4px, 1.6dvh, 9px);
-  }
-  .touchVersus { flex-direction: column-reverse; }
-  .touchVersus .touchPlayerTag { display: none; }
-  .touchVersusActions [data-input="power"] { order: -1; }
-  @media (max-height: 275px) {
-    .touchControlsVersus { --stick-size: clamp(44px, 20dvh, 54px); }
-    .touchControlsVersus .touchVersus { gap: 4px; }
-    .touchControlsVersus .touchVersusActions .touchButton[data-input] {
-      width: clamp(36px, 16dvh, 42px);
-    }
-  }
-
   .rootMatch .matchOverlay {
     padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
   }
@@ -809,8 +794,6 @@
     margin: 0;
   }
   .friendlyPanel .panelHeading h2 { margin: 0; font-size: 17px; }
-  .friendlyPanel .groupSwitch { padding: 3px; }
-  .friendlyPanel .groupSwitch button { padding: 5px 10px; font-size: 10px; }
   .friendlyPanel .friendlySides {
     flex: 1;
     min-height: 0;
